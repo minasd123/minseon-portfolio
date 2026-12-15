@@ -4,14 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minseon · Portfolio</title>
-<meta name="claude:search" content="포트폴리오 메인페이지의 인터랙션 예시 페이지입니다. 왼쪽 인사말과 메뉴는 고정되고 프로젝트 리스트만 위로 스크롤됩니다. 카드에 마우스를 올리면 VIEW PROJECT 라벨이 커서를 따라다니고, 두 번째 AI 활용 프로젝트 모음 카드의 강아지 캐릭터는 마우스를 따라 고개를 돌리며 누르면 상세페이지로 넘어갑니다. 연회색 배경에 큰 볼드 인사말과 지그재그로 놓인 작업 카드가 있는 웹 디자이너 포트폴리오 화면입니다.">
+<meta name="description" content="김민선(Minseon)의 포트폴리오. 브랜딩, SNS 콘텐츠, 웹 디자인과 AI 영상 제작 작업을 모았습니다.">
+<link rel="canonical" href="https://minseon.kr/">
+<meta name="theme-color" content="#f7f7f7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minseon · Portfolio">
+<meta property="og:title" content="Minseon · Portfolio">
+<meta property="og:description" content="김민선(Minseon)의 포트폴리오. 브랜딩, SNS 콘텐츠, 웹 디자인과 AI 영상 제작 작업을 모았습니다.">
+<meta property="og:url" content="https://minseon.kr/">
+<meta property="og:image" content="https://minseon.kr/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Minseon · Portfolio","url":"https://minseon.kr/","inLanguage":["ko","en"],"author":{"@type":"Person","name":"Minseon","url":"https://minseon.kr/","jobTitle":"Designer, AI Creator"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&family=Wix+Madefor+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f7f7f7;--ink:#111;--mute:#777}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #111;outline-offset:3px}
 .view{display:none}.view.on{display:block}
 .canvas{position:relative;width:1440px;margin:0 auto;transform-origin:0 0}
 .abs{position:absolute}
@@ -192,7 +212,7 @@ body.leaving .view.sub{opacity:0}
 
 
 <div id="about" class="view sub">
-  <main class="about" data-l="en">
+  <main class="about" data-l="en" lang="en">
     <section><h2>Introduce.</h2><div><h1>Hi, I’m Clare (Minseon)</h1><p>a multidisciplinary designer based in Korea. With 8+ years of experience across web, UI/UX and graphic design, I’ve worked in both agency and in-house environments in Korea and Australia. I’m passionate about building thoughtful, brand-driven digital experiences and currently exploring AI-assisted workflows and interactive design.</p></div></section>
     <section><h2>Tools.</h2><p>Adobe Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, XD, Figma, Cinema 4D (+ Octane Renderer), Marvelous Designer</p></section>
     <section><h2>Languages.</h2><p>Korean (Native)<br>English (Professional Working Proficiency)</p></section>
@@ -383,6 +403,8 @@ const route=()=>{
   hd.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===sec));
   cur.classList.remove('on');
   if(goT){clearTimeout(goT);goT=0}
+  const T={home:'',about:'About',works:'Works',contact:'Contact',numedy:'NUMEDY',bestwestern:'AI 활용 프로젝트 모음',laladoctor:'라라닥터',atarstar:'Atar Star',cocacola:'Coca-Cola',earnion:'EARNION'};
+  document.title=(T[id]?T[id]+' · ':'')+'Minseon · Portfolio';
   scrollTo(0,0);fit();
   document.querySelectorAll('.pjnav .bar').forEach(b=>b.style.transform='');
   requestAnimationFrame(()=>document.body.classList.remove('leaving'));
@@ -401,7 +423,7 @@ for(let i=0;i<N-1;i++){adj[i].push([i+1,1]);adj[i+1].push([i,1])}
 for(const [a,b,w] of LINKS){adj[a].push([b,w]);adj[b].push([a,w])}
 const ph=document.querySelector('.card.bestwestern .ph'),dog=document.createElement('canvas');
 dog.width=FW;dog.height=FH;dog.className='dogc';dog.setAttribute('role','img');dog.setAttribute('aria-label','마우스를 따라 고개를 돌리는 강아지 호텔리어');
-ph.querySelector('img').style.display='none';ph.appendChild(dog);
+ph.appendChild(dog);
 const ctx=dog.getContext('2d');
 let cur=0,path=[],route=[0],pos=0,mx=0,my=0,aimKey='',lastMove=performance.now(),lastStep=0,drawn=-1;
 function dijkstra(src){const dist=new Float64Array(N).fill(Infinity),prev=new Int32Array(N).fill(-1),done=new Uint8Array(N);dist[src]=0;
@@ -412,9 +434,9 @@ function retarget(){cur=route[Math.min(route.length-1,Math.round(pos))];const{di
   const pd=POSE.map(([x,y])=>(x-mx)**2+(y-my)**2);let bp=Infinity;for(const d of pd)bp=Math.min(bp,d);
   let tgt=cur,bd=Infinity;for(let i=0;i<N;i++)if(pd[i]<=bp+.02&&dist[i]<bd){bd=dist[i];tgt=i}
   path=[];for(let v=tgt;v!==cur&&v>=0;v=prev[v])path.push(v);path.reverse();route=[cur,...path];pos=0}
-const sheet=new Image();
+let sheet=new Image(),SW=256,SH=220;
 const show=()=>{const i=Math.floor(pos),k=pos-i,f=k<.5?route[i]:route[Math.min(i+1,route.length-1)];if(f===drawn)return;drawn=f;
-  ctx.drawImage(sheet,(f%GRID)*FW,Math.floor(f/GRID)*FH,FW,FH,0,0,FW,FH)};
+  ctx.drawImage(sheet,(f%GRID)*SW,Math.floor(f/GRID)*SH,SW,SH,0,0,FW,FH)};
 function aim(x,y){mx=Math.max(-1,Math.min(1,x));my=Math.max(-1,Math.min(1,y));const key=Math.round(mx*16)+','+Math.round(my*8);if(key!==aimKey){aimKey=key;retarget()}}
 // 카드 중심을 기준으로 마우스 방향을 잼 (화면 어디에 있어도 강아지가 마우스 쪽을 봄)
 addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45;
@@ -424,8 +446,13 @@ function tick(now){if(now-lastMove>IDLE_MS)aim(Math.sin((now-lastMove)/1000*.9)*
   const dt=Math.min(now-lastStep,100)/16.67;lastStep=now;const left=route.length-1-pos;
   if(left>0){pos=Math.min(route.length-1,pos+Math.min(1,Math.min(MAX_SPEED,Math.max(MIN_SPEED,left*FOLLOW))*dt));show()}
   requestAnimationFrame(tick)}
-sheet.onload=()=>{show();dog.classList.add('ready');requestAnimationFrame(tick)};
-sheet.src='img/ai-frames.webp';
+sheet.onload=()=>{show();dog.classList.add('ready');ph.querySelector('img').style.display='none';requestAnimationFrame(tick);
+  // 가벼운 시트로 먼저 보여주고, 큰 화면 PC에서만 여유 있을 때 선명한 시트로 교체
+  const big=matchMedia('(min-width:1024px) and (pointer:fine)').matches&&!(navigator.connection&&navigator.connection.saveData);
+  if(big){const up=()=>{const hi=new Image();hi.onload=()=>{sheet=hi;SW=512;SH=439;drawn=-1;show()};hi.src='img/ai-frames.webp'};
+    const idle=()=>(window.requestIdleCallback||setTimeout)(up,{timeout:4000});
+    document.readyState==='complete'?idle():addEventListener('load',idle)}};
+sheet.src='img/ai-frames-s.webp';
 }
 </script>
 <script>
@@ -451,7 +478,7 @@ sheet.src='img/ai-frames.webp';
 (function(){
   var KEY='pf-lang',lang='ko';
   try{lang=sessionStorage.getItem(KEY)||'ko'}catch(e){}
-  function set(l){lang=l==='en'?'en':'ko';document.documentElement.dataset.lang=lang;
+  function set(l){lang=l==='en'?'en':'ko';document.documentElement.dataset.lang=lang;document.documentElement.lang=lang;
     document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setlang===lang))});
     try{sessionStorage.setItem(KEY,lang)}catch(e){}}
   document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(b)set(b.dataset.setlang)});
