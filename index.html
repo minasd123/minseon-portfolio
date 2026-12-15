@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #111;outline-offset:3px}
 .abs{position:absolute}
 
 /* home: 왼쪽 글·메뉴는 고정, 리스트만 위로 스크롤. 1440 기준 좌표를 화면 너비에 비례해 퍼뜨림 */
-.home{position:relative;--u:calc(min(100vw,2560px)/1440);--s:calc(min(100vw,1560px)/1440);--pad:clamp(20px,3.75vw,72px);height:calc(var(--s)*6166 + 80px)}
+.home{position:relative;--u:calc(min(100vw,2560px)/1440);--s:calc(min(100vw,1560px)/1440);--pad:clamp(20px,3.75vw,72px);height:calc(var(--s)*6874 + 80px)}
 .fx{position:fixed}
 .hi{left:var(--pad);top:clamp(20px,2.3vw,60px);z-index:0;font:700 clamp(46px,6.94vw,108px)/1.09 "Wix Madefor Display",Inter,sans-serif;letter-spacing:0;margin:0}
 .hi span{display:block;white-space:nowrap}
@@ -200,7 +200,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .pfig img{display:block;width:100%;height:auto;margin:0 auto}
 .pfig.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.pfig.g2.top{align-items:start}
 .pfig.g2.c1{grid-template-columns:472fr 872fr}
-.pfig .col{display:grid;gap:10px}
+.pfig .col{display:grid;gap:10px}.pfig.sh img{border:1px solid #e6e6e6}
 .pfig.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
 .pfig figure{margin:0}.pfig figcaption{margin-top:10px;font:14px/20px "Noto Sans KR",Inter;color:var(--mute)}
 .pfig .vid{position:relative;aspect-ratio:1354/631;background:#0c1614}.pfig .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -239,7 +239,7 @@ body.leaving .view.sub{opacity:0}
   <div class="home">
     <h1 class="fx hi"><span>Hi, I’m</span><span aria-label="Minseon, an AI Creator, a Director, a Designer"><b id="typed" aria-hidden="true" style="font-weight:inherit">Minseon</b><i class="caret" aria-hidden="true"></i></span></h1>
     <div class="fx contact">minseon.clare@gmail.com<br>+82 10 4099 0726</div>
-    <nav class="fx menu"><a href="#about">About Me</a><a href="#works">Works <sup>(8)</sup></a><a href="#contact">Contact</a></nav>
+    <nav class="fx menu"><a href="#about">About Me</a><a href="#works">Works <sup>(9)</sup></a><a href="#contact">Contact</a></nav>
     <div class="fx lang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></div>
     <div class="fx copy">© 2026 Minseon. All rights reserved.</div>
     <div class="list" id="cards">
@@ -400,6 +400,31 @@ body.leaving .view.sub{opacity:0}
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
+<div id="catching" class="view sub proj">
+  <section class="phero">
+    <div class="t"><h1>캐칭 파트너스</h1><p style="max-width:560px"><b>랜딩페이지 &amp; 고객 대시보드</b><br>소상공인(카페, 베이커리, 미용실, 필라테스 등)에게 블로그·플레이스·광고·촬영·숏폼·SNS 같은 마케팅 서비스를 크레딧 방식으로 제공하는 ‘캐칭 파트너스’의 브랜드 사이트와 고객 대시보드를 새로 디자인한 프로젝트입니다.</p>
+      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>기획<br>UI/UX 디자인<br>인터랙션 설계</dd></div><div><dt>기여도</dt><dd>90%</dd></div></dl></div>
+  </section>
+  <section class="prow"><h2>랜딩페이지</h2><div><p>기존 사이트 구조를 분석해 12개 섹션으로 다시 구성하고, 홈·서비스·기능 소개·요금·무료 도구·고객지원 멀티페이지로 확장했습니다. 라이트 버전과 다크 버전을 제작했습니다.</p></div></section>
+  <div class="pfig sh " style="--mw:1354px"><img src="img/p/k0.webp" width="1440" height="900" alt="캐칭 파트너스 랜딩페이지 다크 버전 히어로 화면" loading="lazy"></div>
+  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k1.webp" width="1440" height="900" alt="필요한 일만 골라 맡기는 서비스 선택 섹션" loading="lazy"><img src="img/p/k2.webp" width="1440" height="900" alt="가입부터 첫 결과물까지 5단계 이용 방법 섹션" loading="lazy"></div>
+  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k5.webp" width="1440" height="900" alt="기능 소개 페이지 첫 화면" loading="lazy"><img src="img/p/k9.webp" width="1440" height="900" alt="기능 소개 페이지의 성과 화면 챕터" loading="lazy"><img src="img/p/k8.webp" width="1440" height="900" alt="서비스 페이지의 크레딧 목록" loading="lazy"><img src="img/p/k6.webp" width="1440" height="900" alt="요금 페이지의 요금제 카드" loading="lazy"></div>
+  <hr class="phr">
+  <section class="prow"><h2>모션 설계</h2><div><p>기능 소개 8챕터와 랜딩 4장면(히어로 키워드 전환, 스티키 카드, 이용 방법 진행선, 크레딧 카운트업)의 스토리보드를 만들고 스크롤 모션으로 구현했습니다.</p></div></section>
+  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k3.webp" width="1440" height="900" alt="스크롤에 따라 바뀌는 스티키 카드 장면" loading="lazy"><img src="img/p/k4.webp" width="1440" height="900" alt="크레딧 카운트업 장면" loading="lazy"></div>
+  <hr class="phr">
+  <section class="prow"><h2>고객 대시보드</h2><div><p>라이트 톤의 대시보드 시안과 웹 프로토타입을 만들었습니다.</p><p>호텔(WorldHotels) 맞춤 대시보드는 인터랙션 화면 12종을 설계했습니다.</p></div></section>
+  <div class="pfig sh " style="--mw:1354px"><img src="img/p/k7.webp" width="1440" height="900" alt="캐칭 파트너스 고객 대시보드 화면" loading="lazy"></div>
+  <hr class="phr">
+  <section class="prow"><h2>QA</h2><div><p>노션 이슈 보드로 발견한 이슈를 관리하고 수정했습니다.</p></div></section>
+  <hr class="phr">
+  <section class="prow"><h2>역할</h2><div><p>기획, UI/UX 디자인, 인터랙션 설계를 담당했습니다. 디자인 방향(애플풍의 간결함과 모션, 넉넉한 여백, 실사 사진 중심)과 화면 구성을 정하고, AI(Claude)와 협업해 Figma 시안과 웹 프로토타입 구현을 진행했습니다.</p></div></section>
+  <hr class="phr">
+  <section class="prow"><h2>사용 도구</h2><div><p>Figma (디자인, 컴포넌트, 프로토타입, Figma Motion, Figma AI 이미지 생성)</p><p>Claude (구현·자동화 협업)</p><p>HTML / CSS / JavaScript</p><p>GitHub Pages (배포)</p><p>Notion (작업·QA 관리)</p></div></section>
+  <nav class="pjnav" data-pj="catching"></nav>
+  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+</div>
+
 <div id="laladoctor" class="view sub proj">
   <section class="phero">
     <div class="t"><h1>라라닥터</h1><p>SNS 기획 및 제작<br>팔로워 0 → 11.8K 성장</p>
@@ -452,7 +477,7 @@ body.leaving .view.sub{opacity:0}
 <script>
 {
 // 자리(1440 기준 좌표). 목록 순서대로 위에서부터 채움
-const SLOTS=[[679,249,414,414],[133,954,486,450],[619,1666,510,510],[218,2440,510,510],[700,3245,414,414],[133,3912,486,450],[619,4612,510,510],[218,5386,510,510]];
+const SLOTS=[[679,249,414,414],[133,954,486,450],[619,1666,510,510],[218,2440,510,510],[700,3245,414,414],[133,3912,486,450],[619,4612,510,510],[218,5386,510,510],[679,6190,414,414]];
 const cards=[
  {k:'numedy',t:'NUMEDY',d:'로고, 패키지, 브랜드 가이드라인, SNS 캠페인',ph:1,link:'#numedy'},
  {k:'bestwestern',t:'AI 활용 프로젝트 모음',d:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더, 캐릭터 인터랙션 썸네일',link:'#bestwestern'},
@@ -461,7 +486,8 @@ const cards=[
  {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'},
  {k:'atarstar',t:'Atar Star',d:'홈페이지 제작, 아이콘 디자인',link:'#atarstar'},
  {k:'cocacola',t:'Coca-Cola',d:'프로모션 디자인',link:'#cocacola'},
- {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'}
+ {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'},
+ {k:'catching',t:'캐칭 파트너스',d:'랜딩페이지 & 고객 대시보드, 기획·UI/UX·인터랙션 설계',link:'#catching'}
 ];
 cards.forEach((c,i)=>{[c.x,c.y,c.w,c.h]=SLOTS[i]});
 const NOPAGE='상세 페이지가 아직 없어서 연결하지 않았어요';
@@ -518,7 +544,7 @@ const route=()=>{
   hd.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===sec));
   cur.classList.remove('on');
   if(goT){clearTimeout(goT);goT=0}
-  const T={home:'',about:'About',works:'Works',contact:'Contact',numedy:'NUMEDY',bestwestern:'AI 활용 프로젝트 모음',ramnyang:'람냥카페',alibaba:'Alibaba',laladoctor:'라라닥터',atarstar:'Atar Star',cocacola:'Coca-Cola',earnion:'EARNION'};
+  const T={home:'',about:'About',works:'Works',contact:'Contact',numedy:'NUMEDY',bestwestern:'AI 활용 프로젝트 모음',ramnyang:'람냥카페',alibaba:'Alibaba',laladoctor:'라라닥터',atarstar:'Atar Star',cocacola:'Coca-Cola',earnion:'EARNION',catching:'캐칭 파트너스'};
   document.title=(T[id]?T[id]+' · ':'')+'Minseon · Portfolio';
   scrollTo(0,0);fit();
   document.querySelectorAll('.pjnav .bar').forEach(b=>b.style.transform='');
