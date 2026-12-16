@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Minseon · Portfolio","url":"https://minseon.kr/","inLanguage":["ko","en"],"author":{"@type":"Person","name":"Minseon","url":"https://minseon.kr/","jobTitle":"Designer, AI Creator"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&family=Wix+Madefor+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Wix+Madefor+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f7f7f7;--ink:#111;--mute:#777}
 *{box-sizing:border-box;min-width:0}
@@ -226,7 +226,65 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .pjnav .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#111;transform:scaleX(0);transform-origin:left}
 .view.sub{transition:opacity .25s}
 body.leaving .view.sub{opacity:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 캐칭 파트너스 상세(짧은 버전): 기능 소개 애니메이션을 코드로 재생 */
+#catching{padding-top:0}
+#catching .cx-top{width:min(1440px,100%);margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,2.8vw,40px) 0}
+.cx-eb{margin:0 0 20px;font:700 13px/20px Inter;letter-spacing:1.2px;color:var(--mute)}
+#catching h1{margin:0;font:700 clamp(32px,5vw,72px)/1.12 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.04em;word-break:keep-all}
+.cx-btn{display:inline-flex;gap:8px;align-items:center;margin-top:36px;padding:15px 26px;border-radius:999px;background:#111;color:#fff;font:600 15px/22px "Noto Sans KR",Inter,sans-serif;transition:background .2s,transform .2s}
+.cx-btn:hover{background:#333;transform:translateY(-2px)}
+.cx-meta{margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.cx-meta div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid #e3e3e3}
+.cx-meta dt{font:13px/24px "Noto Sans KR",Inter;color:var(--mute)}
+.cx-meta dd{margin:0;font:500 15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px}
+.cx-intro{margin:clamp(64px,8vw,120px) 0 0;max-width:900px;font:24px/44px "Noto Sans KR",Inter,sans-serif;letter-spacing:-.4px;word-break:keep-all}
+.cx-anim{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0}
+.cx-anim>h2,.cx-more>h2{margin:0 0 32px;font:700 16px/25.6px "Noto Sans KR",Inter;letter-spacing:-.5px}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 20px}
+.cx-stage{background:#f5f5f7;border-radius:28px;padding:clamp(14px,2.2vw,32px)}
+.cx-num{margin:20px 0 6px;font:700 15px/22px "Noto Sans KR",Inter;color:#0071E3}.cx-num span{font-family:Inter;margin-right:10px}
+.cx-card h3{margin:0;font:700 20px/30px "Noto Sans KR",Inter;letter-spacing:-.5px;word-break:keep-all}
+.cx-more{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0}
+.cx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px}
+.cx-cards .card .ph{aspect-ratio:311/300}.cx-cards .dogc{display:none}
+#catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+#catching .rv.in{opacity:1;transform:none}
+@media (max-width:760px){.cx-meta{grid-template-columns:1fr}.cx-meta div{grid-template-columns:96px 1fr}.cx-intro{font-size:18px;line-height:32px}.cx-grid{grid-template-columns:1fr;gap:40px}.cx-cards{grid-template-columns:1fr 1fr}.cx-card h3{font-size:17px;line-height:26px}}
+/* 장면: 720x450 고정 화면을 칸에 맞게 줄임 (원본 랜딩페이지 코드) */
+.cx-stage{--ink:#1D1D1F;--sub:#6E6E73;--hair:#E5E5EA;--band:#F5F5F7;--blue:#0071E3;--link:#0066CC;--blue-bg:#E8F1FC;--green:#00A661;--green-bg:#E8F8F0;--red:#FF3B30;--red-bg:#FFEDEE;--ok:#34C759;color:var(--ink);font-family:"Noto Sans KR",Inter,sans-serif}
+.cx-stage .sbox{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:720/450;--k:1}
+.cx-stage .scene{position:absolute;left:0;top:0;width:720px;height:450px;transform:scale(var(--k));transform-origin:0 0;background:#fff0;border-radius:32px}
+.cx-stage .app{position:absolute;left:24px;top:24px;width:672px;height:402px;background:#fff;border:2px solid var(--hair);border-radius:24px}
+.cx-stage .ab{position:absolute;margin:0;white-space:nowrap;letter-spacing:-0.005em}
+.cx-stage .h{font-weight:700;font-size:26px}
+.cx-stage .t20{font-size:20px}.cx-stage .t20m{font-size:20px;font-weight:500}.cx-stage .t18{font-size:18px;color:var(--sub)}
+.cx-stage .tag{display:inline-flex;align-items:center;border-radius:999px;font-weight:700;white-space:nowrap;font-size:18px;padding:4px 14px;line-height:22px}
+.cx-stage .t-blue{background:var(--blue-bg);color:var(--link)}.cx-stage .t-green{background:var(--green-bg);color:var(--green)}.cx-stage .t-red{background:var(--red-bg);color:var(--red)}.cx-stage .t-gray{background:var(--band);color:var(--ink)}
+.cx-stage .box{position:absolute;background:var(--band)}
+.cx-stage .chk{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.cx-stage .chk svg{width:14px;height:10px}
+.cx-stage .ctoast{position:absolute;height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;white-space:nowrap}
+.cx-stage .thumb{position:absolute;border-radius:16px}
+.cx-stage .ring{position:absolute;left:56px;top:112px;width:192px;height:192px}
+.cx-stage .ring circle{fill:none;stroke-width:22}
+.cx-stage .ring .arc{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:151;transform:rotate(-90deg);transform-origin:50% 50%}
+.cx-stage .chart{position:absolute;overflow:visible}
+.cx-stage .chart path{fill:none;stroke:var(--blue);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520}
+.cx-stage .play .ring .arc{animation:cxring 6s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes cxring{0%,6%{stroke-dashoffset:540;opacity:1}40%,94%{stroke-dashoffset:151;opacity:1}100%{stroke-dashoffset:151;opacity:.2}}
+.cx-stage .play .pop{animation:cxpop 6s cubic-bezier(.2,.9,.3,1.3) infinite;animation-delay:var(--a,0s)}
+@keyframes cxpop{0%,12%{opacity:0;transform:scale(.6)}20%,92%{opacity:1;transform:none}100%{opacity:0}}
+.cx-stage .play .slide{animation:cxslide 6s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:var(--a,0s)}
+@keyframes cxslide{0%,8%{opacity:0;transform:translateY(14px)}18%,92%{opacity:1;transform:none}100%{opacity:0}}
+.cx-stage .play .type{animation:cxtype 6s steps(24) infinite;animation-delay:var(--a,0s);overflow:hidden}
+@keyframes cxtype{0%,6%{clip-path:inset(0 100% 0 0);opacity:1}26%,94%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.cx-stage .play .ctoast{animation:cxtoast 6s cubic-bezier(.2,.9,.3,1.2) infinite}
+@keyframes cxtoast{0%,40%{opacity:0;transform:translateY(24px) scale(.95)}48%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px)}}
+.cx-stage .play .pulse{animation:cxpulse 2s ease-in-out infinite}
+@keyframes cxpulse{0%,100%{box-shadow:0 0 16px rgba(0,113,227,.35)}50%{box-shadow:0 0 28px rgba(0,113,227,.6)}}
+.cx-stage .play .chart path{animation:cxdraw 6s ease-out infinite}
+@keyframes cxdraw{0%,10%{stroke-dashoffset:520;opacity:1}50%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#catching .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -405,32 +463,28 @@ body.leaving .view.sub{opacity:0}
 </div>
 
 <div id="catching" class="view sub proj">
-  <section class="phero">
-    <div class="t"><h1>캐칭 파트너스</h1><p style="max-width:560px"><b>랜딩페이지 &amp; 고객 대시보드</b><br>소상공인(카페, 베이커리, 미용실, 필라테스 등)에게 블로그·플레이스·광고·촬영·숏폼·SNS 같은 마케팅 서비스를 크레딧 방식으로 제공하는 ‘캐칭 파트너스’의 브랜드 사이트와 고객 대시보드를 새로 디자인한 프로젝트입니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>기획<br>UI/UX 디자인<br>인터랙션 설계</dd></div><div><dt>기여도</dt><dd>90%</dd></div></dl></div>
+  <video class="pvid" src="img/v/catching.mp4" poster="img/v/catching.webp" width="1920" height="1012" autoplay muted loop playsinline preload="metadata" aria-label="캐칭 파트너스 랜딩페이지 화면 영상"></video>
+  <section class="cx-top">
+    <p class="cx-eb">CATCHING PARTNERS · 2026</p>
+    <h1>캐칭 파트너스,<br>광고주가 믿고 쓰는 대시보드를<br>소개하는 랜딩페이지</h1>
+    <a class="cx-btn" href="https://catching-partners.vercel.app/" target="_blank" rel="noopener">홈페이지 바로가기 <span aria-hidden="true">↗</span></a>
+    <dl class="cx-meta"><div><dt>클라이언트</dt><dd>캐칭 (마케팅 에이전시)</dd></div><div><dt>작업 범위</dt><dd>랜딩페이지 기획·디자인, 대시보드 소개 애니메이션</dd></div><div><dt>내 역할</dt><dd>대시보드가 편하고 믿을 만하다는 걸 화면으로 보여 주기</dd></div><div><dt>기여도</dt><dd>90%</dd></div></dl>
+    <p class="cx-intro">캐칭 파트너스는 마케팅 에이전시 캐칭이 광고주를 위해 만든 대시보드입니다. 광고주는 맡긴 일이 어디까지 왔는지, 크레딧이 어떻게 쓰였는지, 그래서 무엇이 달라졌는지를 직접 확인합니다. 이 랜딩페이지에서 제 역할은 대시보드를 처음 보는 광고주가 ‘쓰기 편하고 믿을 수 있다’고 느끼게 만드는 것이었고, 그래서 기능을 글 대신 실제 화면이 움직이는 짧은 애니메이션으로 보여 줬습니다.</p>
   </section>
-  <video class="pvid" src="img/v/catching.mp4" poster="img/v/catching.webp" width="1920" height="1012" autoplay muted loop playsinline preload="metadata" aria-label="캐칭 파트너스 랜딩페이지 작업 과정 영상"></video>
-  <section class="prow"><h2>랜딩페이지</h2><div><p>기존 사이트 구조를 분석해 12개 섹션으로 다시 구성하고, 홈·서비스·기능 소개·요금·무료 도구·고객지원 멀티페이지로 확장했습니다. 라이트 버전과 다크 버전을 제작했습니다.</p></div></section>
-  <div class="pfig sh " style="--mw:1354px"><img src="img/p/k0.webp" width="1440" height="900" alt="캐칭 파트너스 랜딩페이지 다크 버전 히어로 화면" loading="lazy"></div>
-  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k1.webp" width="1440" height="900" alt="필요한 일만 골라 맡기는 서비스 선택 섹션" loading="lazy"><img src="img/p/k2.webp" width="1440" height="900" alt="가입부터 첫 결과물까지 5단계 이용 방법 섹션" loading="lazy"></div>
-  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k5.webp" width="1440" height="900" alt="기능 소개 페이지 첫 화면" loading="lazy"><img src="img/p/k9.webp" width="1440" height="900" alt="기능 소개 페이지의 성과 화면 챕터" loading="lazy"><img src="img/p/k8.webp" width="1440" height="900" alt="서비스 페이지의 크레딧 목록" loading="lazy"><img src="img/p/k6.webp" width="1440" height="900" alt="요금 페이지의 요금제 카드" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>모션 설계</h2><div><p>기능 소개 8챕터와 랜딩 4장면(히어로 키워드 전환, 스티키 카드, 이용 방법 진행선, 크레딧 카운트업)의 스토리보드를 만들고 스크롤 모션으로 구현했습니다.</p></div></section>
-  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/k3.webp" width="1440" height="900" alt="스크롤에 따라 바뀌는 스티키 카드 장면" loading="lazy"><img src="img/p/k4.webp" width="1440" height="900" alt="크레딧 카운트업 장면" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>고객 대시보드</h2><div><p>라이트 톤의 대시보드 시안과 웹 프로토타입을 만들었습니다.</p></div></section>
-  <div class="pfig sh " style="--mw:1354px"><img src="img/p/d0.webp" width="1440" height="900" alt="캐칭 파트너스 고객 대시보드 홈 화면: 진행 중인 요청, 남은 크레딧, 채널 현황" loading="lazy"></div>
-  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/d1.webp" width="1440" height="900" alt="위젯을 편집할 수 있는 내 대시보드 화면" loading="lazy"><img src="img/p/k7.webp" width="1440" height="900" alt="랜딩페이지 안의 대시보드 소개 섹션" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>호텔 맞춤 대시보드</h2><div><p>WorldHotels 14개 지점의 시안·성과·요청을 한 화면에 모아 보는 맞춤 대시보드로, 인터랙션 화면 12종을 설계했습니다.</p></div></section>
-  <div class="pfig sh " style="--mw:1354px"><img src="img/p/h0.webp" width="1440" height="900" alt="WorldHotels 대시보드: 성과 리포트와 확인할 시안" loading="lazy"></div>
-  <div class="pfig sh g2" style="--mw:1354px"><img src="img/p/h1.webp" width="1440" height="900" alt="WorldHotels 홈 화면: 오늘 챙길 일" loading="lazy"><img src="img/p/h2.webp" width="1440" height="900" alt="지점별 보기 화면" loading="lazy"><img src="img/p/h3.webp" width="1440" height="900" alt="성과 보드 화면" loading="lazy"><img src="img/p/h4.webp" width="1440" height="900" alt="요청하기 화면" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>QA</h2><div><p>노션 이슈 보드로 발견한 이슈를 관리하고 수정했습니다.</p></div></section>
-  <hr class="phr">
-  <section class="prow"><h2>역할</h2><div><p>기획, UI/UX 디자인, 인터랙션 설계를 담당했습니다. 디자인 방향(애플풍의 간결함과 모션, 넉넉한 여백, 실사 사진 중심)과 화면 구성을 정하고, AI(Claude)와 협업해 Figma 시안과 웹 프로토타입 구현을 진행했습니다.</p></div></section>
-  <hr class="phr">
-  <section class="prow"><h2>사용 도구</h2><div><p>Figma (디자인, 컴포넌트, 프로토타입, Figma Motion, Figma AI 이미지 생성)</p><p>Claude (구현·자동화 협업)</p><p>HTML / CSS / JavaScript</p><p>GitHub Pages (배포)</p><p>Notion (작업·QA 관리)</p></div></section>
+  <section class="cx-anim">
+    <h2>대시보드 애니메이션</h2>
+    <div class="cx-grid">
+      <article class="cx-card rv" style="--d:0.00s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="진단 결과 화면: 점수 72점과 바로 고칠 것 3가지"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">진단 결과</p><svg class="ring" viewBox="0 0 192 192" aria-hidden="true"><circle cx="96" cy="96" r="86" stroke="#E5E5EA"/><circle class="arc" cx="96" cy="96" r="86"/></svg><p class="ab " style="left:96px;top:184px;width:112px;text-align:center;font-weight:700;font-size:44px;line-height:53px"><span data-count="72">72</span></p><p class="ab " style="left:300px;top:106px;font-weight:700;font-size:22px">바로 고칠 것 3가지</p><span class="chk pop" style="left:300px;top:164px;--a:0.60s"><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5.2 5.2 8.5 12.5 1.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab t20 slide" style="left:344px;top:165px;--a:0.60s">대표 사진 바꾸기</p><span class="chk pop" style="left:300px;top:220px;--a:0.85s"><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5.2 5.2 8.5 12.5 1.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab t20 slide" style="left:344px;top:221px;--a:0.85s">블로그 제목에 지역 키워드</p><span class="chk pop" style="left:300px;top:276px;--a:1.10s"><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1.5 5.2 5.2 8.5 12.5 1.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab t20 slide" style="left:344px;top:277px;--a:1.10s">플레이스 영업시간 채우기</p><span class="ab tag t-blue pop" style="left:48px;top:340px">1시간 안에 도착</span></div></div></div><p class="cx-num"><span>01</span>무료 진단</p><h3>가입하고 1시간이면 지금 상태가 보여요</h3></article>
+      <article class="cx-card rv" style="--d:0.12s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="리뷰 답글 도구 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">리뷰 답글</p><span class="ab tag t-blue " style="left:180px;top:52px">무료 2회 남음</span><span class="box " style="left:48px;top:108px;width:600px;height:200px;border-radius:20px;"></span><p class="ab t20 type" style="left:72px;top:132px;--a:0.0s">방문해 주셔서 감사합니다!</p><p class="ab t20 type" style="left:72px;top:172px;--a:0.9s">말씀하신 라떼 온도는 바로 확인할게요.</p><p class="ab t20 type" style="left:72px;top:212px;--a:1.8s">다음에도 편하게 들러 주세요 :)</p><span class="ab pulse" style="left:528px;top:324px;width:104px;height:60px;border-radius:999px;border:4px solid #0071E3"></span><span class="ab" style="left:536px;top:332px;height:48px;padding:0 24px;border-radius:999px;background:#fff;border:2px solid #D2D2D7;font-weight:700;font-size:20px;display:flex;align-items:center">복사</span></div></div></div><p class="cx-num"><span>02</span>무료 도구</p><h3>가입 없이 먼저 써 보세요</h3></article>
+      <article class="cx-card rv" style="--d:0.00s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="요청 내역 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">요청 내역</p><span class="ab slide" style="left:48px;top:104px;width:600px;height:80px;background:#F5F5F7;border-radius:20px"></span><p class="ab slide" style="left:72px;top:118px;font-weight:700;font-size:22px">SNS 이미지 3장</p><p class="ab t18 slide" style="left:72px;top:152px;">담당 매니저가 확인하고 있어요</p><span class="ab tag t-blue pop" style="left:524px;top:132px">요청됨</span><span class="ctoast" style="left:192px;top:320px">✓  요청이 들어갔어요</span></div></div></div><p class="cx-num"><span>03</span>요청하기</p><h3>고르고, 확인하고, 요청하면 끝</h3></article>
+      <article class="cx-card rv" style="--d:0.12s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="결과물 승인 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">SNS 이미지 3장</p><span class="ab tag t-green pop" style="left:256px;top:52px">승인됨</span><span class="thumb pop" style="left:48px;top:104px;width:192px;height:192px;background:linear-gradient(135deg,#DDE8FF,#FCE7F3);--a:0.00s"></span><span class="thumb pop" style="left:256px;top:104px;width:192px;height:192px;background:linear-gradient(135deg,#FDE68A,#FCA5A5);--a:0.15s"></span><span class="thumb pop" style="left:464px;top:104px;width:192px;height:192px;background:linear-gradient(135deg,#C7D2FE,#A7F3D0);--a:0.30s"></span><span class="ab tag t-gray " style="left:48px;top:320px">6크레딧 사용</span><span class="ctoast" style="left:300px;top:320px">✓  승인했어요</span></div></div></div><p class="cx-num"><span>04</span>진행 · 결과물</p><h3>맡긴 일이 어디까지 왔는지 보여요</h3></article>
+      <article class="cx-card rv" style="--d:0.00s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="이번 주 일정 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">이번 주 일정</p><span class="ab slide" style="left:48px;top:104px;width:600px;height:60px;background:#F5F5F7;border-radius:16px;--a:0.0s"></span><p class="ab t20m slide" style="left:68px;top:122px;--a:0.0s">화  SNS 이미지 3장 확인</p><span class="ab slide" style="left:48px;top:176px;width:600px;height:60px;background:#F5F5F7;border-radius:16px;--a:0.2s"></span><p class="ab t20m slide" style="left:68px;top:194px;--a:0.2s">목  숏폼 1편 업로드</p><span class="ab slide" style="left:48px;top:248px;width:600px;height:60px;background:#F5F5F7;border-radius:16px;--a:0.4s"></span><p class="ab t20m slide" style="left:68px;top:266px;--a:0.4s">금  주간 보고서</p><span class="ab tag t-red pop" style="left:536px;top:120px">오늘</span></div></div></div><p class="cx-num"><span>05</span>홈 대시보드</p><h3>첫 화면에서 다 보여요</h3></article>
+      <article class="cx-card rv" style="--d:0.12s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="인스타그램 팔로워 그래프 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">인스타그램 팔로워</p><p class="ab " style="left:48px;top:92px;font-weight:700;font-size:40px;line-height:48px"><span data-count="4820" data-sep="1">4,820</span></p><span class="ab tag t-green " style="left:184px;top:108px">+12%</span><svg class="chart" style="left:48px;top:180px;width:380px;height:180px" viewBox="0 0 380 180" aria-hidden="true"><path d="M 0.0 153.4 L 42.2 135.4 L 84.4 140.8 L 126.7 112.0 L 168.9 115.6 L 211.1 90.4 L 253.3 79.6 L 295.6 65.2 L 337.8 43.6 L 380.0 22.0"/></svg><span class="ab slide" style="left:452px;top:120px;width:208px;height:248px;background:#fff;border:2px solid #E5E5EA;border-radius:20px;--a:.5s"></span><span class="thumb slide" style="left:468px;top:136px;width:176px;height:128px;background:linear-gradient(135deg,#DDE8FF,#FCE7F3);--a:.5s"></span><p class="ab slide" style="left:468px;top:280px;font-weight:700;font-size:16px;--a:.5s">반응 좋은 게시물</p><p class="ab slide" style="left:468px;top:312px;font-size:16px;color:#6E6E73;--a:.5s">좋아요 1.2k</p></div></div></div><p class="cx-num"><span>06</span>채널 · 분석</p><h3>숫자는 알아서 모여요</h3></article>
+      <article class="cx-card rv" style="--d:0.00s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="주간 보고서 화면: 플레이스 저장 수 38% 증가"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">무엇이 바뀌었나요</p><p class="ab " style="left:48px;top:112px;font-weight:700;font-size:60px;line-height:72px;color:#0071E3"><span data-count="38" data-prefix="+" data-suffix="%">+38%</span></p><p class="ab t18" style="left:48px;top:196px;font-weight:500">플레이스 저장 수 · 지난주보다</p><svg class="chart" style="left:360px;top:112px;width:280px;height:180px" viewBox="0 0 280 180" aria-hidden="true"><path d="M 0.0 153.4 L 31.1 135.4 L 62.2 140.8 L 93.3 112.0 L 124.4 115.6 L 155.6 90.4 L 186.7 79.6 L 217.8 65.2 L 248.9 43.6 L 280.0 22.0"/></svg></div></div></div><p class="cx-num"><span>07</span>보고서</p><h3>무엇을 했고 무엇이 바뀌었는지, 매주 한 장으로</h3></article>
+      <article class="cx-card rv" style="--d:0.12s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="크레딧 내역 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">크레딧</p><p class="ab " style="left:480px;top:44px;font-weight:700;font-size:40px;line-height:48px"><span data-count="74">74</span></p><span class="ab slide" style="left:48px;top:120px;width:600px;height:60px;background:#F5F5F7;border-radius:16px"></span><p class="ab t20m slide" style="left:68px;top:138px;">SNS 이미지 3장</p><span class="ab tag t-gray slide" style="left:400px;top:136px">사용</span><p class="ab slide" style="left:572px;top:138px;font-weight:700;font-size:20px">−6</p><span class="ab slide" style="left:48px;top:192px;width:600px;height:60px;background:#F5F5F7;border-radius:16px;--a:.3s"></span><p class="ab t20m slide" style="left:68px;top:210px;--a:.3s">숏폼 편집 취소</p><span class="ab tag t-green slide" style="left:400px;top:208px;--a:.3s">돌려드림</span><p class="ab slide" style="left:564px;top:210px;font-weight:700;font-size:20px;color:#00A661;--a:.3s">+8</p><p class="ab t18" style="left:48px;top:320px;">남은 크레딧이 적으면 알림을 보내 드려요</p></div></div></div><p class="cx-num"><span>08</span>크레딧</p><h3>받고, 사고, 쓰는 게 한눈에 보여요</h3></article>
+    </div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" id="cxmore"></div></section>
   <nav class="pjnav" data-pj="catching"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
@@ -494,10 +548,10 @@ const cards=[
  {k:'ramnyang',t:'람냥카페',d:'개인 프로젝트, 생일카페 기획·디자인·공간 연출·운영',link:'#ramnyang'},
  {k:'laladoctor',t:'라라닥터',d:'SNS 기획 및 제작, 팔로워 0 → 11.8K 성장',ph:1,link:'#laladoctor'},
  {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'},
+ {k:'catching',t:'캐칭 파트너스',d:'광고주용 대시보드 소개 랜딩페이지, 대시보드 애니메이션',link:'#catching'},
  {k:'atarstar',t:'Atar Star',d:'홈페이지 제작, 아이콘 디자인',link:'#atarstar'},
  {k:'cocacola',t:'Coca-Cola',d:'프로모션 디자인',link:'#cocacola'},
- {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'},
- {k:'catching',t:'캐칭 파트너스',d:'랜딩페이지 & 고객 대시보드, 기획·UI/UX·인터랙션 설계',link:'#catching'}
+ {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'}
 ];
 cards.forEach((c,i)=>{[c.x,c.y,c.w,c.h]=SLOTS[i]});
 const NOPAGE='상세 페이지가 아직 없어서 연결하지 않았어요';
@@ -512,6 +566,20 @@ document.querySelectorAll('.pjnav').forEach(n=>{
   a.innerHTML=`<a class="allp u" href="#works">← All projects</a><a class="nx" href="${nx.link}"><small>NEXT PROJECT</small><strong>${nx.t}</strong><em>계속 스크롤하면 다음 프로젝트로 넘어가요 ↓</em></a><i class="bar"></i>`;
   n.closest('.view').appendChild(a);n.remove();
 });
+// 캐칭 파트너스: 다른 프로젝트 3개 + 장면 크기 맞춤, 스크롤하면 하나씩 떠오르고 보일 때만 재생
+{
+  const ci=linked.findIndex(c=>c.k==='catching');
+  document.getElementById('cxmore').insertAdjacentHTML('beforeend',[1,2,3].map(j=>cardHTML(linked[(ci+j)%linked.length],false)).join(''));
+  const root=document.getElementById('catching');
+  const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--k',Math.min(1,e.target.clientWidth/720))));
+  root.querySelectorAll('.sbox').forEach(b=>ro.observe(b));
+  const count=el=>{const to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',sep=el.dataset.sep;let t0;const fmt=v=>sep?v.toLocaleString('en-US'):v;
+    const f=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(Math.round(to*e))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  root.querySelectorAll('.rv').forEach(el=>rv.observe(el));
+  const pl=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('play',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(count)}),{threshold:.35});
+  root.querySelectorAll('.sbox').forEach(el=>pl.observe(el));
+}
 // 끝까지 스크롤하면 잠깐 뒤 다음 프로젝트로 이동
 let goT=0;
 addEventListener('scroll',()=>{
