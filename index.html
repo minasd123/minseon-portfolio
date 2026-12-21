@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #111;outline-offset:3px}
 .abs{position:absolute}
 
 /* home: 왼쪽 글·메뉴는 고정, 리스트만 위로 스크롤. 1440 기준 좌표를 화면 너비에 비례해 퍼뜨림 */
-.home{position:relative;--u:calc(min(100vw,2560px)/1440);--s:calc(min(100vw,1560px)/1440);--pad:clamp(20px,3.75vw,72px);height:calc(var(--s)*6874 + 80px)}
+.home{position:relative;--u:calc(min(100vw,2560px)/1440);--s:calc(min(100vw,1560px)/1440);--pad:clamp(20px,3.75vw,72px);height:calc(var(--s)*var(--hh,6874) + 80px)}
 .fx{position:fixed}
 .hi{left:var(--pad);top:clamp(20px,2.3vw,60px);z-index:0;font:700 clamp(46px,6.94vw,108px)/1.09 "Wix Madefor Display",Inter,sans-serif;letter-spacing:0;margin:0}
 .hi span{display:block;white-space:nowrap}
@@ -227,10 +227,10 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .view.sub{transition:opacity .25s}
 body.leaving .view.sub{opacity:0}
 /* 캐칭 파트너스 상세(짧은 버전): 기능 소개 애니메이션을 코드로 재생 */
-#catching{padding-top:0}
-#catching .cx-top{width:min(1440px,100%);margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,2.8vw,40px) 0}
+#catching,#numedy{padding-top:0}
+#catching .cx-top,#numedy .cx-top{width:min(1440px,100%);margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,2.8vw,40px) 0}
 .cx-eb{margin:0 0 20px;font:700 13px/20px Inter;letter-spacing:1.2px;color:var(--mute)}
-#catching h1{margin:0;font:700 clamp(32px,5vw,72px)/1.12 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.04em;word-break:keep-all}
+#catching h1,#numedy h1{margin:0;font:700 clamp(32px,5vw,72px)/1.12 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.04em;word-break:keep-all}
 .cx-btn{display:inline-flex;gap:8px;align-items:center;margin-top:36px;padding:15px 26px;border-radius:999px;background:#111;color:#fff;font:600 15px/22px "Noto Sans KR",Inter,sans-serif;transition:background .2s,transform .2s}
 .cx-btn:hover{background:#333;transform:translateY(-2px)}
 .cx-meta{margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
@@ -247,6 +247,23 @@ body.leaving .view.sub{opacity:0}
 .cx-more{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0}
 .cx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px}
 .cx-cards .card .ph{aspect-ratio:311/300}.cx-cards .dogc{display:none}
+/* NUMEDY 상세 (피그마 05 시안 262:179) */
+#numedy .pvid{aspect-ratio:1440/722;background:#3d5a74}
+.nm-psr{margin:clamp(64px,8vw,120px) 0 0;display:grid;gap:48px}
+.nm-psr div{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.nm-psr h2{margin:0;font:700 16px/19px Inter;letter-spacing:.2px}
+.nm-psr p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all;max-width:560px}
+.nm-blocks{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.nm-blocks img{display:block;width:100%;height:auto}
+.nm-row{display:grid;gap:0}.nm-row.pair{grid-template-columns:1fr 1fr}.nm-row.triple{grid-template-columns:repeat(3,1fr)}
+.nm-pal{display:grid;font-family:Inter,"Noto Sans KR",sans-serif}
+.nm-pal div{position:relative;padding:clamp(20px,2.3vw,32px);color:#fff;display:grid;grid-template-columns:1fr auto;align-content:start;gap:14px 20px}
+.nm-pal .big{min-height:clamp(150px,17.4vw,250px)}.nm-pal .big.k{min-height:clamp(120px,13.2vw,190px)}
+.nm-pal b{font:500 clamp(18px,1.7vw,24px)/1.25 Inter}.nm-pal small{font:13px/16px Inter;opacity:.8;text-align:right;padding-top:6px}
+.nm-pal code{grid-column:1;font:13px/20px Inter;white-space:pre-line;opacity:.85}
+.nm-pal .thin{grid-template-columns:1fr auto;align-items:center;padding-top:10px;padding-bottom:10px;min-height:79px}.nm-pal .thin b{grid-row:1;grid-column:2;font-size:clamp(17px,1.5vw,22px)}.nm-pal .thin code{grid-row:1}
+.nm-pal .ink{color:#1e2021;box-shadow:inset 0 0 0 1px #e3e3e3}
+@media (max-width:760px){.nm-psr div{grid-template-columns:1fr;gap:12px}.nm-row.triple{grid-template-columns:1fr}}
 #catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 #catching .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.cx-meta{grid-template-columns:1fr}.cx-meta div{grid-template-columns:96px 1fr}.cx-intro{font-size:18px;line-height:32px}.cx-grid{grid-template-columns:1fr;gap:40px}.cx-cards{grid-template-columns:1fr 1fr}.cx-card h3{font-size:17px;line-height:26px}}
@@ -301,7 +318,7 @@ body.leaving .view.sub{opacity:0}
   <div class="home">
     <h1 class="fx hi"><span>Hi, I’m</span><span aria-label="Minseon, an AI Creator, a Director, a Designer"><b id="typed" aria-hidden="true" style="font-weight:inherit">Minseon</b><i class="caret" aria-hidden="true"></i></span></h1>
     <div class="fx contact">minseon.clare@gmail.com<br>+82 10 4099 0726</div>
-    <nav class="fx menu"><a href="#about">About Me</a><a href="#works">Works <sup>(9)</sup></a><a href="#contact">Contact</a></nav>
+    <nav class="fx menu"><a href="#about">About Me</a><a href="#works">Works <sup id="wcount">(8)</sup></a><a href="#contact">Contact</a></nav>
     <div class="fx lang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></div>
     <div class="fx copy">© 2026 Minseon. All rights reserved.</div>
     <div class="list" id="cards">
@@ -361,19 +378,45 @@ body.leaving .view.sub{opacity:0}
 </div>
 
 <div id="numedy" class="view sub proj">
-  <section class="phero" style="--band:#dcdbde">
-    <div class="t"><h1>NUMEDY</h1><p>샴푸 브랜드 NUMEDY의 로고와 제품 라벨, 패키지를 디자인했습니다. 로고부터 제품에 적용되는 디자인까지 전체 작업을 담당했습니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>로고<br>라벨<br>패키지</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl></div>
+  <img class="pvid" src="img/p/numedy-hero.webp" width="2880" height="1444" alt="소나무 가지 위 NUMEDY 스캘프 샴푸와 다람쥐">
+  <section class="cx-top">
+    <p class="cx-eb">NUMEDY · BRAND &amp; PACKAGE</p>
+    <h1>NUMEDY,<br>두피 케어 샴푸 브랜드의<br>로고부터 패키지까지</h1>
+    <dl class="cx-meta"><div><dt>클라이언트</dt><dd>GL컴퍼니</dd></div><div><dt>작업 범위</dt><dd>로고 · 라벨 · 패키지 · 브랜드 가이드라인 · SNS 캠페인</dd></div><div><dt>제품</dt><dd>두피 샴푸 750ml · 토닉 120ml</dd></div><div><dt>기여도</dt><dd>100%</dd></div><div><dt>역할</dt><dd>콘셉트 · 로고 · 라벨 · 패키지 디자인 단독 진행</dd></div></dl>
+    <p class="cx-intro">NUMEDY는 두피 케어 샴푸 브랜드로, 로고 디자인부터 제품 라벨, 패키지 디자인까지 담당했습니다.<br><br>패키지는 워드마크가 상자의 모서리를 감싸며 이어지도록 설계해, 두 개의 상자를 나란히 놓으면 하나의 로고가 완성되도록 했습니다.<br><br>실제 제품 출시 이후, 브랜드의 비주얼 아이덴티티를 마케팅 영역까지 확장해 보고자 개인 프로젝트로 가상의 SNS 캠페인을 기획하고 디자인했습니다.</p>
+    <div class="nm-psr">
+      <div><h2>PROBLEM</h2><p>두피 케어 샴푸는 성분과 기능 문구를 앞세운 비슷한 패키지가 많아, 매대에서 브랜드가 구분되기 어렵습니다. 신규 브랜드인 NUMEDY는 원료의 차별점을 긴 설명 없이 전달하고, 샴푸와 토닉이 한 브랜드로 묶여 보이는 일관된 아이덴티티가 필요했습니다.</p></div>
+      <div><h2>SOLUTION</h2><p>NUMEDY의 핵심 원료는 소나무에서 얻은 추출물입니다. 그래서 브랜드의 출발점을 성분표가 아닌 소나무 숲으로 잡았습니다. 솔잎의 딥 그린을 브랜드 컬러로 삼고, 숲에 사는 다람쥐와 솔방울을 비주얼 모티프로 가져와 원료 이야기를 설명 없이도 한눈에 읽히게 했습니다. 이 숲의 분위기가 로고와 라벨, 패키지, SNS 캠페인까지 같은 톤으로 이어집니다.</p></div>
+      <div><h2>RESULT</h2><p>로고, 라벨, 패키지, 리플렛, 브랜드 가이드라인까지 하나의 시스템으로 정리해 실제 제품으로 출시했습니다. 두 상자를 나란히 놓으면 워드마크가 완성되는 패키지 구조로 진열 자체가 브랜드 노출이 되도록 했습니다.</p></div>
+    </div>
   </section>
-  <div class="phbox">대표 제품 이미지 준비 중</div>
-  <section class="prow"><h2>로고 디자인</h2><div><p>최종 로고와 디테일, 적용 예시가 들어갈 자리입니다.</p></div></section>
-  <div class="phbox">로고 이미지 준비 중</div>
-  <hr class="phr">
-  <section class="prow"><h2>라벨 디자인</h2><div><p>제품 라벨의 전체 구성과 정보 배치를 보여줍니다.</p></div></section>
-  <div class="phbox">라벨 이미지 준비 중</div>
-  <hr class="phr">
-  <section class="prow"><h2>패키지 디자인</h2><div><p>완성된 제품 패키지와 적용 디테일이 들어갈 자리입니다.</p></div></section>
-  <div class="phbox">패키지 이미지 준비 중</div>
+  <section class="nm-blocks">
+    <img src="img/p/numedy-logo.webp" width="2240" height="1260" alt="NUMEDY 워드마크 구성 그리드" loading="lazy">
+    <div class="nm-pal" aria-label="NUMEDY 브랜드 컬러">
+      <div class="big" style="background:#002313"><b>DEEP GREEN</b><small>Main</small><code>#002313
+CMYK 85-52-80-70
+RGB 0-35-19</code></div>
+      <div class="big ink" style="background:#fff"><b>WHITE</b><small>Label · Package</small><code>#FFFFFF
+CMYK 0-0-0-0
+RGB 255-255-255</code></div>
+      <div class="big k" style="background:#1e2021"><b>BLACK</b><small>Wordmark · Text</small><code>#1E2021
+CMYK 75-68-67-90
+RGB 30-32-33</code></div>
+      <div class="thin" style="background:#1e5d26"><code>#1E5D26
+CMYK 81-42-76-37
+RGB 30-93-38</code><b>Point Green</b></div>
+      <div class="thin" style="background:#3d5a74"><code>#3D5A74
+RGB 61-90-116</code><b>Dusk Blue</b></div>
+      <div class="thin" style="background:#8a5b3c"><code>#8A5B3C
+RGB 138-91-60</code><b>Pine Brown</b></div>
+      <div class="thin ink" style="background:#f2ede2"><code>#F2EDE2
+RGB 242-237-226</code><b>Cream</b></div>
+    </div>
+    <div class="nm-row pair"><img src="img/p/numedy-06.webp" width="1120" height="1274" alt="다람쥐가 머리카락 사이에 있는 모델 캠페인 사진" loading="lazy"><img src="img/p/numedy-05.webp" width="1120" height="1274" alt="세면대에 담긴 NUMEDY 샴푸와 토닉" loading="lazy"></div>
+    <div class="nm-row pair"><img src="img/p/numedy-08.webp" width="1120" height="1120" alt="거품 낸 머리를 감는 뒷모습" loading="lazy"><img src="img/p/numedy-09.webp" width="1120" height="1120" alt="쏟아지는 물줄기 아래 NUMEDY 샴푸" loading="lazy"></div>
+    <div class="nm-row triple"><img src="img/p/numedy-sns1.webp" width="747" height="933" alt="SNS 카드 Scalp First" loading="lazy"><img src="img/p/numedy-sns2.webp" width="747" height="933" alt="SNS 카드 Calm Balance" loading="lazy"><img src="img/p/numedy-sns3.webp" width="747" height="933" alt="SNS 카드 Daily Ritual" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="numedy"></div></section>
   <nav class="pjnav" data-pj="numedy"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
@@ -484,7 +527,7 @@ body.leaving .view.sub{opacity:0}
       <article class="cx-card rv" style="--d:0.12s"><div class="cx-stage"><div class="sbox"><div class="scene" data-w="720" role="img" aria-label="크레딧 내역 화면"><div class="app"></div><p class="ab h" style="left:48px;top:48px;">크레딧</p><p class="ab " style="left:480px;top:44px;font-weight:700;font-size:40px;line-height:48px"><span data-count="74">74</span></p><span class="ab slide" style="left:48px;top:120px;width:600px;height:60px;background:#F5F5F7;border-radius:16px"></span><p class="ab t20m slide" style="left:68px;top:138px;">SNS 이미지 3장</p><span class="ab tag t-gray slide" style="left:400px;top:136px">사용</span><p class="ab slide" style="left:572px;top:138px;font-weight:700;font-size:20px">−6</p><span class="ab slide" style="left:48px;top:192px;width:600px;height:60px;background:#F5F5F7;border-radius:16px;--a:.3s"></span><p class="ab t20m slide" style="left:68px;top:210px;--a:.3s">숏폼 편집 취소</p><span class="ab tag t-green slide" style="left:400px;top:208px;--a:.3s">돌려드림</span><p class="ab slide" style="left:564px;top:210px;font-weight:700;font-size:20px;color:#00A661;--a:.3s">+8</p><p class="ab t18" style="left:48px;top:320px;">남은 크레딧이 적으면 알림을 보내 드려요</p></div></div></div><p class="cx-num"><span>08</span>크레딧</p><h3>받고, 사고, 쓰는 게 한눈에 보여요</h3></article>
     </div>
   </section>
-  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" id="cxmore"></div></section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" id="cxmore" data-pj="catching"></div></section>
   <nav class="pjnav" data-pj="catching"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
@@ -543,17 +586,19 @@ body.leaving .view.sub{opacity:0}
 // 자리(1440 기준 좌표). 목록 순서대로 위에서부터 채움
 const SLOTS=[[679,249,414,414],[133,954,486,450],[619,1666,510,510],[218,2440,510,510],[700,3245,414,414],[133,3912,486,450],[619,4612,510,510],[218,5386,510,510],[679,6190,414,414]];
 const cards=[
- {k:'numedy',t:'NUMEDY',d:'로고, 패키지, 브랜드 가이드라인, SNS 캠페인',ph:1,link:'#numedy'},
+ {k:'numedy',t:'NUMEDY',d:'로고, 패키지, 브랜드 가이드라인, SNS 캠페인',link:'#numedy'},
  {k:'bestwestern',t:'AI 활용 프로젝트 모음',d:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더, 캐릭터 인터랙션 썸네일',link:'#bestwestern'},
- {k:'ramnyang',t:'람냥카페',d:'개인 프로젝트, 생일카페 기획·디자인·공간 연출·운영',link:'#ramnyang'},
+ {k:'ramnyang',t:'람냥카페',d:'개인 프로젝트, 생일카페 기획·디자인·공간 연출·운영',link:'#ramnyang',hide:1}, // hide:1 = 홈·Works·다음 프로젝트에서 숨김
  {k:'laladoctor',t:'라라닥터',d:'SNS 기획 및 제작, 팔로워 0 → 11.8K 성장',ph:1,link:'#laladoctor'},
  {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'},
  {k:'catching',t:'캐칭 파트너스',d:'광고주용 대시보드 소개 랜딩페이지, 대시보드 애니메이션',link:'#catching'},
  {k:'atarstar',t:'Atar Star',d:'홈페이지 제작, 아이콘 디자인',link:'#atarstar'},
  {k:'cocacola',t:'Coca-Cola',d:'프로모션 디자인',link:'#cocacola'},
  {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'}
-];
+].filter(c=>!c.hide);
 cards.forEach((c,i)=>{[c.x,c.y,c.w,c.h]=SLOTS[i]});
+document.getElementById('wcount').textContent=`(${cards.length})`;
+document.querySelector('.home').style.setProperty('--hh',Math.max(...cards.map(c=>c.y+c.h))+270);
 const NOPAGE='상세 페이지가 아직 없어서 연결하지 않았어요';
 const cardHTML=(c,abs)=>`<a class="${abs?'abs ':''}card ${c.k}" href="${c.link||'#'}" ${c.link?'':`data-nolink="${NOPAGE}"`} ${abs?`style="--x:${c.x};--y:${c.y};--w:${c.w};--h:${c.h}"`:''}><div class="ph">${c.ph?`<div class="ph-ph">${c.t}</div>`:`<img src="img/${c.k}.webp" alt="${c.t} 프로젝트 썸네일" loading="lazy">`}</div><p><b>${c.t}</b>${c.d}</p></a>`;
 document.getElementById('cards').insertAdjacentHTML('beforeend',cards.map(c=>cardHTML(c,true)).join(''));
@@ -568,8 +613,8 @@ document.querySelectorAll('.pjnav').forEach(n=>{
 });
 // 캐칭 파트너스: 다른 프로젝트 3개 + 장면 크기 맞춤, 스크롤하면 하나씩 떠오르고 보일 때만 재생
 {
-  const ci=linked.findIndex(c=>c.k==='catching');
-  document.getElementById('cxmore').insertAdjacentHTML('beforeend',[1,2,3].map(j=>cardHTML(linked[(ci+j)%linked.length],false)).join(''));
+  document.querySelectorAll('.cx-cards[data-pj]').forEach(el=>{const ci=linked.findIndex(c=>c.k===el.dataset.pj);
+    el.insertAdjacentHTML('beforeend',[1,2,3].map(j=>cardHTML(linked[(ci+j)%linked.length],false)).join(''))});
   const root=document.getElementById('catching');
   const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--k',Math.min(1,e.target.clientWidth/720))));
   root.querySelectorAll('.sbox').forEach(b=>ro.observe(b));
@@ -611,7 +656,7 @@ const fit=()=>{
   dc.style.transform=s<1?`scale(${s})`:'';dc.style.marginLeft=s<1?'0':'auto';
   dc.style.marginBottom=s<1?(dc.offsetHeight*(s-1))+'px':'';
 };
-const hdDark=()=>{const v=document.querySelector('#catching.on .pvid');let d=false,c=false;if(v){const r=v.getBoundingClientRect();d=r.top<58&&r.bottom>0;c=d||r.top>=58}hd.classList.toggle('dk',d);hd.classList.toggle('clear',c)};
+const hdDark=()=>{const v=document.querySelector('.view.on .pvid');let d=false,c=false;if(v){const r=v.getBoundingClientRect();d=r.top<58&&r.bottom>0;c=d||r.top>=58}hd.classList.toggle('dk',d);hd.classList.toggle('clear',c)};
 addEventListener('scroll',()=>{hd.classList.toggle('solid',scrollY>40);hdDark()});
 const NAV={about:'about',contact:'contact',works:'works'};
 const route=()=>{
