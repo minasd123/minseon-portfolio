@@ -106,7 +106,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .hd.clear.dk,.hd.clear.dk .lang button,.hd.clear.dk .lang b{color:#fff}.hd.clear.dk .lang button[aria-pressed="true"]{color:#fff}
 .hd .in{max-width:1440px;margin:0 auto;position:relative;height:58px}
 .logo{position:absolute;left:40px;top:17px;font:700 20px/26px Inter;letter-spacing:-1.2px}
-.nav{position:absolute;right:40px;top:17px;display:flex;gap:clamp(16px,3.1vw,45px);font-size:15px;line-height:26px;letter-spacing:-.5px}
+.nav{position:absolute;left:50%;transform:translateX(-50%);top:17px;display:flex;gap:clamp(16px,3.1vw,45px);font-size:15px;line-height:26px;letter-spacing:-.5px}
 .nav a{position:relative}.nav .hl{font-size:15px;line-height:26px;white-space:nowrap;margin:0!important;order:0!important}.nav a.cur{font-weight:700}
 .dhero{height:547px;background:linear-gradient(#d1ced2,#dcdbde);position:relative;overflow:hidden}
 .dhero img{position:absolute;right:40px;top:0;width:703px;height:547px;object-fit:cover;opacity:0;transform:scale(1.04);transition:1s cubic-bezier(.2,.7,.2,1)}
@@ -136,8 +136,8 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 
 /* 서브 페이지 공통 */
 .sub{padding-top:58px;min-height:100vh;flex-direction:column}.sub.on{display:flex}
-.sfoot{margin-top:auto;padding:56px clamp(20px,2.8vw,40px) 36px;font-size:14px;color:var(--mute)}
-@media (max-width:560px){.logo{left:16px;font-size:16px}.nav{right:16px;font-size:11.5px;gap:10px;letter-spacing:-.3px}.nav .hl{font-size:11.5px}}
+.sfoot{margin-top:auto;padding:56px clamp(20px,2.8vw,40px) 36px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.sfoot .flang{font-size:14px;line-height:20px}
+@media (max-width:560px){.nav{font-size:13px;gap:20px;letter-spacing:-.3px}}
 /* about */
 .about{width:min(840px,100% - 40px);margin:0 auto;padding-top:clamp(40px,7vw,90px)}
 .about section{display:grid;grid-template-columns:146px 1fr;gap:0;padding:48px 30px;border-bottom:1px solid #ddd}
@@ -336,8 +336,7 @@ body.leaving .view.sub{opacity:0}
 <!-- End Google Tag Manager (noscript) -->
 
 <header class="hd" id="hd"><div class="in">
-  <a class="logo" href="#home">minseon.</a>
-  <nav class="nav"><a class="u" href="#home">HOME</a><a class="u" href="#about" data-nav="about">ABOUT</a><a class="u" href="#works" data-nav="works">WORKS</a><a class="u" href="#contact" data-nav="contact">CONTACT</a><span class="lang hl" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></nav>
+  <nav class="nav"><a class="u" href="#home">HOME</a><a class="u" href="#about" data-nav="about">ABOUT</a><a class="u" href="#works" data-nav="works">WORKS</a><a class="u" href="#contact" data-nav="contact">CONTACT</a></nav>
 </div></header>
 
 <div id="home" class="view on">
@@ -384,12 +383,12 @@ body.leaving .view.sub{opacity:0}
     </div></section>
     <section><h2>연락처.</h2><p><a class="u" style="position:relative" href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><br>+82 10 4099 0726<br><a class="u" style="position:relative" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">www.linkedin.com/in/min-clare</a></p></section>
   </main>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="works" class="view sub">
   <main class="works" id="worksgrid"></main>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="contact" class="view sub">
@@ -400,7 +399,7 @@ body.leaving .view.sub{opacity:0}
       <div class="info"><a href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><a href="tel:+821040990726">+82 10 4099 0726</a></div>
     </div>
   </main>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="numedy" class="view sub proj pj2">
@@ -444,7 +443,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="numedy"></div></section>
   <nav class="pjnav" data-pj="numedy"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="atarstar" class="view sub proj pj2">
@@ -472,7 +471,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="atarstar"></div></section>
   <nav class="pjnav" data-pj="atarstar"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="cocacola" class="view sub proj pj2">
@@ -496,7 +495,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="cocacola"></div></section>
   <nav class="pjnav" data-pj="cocacola"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="earnion" class="view sub proj pj2">
@@ -524,7 +523,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="earnion"></div></section>
   <nav class="pjnav" data-pj="earnion"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="ramnyang" class="view sub proj pj2">
@@ -545,7 +544,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="ramnyang"></div></section>
   <nav class="pjnav" data-pj="ramnyang"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="alibaba" class="view sub proj pj2 nohero">
@@ -561,7 +560,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="alibaba"></div></section>
   <nav class="pjnav" data-pj="alibaba"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="catching" class="view sub proj pj2">
@@ -588,7 +587,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" id="cxmore" data-pj="catching"></div></section>
   <nav class="pjnav" data-pj="catching"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="laladoctor" class="view sub proj pj2 nohero">
@@ -603,7 +602,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="laladoctor"></div></section>
   <nav class="pjnav" data-pj="laladoctor"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div id="bestwestern" class="view sub proj pj2 nohero">
@@ -632,7 +631,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="bestwestern"></div></section>
   <nav class="pjnav" data-pj="bestwestern"></nav>
-  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
+  <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
 <div class="cursor" id="cur">VIEW PROJECT</div>
