@@ -173,7 +173,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .pj::before{content:"";position:absolute;left:0;right:0;top:58px;height:min(489px,33.96vw);background:var(--band,transparent)}
 .pj img{position:relative}
 #atarstar{--band:#e8e6e7}#cocacola{--band:#000}#earnion{--band:linear-gradient(90deg,#2c9d8b 50%,#00856f 50%)}
-@media (min-width:1441px){#bestwestern{position:relative}#bestwestern::before{content:"";position:absolute;left:0;right:0;top:58px;height:547px;background:linear-gradient(#d1ced2,#dcdbde)}}
+
 .phero{height:489px;background:linear-gradient(#d1ced2,#dcdbde)}
 .phero .t{width:min(1440px,100%);margin:0 auto;padding:56px clamp(20px,2.8vw,40px) 0}
 .phero h1{margin:0 0 15px;font:700 30px/42px Inter,"Noto Sans KR",sans-serif;letter-spacing:-1.5px}
@@ -227,17 +227,17 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .view.sub{transition:opacity .25s}
 body.leaving .view.sub{opacity:0}
 /* 캐칭 파트너스 상세(짧은 버전): 기능 소개 애니메이션을 코드로 재생 */
-#catching,#numedy{padding-top:0}
-#catching .cx-top,#numedy .cx-top{width:min(1440px,100%);margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,2.8vw,40px) 0}
+.pj2{padding-top:0}.pj2.nohero{padding-top:58px}
+.pj2 .cx-top{width:min(1440px,100%);margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,2.8vw,40px) 0}
 .cx-eb{margin:0 0 20px;font:700 13px/20px Inter;letter-spacing:1.2px;color:var(--mute)}
-#catching h1,#numedy h1{margin:0;font:700 clamp(32px,5vw,72px)/1.12 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.04em;word-break:keep-all}
+.pj2 h1{margin:0;font:700 clamp(32px,5vw,72px)/1.12 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.04em;word-break:keep-all}
 .cx-btn{display:inline-flex;gap:8px;align-items:center;margin-top:36px;padding:15px 26px;border-radius:999px;background:#111;color:#fff;font:600 15px/22px "Noto Sans KR",Inter,sans-serif;transition:background .2s,transform .2s}
 .cx-btn:hover{background:#333;transform:translateY(-2px)}
 .cx-meta{margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .cx-meta div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid #e3e3e3}
 .cx-meta dt{font:13px/24px "Noto Sans KR",Inter;color:var(--mute)}
 .cx-meta dd{margin:0;font:500 15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px}
-.cx-intro{margin:clamp(64px,8vw,120px) 0 0;max-width:900px;font:24px/44px "Noto Sans KR",Inter,sans-serif;letter-spacing:-.4px;word-break:keep-all}
+.cx-intro{margin:clamp(64px,8vw,120px) 0 0;max-width:900px;font:16px/28px "Noto Sans KR",Inter,sans-serif;letter-spacing:-.4px;word-break:keep-all}
 .cx-anim{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0}
 .cx-anim>h2,.cx-more>h2{margin:0 0 32px;font:700 16px/25.6px "Noto Sans KR",Inter;letter-spacing:-.5px}
 .cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 20px}
@@ -264,6 +264,32 @@ body.leaving .view.sub{opacity:0}
 .nm-pal .thin{grid-template-columns:1fr auto;align-items:center;padding-top:10px;padding-bottom:10px;min-height:79px}.nm-pal .thin b{grid-row:1;grid-column:2;font-size:clamp(17px,1.5vw,22px)}.nm-pal .thin code{grid-row:1}
 .nm-pal .ink{color:#1e2021;box-shadow:inset 0 0 0 1px #e3e3e3}
 @media (max-width:760px){.nm-psr div{grid-template-columns:1fr;gap:12px}.nm-row.triple{grid-template-columns:1fr}}
+/* 새 상세 레이아웃 공통 (피그마 05 시안) */
+.pj-sec{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.pj-txt{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.pj-txt h2,.pj-h{margin:0;font:700 16px/19px "Noto Sans KR",Inter;letter-spacing:-.3px}.pj-h{margin-bottom:28px}
+.pj-txt p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all;max-width:560px}
+.pj-sec img{display:block;width:100%;height:auto}
+.pj-sec .nm-row{gap:20px;align-items:start}.nm-row.quad{grid-template-columns:repeat(4,1fr)}.nm-row.cols{grid-template-columns:1fr 1fr}.nm-row .col{display:grid;gap:20px}
+.nm-row.single img{width:66%;margin:0 auto}
+.pvideo{position:relative;aspect-ratio:16/9;background:#0c1614}.pvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pj-list{list-style:none;margin:0;padding:0;max-width:620px}
+.pj-list li{display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid #e3e3e3;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all}
+.pj-list li span{font:700 16px/24px Inter;color:var(--mute)}
+.pj-proj{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}.pj-proj .cx-eb{margin-bottom:8px}
+.pj-proj h3{margin:0;font:700 28px/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px;word-break:keep-all}
+.pj-proj>p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all;max-width:520px}
+.cmp{background:#13100e;padding:clamp(24px,4vw,56px) 20px;display:grid;justify-items:center;gap:20px}
+.cmp-stage{position:relative;width:min(100%,560px);aspect-ratio:560/513;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp-line::after{content:"⟷";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:16px/1 Inter}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-range:focus-visible~.cmp-line::after{outline:2px solid #e54538;outline-offset:2px}
+.cmp-tag{position:absolute;top:12px;padding:3px 9px;background:#1f1f1f;color:#fff;font:700 11px/14px Inter;letter-spacing:.8px;pointer-events:none}.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
+.cmp-btns{display:flex;gap:6px}.cmp-btns button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#cfc8c2;font:13px/18px "Noto Sans KR",Inter}.cmp-btns button[aria-pressed="true"]{background:#fff;color:#111}.cmp-btns button:focus-visible{outline:2px solid #fff}
+@media (max-width:760px){.pj-txt,.pj-proj{grid-template-columns:1fr;gap:12px}.nm-row.quad{grid-template-columns:1fr 1fr}.nm-row.cols,.nm-row.pair{grid-template-columns:1fr}.nm-row.single img{width:100%}}
 #catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 #catching .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.cx-meta{grid-template-columns:1fr}.cx-meta div{grid-template-columns:96px 1fr}.cx-intro{font-size:18px;line-height:32px}.cx-grid{grid-template-columns:1fr;gap:40px}.cx-cards{grid-template-columns:1fr 1fr}.cx-card h3{font-size:17px;line-height:26px}}
@@ -377,7 +403,7 @@ body.leaving .view.sub{opacity:0}
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="numedy" class="view sub proj">
+<div id="numedy" class="view sub proj pj2">
   <img class="pvid" src="img/p/numedy-hero.webp" width="2880" height="1444" alt="소나무 가지 위 NUMEDY 스캘프 샴푸와 다람쥐">
   <section class="cx-top">
     <p class="cx-eb">NUMEDY · BRAND &amp; PACKAGE</p>
@@ -421,91 +447,124 @@ RGB 242-237-226</code><b>Cream</b></div>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="atarstar" class="view sub proj">
-  <section class="phero himg" style="--band:#e8e6e7"><img class="hbg" src="img/p/a0.webp" width="1440" height="547" alt="">
-    <div class="t"><h1>ATAR STAR</h1><p>ATAR STAR는 호주의 대학 입학 순위 제도인 ATAR를 준비하는 학생들을 돕는 호주 현지 입시 튜터링 브랜드입니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>로고<br>브랜딩<br>웹 디자인</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl></div>
+<div id="atarstar" class="view sub proj pj2">
+  <img class="pvid light" src="img/p/a0.webp" width="1440" height="547" alt="" style="aspect-ratio:1440/547">
+  <section class="cx-top">
+    <p class="cx-eb">로고 · 브랜딩 · 웹 디자인</p>
+    <h1>ATAR STAR,<br>더 단순하고 쓰기 쉬운<br>로고와 웹사이트</h1>
+    <a class="cx-btn" href="https://atarstartuition.com.au/" target="_blank" rel="noopener" style="background:#ea6625">웹사이트 보기 <span aria-hidden="true">↗</span></a>
+    <dl class="cx-meta"><div><dt>클라이언트</dt><dd>ATAR STAR (호주 입시 튜터링)</dd></div><div><dt>작업 범위</dt><dd>로고 · 브랜딩 · 웹 디자인</dd></div><div><dt>결과물</dt><dd>로고 · 아이콘 세트 · 웹사이트</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl>
+    <p class="cx-intro">ATAR STAR는 호주의 대학 입학 순위 제도인 ATAR를 준비하는 학생들을 돕는 호주 현지 입시 튜터링 브랜드입니다.</p>
   </section>
-  <section class="prow"><h2>로고 제작</h2><div><p>기존 로고가 너무 복잡하고 활용하기 어려워 클라이언트가 새 로고를 요청했습니다.</p><p>더 단순하고 어디에나 쓰기 쉬운 형태를 만드는 데 집중했습니다.</p></div></section>
-  <div class="pfig " style="--mw:837px"><img class="" src="img/p/a1.webp" width="837" height="318" alt="ATAR STAR 기존 로고(As is)와 새 로고(To be) 비교" loading="lazy"></div>
-  <div class="pfig g2" style="--mw:1354px"><img class="" src="img/p/a2.webp" width="672" height="419" alt="ATAR STAR 새 로고의 주황·검정 배경 적용과 Futura PT 서체" loading="lazy"><img class="" src="img/p/a3.webp" width="672" height="419" alt="새 로고를 적용한 검정·주황 노트 목업" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>브랜딩 · 아이콘</h2><div><p>ATAR STAR 웹사이트와 여러 브랜드 접점에서 함께 쓰는 아이콘 세트를 일관된 스타일로 디자인했습니다.</p></div></section>
-  <div class="pfig " style="--mw:1013px"><img class="" src="img/p/a4.webp" width="1013" height="365" alt="ATAR STAR 라인 아이콘 세트 55종" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>웹 디자인</h2><div><p>ATAR를 준비하는 학생과 학부모에게 정보를 명확하게 전달하도록 웹사이트를 처음부터 새로 디자인했습니다.</p><p>클라이언트, 개발자와 긴밀히 협업해 콘텐츠 구조를 잡고, 빠른 상담으로 이어지도록 CTA 버튼을 여러 곳에 배치했습니다.</p></div></section>
-  <a class="pbtn" href="https://atarstartuition.com.au/" target="_blank" rel="noopener">웹사이트 보기</a>
-  <div class="pfig " style="--mw:1109px"><img class="" src="img/p/a5.webp" width="1109" height="623" alt="노트북과 휴대폰에 띄운 ATAR STAR 웹사이트" loading="lazy"></div>
-  <div class="pfig " style="--mw:1354px"><img class="" src="img/p/a6.webp" width="1354" height="713" alt="ATAR STAR 웹사이트 전체 페이지 디자인 모음" loading="lazy"></div>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>로고 제작</h2><p>기존 로고가 너무 복잡하고 활용하기 어려워 클라이언트가 새 로고를 요청했습니다.<br><br>더 단순하고 어디에나 쓰기 쉬운 형태를 만드는 데 집중했습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/a1.webp" width="837" height="318" alt="ATAR STAR 기존 로고(As is)와 새 로고(To be) 비교" loading="lazy"></div>
+    <div class="nm-row pair"><img src="img/p/a2.webp" width="672" height="419" alt="ATAR STAR 새 로고의 주황·검정 배경 적용과 Futura PT 서체" loading="lazy"><img src="img/p/a3.webp" width="672" height="419" alt="새 로고를 적용한 검정·주황 노트 목업" loading="lazy"></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>브랜딩 · 아이콘</h2><p>ATAR STAR 웹사이트와 여러 브랜드 접점에서 함께 쓰는 아이콘 세트를 일관된 스타일로 디자인했습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/a4.webp" width="1013" height="365" alt="ATAR STAR 라인 아이콘 세트 55종" loading="lazy"></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>웹 디자인</h2><p>ATAR를 준비하는 학생과 학부모에게 정보를 명확하게 전달하도록 웹사이트를 처음부터 새로 디자인했습니다.<br><br>클라이언트, 개발자와 긴밀히 협업해 콘텐츠 구조를 잡고, 빠른 상담으로 이어지도록 CTA 버튼을 여러 곳에 배치했습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/a5.webp" width="1109" height="623" alt="노트북과 휴대폰에 띄운 ATAR STAR 웹사이트" loading="lazy"></div>
+    <div class="nm-row one"><img src="img/p/a6.webp" width="1354" height="713" alt="ATAR STAR 웹사이트 전체 페이지 디자인 모음" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="atarstar"></div></section>
   <nav class="pjnav" data-pj="atarstar"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="cocacola" class="view sub proj">
-  <section class="phero himg dark" style="--band:#000"><img class="hbg" src="img/p/c0.webp" width="1440" height="547" alt="">
-    <div class="t"><h1>COCA-COLA</h1><p>에이전시에서 약 3년 반 동안 Coca-Cola 브랜드를 담당하며 다양한 캠페인과 상시 광고물을 디자인했습니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>로고<br>브랜딩<br>웹 디자인</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl></div>
+<div id="cocacola" class="view sub proj pj2">
+  <img class="pvid" src="img/p/c0.webp" width="1440" height="547" alt="" style="aspect-ratio:1440/547;background:#000">
+  <section class="cx-top">
+    <p class="cx-eb">에이전시 · 약 3년 반</p>
+    <h1>Coca-Cola,<br>3년 반 동안 맡은<br>캠페인과 상시 광고물</h1>
+    <a class="cx-btn" href="https://elypecs.com/platform/coke" target="_blank" rel="noopener" style="background:#111">웹사이트 보기 <span aria-hidden="true">↗</span></a>
+    <dl class="cx-meta"><div><dt>소속</dt><dd>에이전시</dd></div><div><dt>기간</dt><dd>약 3년 반</dd></div><div><dt>작업 범위</dt><dd>이커머스 디자인 · 3D 비주얼 · 버추얼 팝업</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl>
+    <p class="cx-intro">에이전시에서 약 3년 반 동안 Coca-Cola 브랜드를 담당하며 다양한 캠페인과 상시 광고물을 디자인했습니다.</p>
   </section>
-  <section class="prow"><h2>이커머스 디자인</h2><div><p>판매를 높이기 위한 다양한 광고 소재를 제작했습니다. 캔 제품의 SKU가 계속 바뀌고 촬영 이미지가 부족한 문제를 해결하기 위해 시즌 비주얼을 3D로 직접 만드는 경우가 많았습니다.</p></div></section>
-  <div class="pfig " style="--mw:1016px"><img class="" src="img/p/c1.webp" width="1016" height="542" alt="코카-콜라 썸머 페스티벌 이커머스 페이지의 모바일·태블릿 화면" loading="lazy"></div>
-  <div class="pfig g2 c1" style="--mw:1354px"><div class="mid"><img class="" src="img/p/c2.webp" width="472" height="694" alt="Coca-Cola Zero Cherry 출시 프로모션 비주얼" loading="lazy"></div><div class="col"><img class="" src="img/p/c3.webp" width="872" height="468" alt="3D 프로그램에서 체리 제로 캔 장면을 작업하는 화면" loading="lazy"><img class="" src="img/p/c4.webp" width="872" height="471" alt="완성된 체리 제로 3D 렌더 장면" loading="lazy"></div></div>
-  <div class="pfig g2 top" style="--mw:1354px"><div><img class="" src="img/p/c5.webp" width="556" height="1082" alt="코카-콜라 브랜드 위크 세로형 프로모션 페이지" loading="lazy" style="max-width:556px"></div><div class="col"><img class="" src="img/p/c6.webp" width="672" height="302" alt="코카-콜라 여름 할인 배너" loading="lazy"><img class="" src="img/p/c7.webp" width="672" height="550" alt="코카-콜라 슈팅배송 프로모션 3D 비주얼" loading="lazy"><img class="" src="img/p/c8.webp" width="672" height="358" alt="슈팅배송 비주얼의 3D 작업 화면" loading="lazy"></div></div>
-  <hr class="phr">
-  <section class="prow"><h2>버추얼 경험</h2><div><p>코로나 시기에 국내 최초의 버추얼 팝업 디자인을 이끌어 몰입감 있는 온라인 쇼핑 경험을 만들었습니다.</p><p>웹 기반 메타버스 공간을 구축할 외부 업체를 직접 찾아 관리했고, 리드 디자이너로서 품질과 크리에이티브 방향을 총괄했습니다.</p></div></section>
-  <div class="pfig " style="--mw:1354px"><img class="" src="img/p/c9.webp" width="1354" height="578" alt="여러 기기에 띄운 코카-콜라 버추얼 팝업 스토어" loading="lazy"></div>
-  <div class="pfig " style="--mw:960px"><img class="" src="img/p/c10.webp" width="960" height="590" alt="코카-콜라 버추얼 팝업 스토어 내부 공간" loading="lazy"></div>
-  <a class="pbtn" href="https://elypecs.com/platform/coke" target="_blank" rel="noopener">웹사이트 보기</a>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>이커머스 디자인</h2><p>판매를 높이기 위한 다양한 광고 소재를 제작했습니다. 캔 제품의 SKU가 계속 바뀌고 촬영 이미지가 부족한 문제를 해결하기 위해 시즌 비주얼을 3D로 직접 만드는 경우가 많았습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/c1.webp" width="1016" height="542" alt="코카-콜라 썸머 페스티벌 이커머스 페이지의 모바일·태블릿 화면" loading="lazy"></div>
+    <div class="nm-row cols"><div class="col"><img src="img/p/c2.webp" width="472" height="694" alt="Coca-Cola Zero Cherry 출시 프로모션 비주얼" loading="lazy"><img src="img/p/c3.webp" width="872" height="468" alt="3D 프로그램에서 체리 제로 캔 장면을 작업하는 화면" loading="lazy"><img src="img/p/c4.webp" width="872" height="471" alt="완성된 체리 제로 3D 렌더 장면" loading="lazy"><img src="img/p/c6.webp" width="672" height="302" alt="코카-콜라 여름 할인 배너" loading="lazy"></div><div class="col"><img src="img/p/c5.webp" width="556" height="1082" alt="코카-콜라 브랜드 위크 세로형 프로모션 페이지" loading="lazy"><img src="img/p/c7.webp" width="672" height="550" alt="코카-콜라 슈팅배송 프로모션 3D 비주얼" loading="lazy"><img src="img/p/c8.webp" width="672" height="358" alt="슈팅배송 비주얼의 3D 작업 화면" loading="lazy"></div></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>버추얼 경험</h2><p>코로나 시기에 국내 최초의 버추얼 팝업 디자인을 이끌어 몰입감 있는 온라인 쇼핑 경험을 만들었습니다.<br><br>웹 기반 메타버스 공간을 구축할 외부 업체를 직접 찾아 관리했고, 리드 디자이너로서 품질과 크리에이티브 방향을 총괄했습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/c9.webp" width="1354" height="578" alt="여러 기기에 띄운 코카-콜라 버추얼 팝업 스토어" loading="lazy"></div>
+    <div class="nm-row one"><img src="img/p/c10.webp" width="960" height="590" alt="코카-콜라 버추얼 팝업 스토어 내부 공간" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="cocacola"></div></section>
   <nav class="pjnav" data-pj="cocacola"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="earnion" class="view sub proj">
-  <section class="phero himg dark" style="--band:#1f9d82"><img class="hbg" src="img/p/e0.webp" width="1440" height="547" alt="">
-    <div class="t"><h1>EARNION</h1><p>‘Earnion’은 금융기관과 협업해 계좌 개설을 유도하는 이벤트를 여는 앱을 만든 브랜드입니다.<br><br>이 프로젝트에서 브랜딩, 에셋 제작, UX/UI 품질 관리를 맡았습니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>로고<br>브랜딩<br>웹 디자인</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl></div>
+<div id="earnion" class="view sub proj pj2">
+  <img class="pvid" src="img/p/e0.webp" width="1440" height="547" alt="" style="aspect-ratio:1440/547">
+  <section class="cx-top">
+    <p class="cx-eb">브랜딩 · 에셋 제작 · UX/UI 품질 관리</p>
+    <h1>EARNION,<br>핀테크 앱 브랜드의<br>브랜딩부터 소셜 운영까지</h1>
+    <dl class="cx-meta"><div><dt>클라이언트</dt><dd>Earnion</dd></div><div><dt>작업 범위</dt><dd>브랜딩 · 에셋 제작 · UX/UI 품질 관리</dd></div><div><dt>성과</dt><dd>인스타그램 팔로워 0 → 1,300 (6개월)</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl>
+    <p class="cx-intro">Earnion은 금융기관과 협업해 계좌 개설을 유도하는 이벤트를 여는 앱을 만든 브랜드입니다. 이 프로젝트에서 브랜딩, 에셋 제작, UX/UI 품질 관리를 맡았습니다.</p>
   </section>
-  <section class="prow"><h2>브랜딩</h2><div><p>모든 문서와 앱 내 그래픽에서 브랜드가 일관되게 보이도록 초기 디자인 가이드라인을 만들었습니다.</p></div></section>
-  <div class="pfig " style="--mw:1354px"><img class="" src="img/p/e1.webp" width="1354" height="664" alt="Earnion 디자인 가이드라인: 그리드, 컬러, 타이포그래피" loading="lazy"></div>
-  <div class="pfig " style="--mw:1354px"><img class="" src="img/p/e2.webp" width="1354" height="510" alt="Earnion 회사 소개서와 미디어 키트 문서 디자인" loading="lazy"></div>
-  <div class="pfig g2" style="--mw:1354px"><img class="" src="img/p/e3.webp" width="672" height="378" alt="Earnion 3D 상점 일러스트" loading="lazy"><img class="" src="img/p/e4.webp" width="672" height="377" alt="Earnion 서비스 전체를 보여주는 3D 일러스트" loading="lazy"></div>
-  <div class="pfig " style="--mw:1440px"><img class="" src="img/p/e5.webp" width="1440" height="180" alt="Earnion 앱에 쓰인 3D 아이콘 8종" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>모션 그래픽</h2><div><p>스타트업 특성상 많은 잠재 투자자에게 브랜드를 알려야 했습니다. Earnion의 정체성을 가장 잘 보여주는 브랜드 필름을 기획하고 제작했습니다.</p><p>스토리보드를 만들고 Cinema 4D로 3D 장면을 제작·렌더링한 뒤, After Effects로 후반 작업과 편집을 마쳤습니다.</p></div></section>
-  <div class="pfig " style="--mw:1354px"><div class="vid"><iframe src="https://player.vimeo.com/video/1092016271?dnt=1" title="Earnion 브랜드 필름" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
-  <hr class="phr">
-  <section class="prow"><h2>소셜 운영</h2><div><p>기존 SNS 채널이 없어 인스타그램 계정 개설을 제안했고, 기획부터 콘텐츠 디자인까지 전 과정을 맡았습니다.</p><p><b>유료 광고 없이 꾸준한 피드 업로드와 한 번의 이벤트만으로 6개월 동안 팔로워를 0에서 1,300명까지 늘렸습니다.</b></p></div></section>
-  <div class="pfig " style="--mw:984px"><img class="" src="img/p/e7.webp" width="984" height="1001" alt="Earnion 인스타그램 계정 화면과 3D 콘텐츠" loading="lazy"></div>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>브랜딩</h2><p>모든 문서와 앱 내 그래픽에서 브랜드가 일관되게 보이도록 초기 디자인 가이드라인을 만들었습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/e1.webp" width="1354" height="664" alt="Earnion 디자인 가이드라인: 그리드, 컬러, 타이포그래피" loading="lazy"></div>
+    <div class="nm-row one"><img src="img/p/e2.webp" width="1354" height="510" alt="Earnion 회사 소개서와 미디어 키트 문서 디자인" loading="lazy"></div>
+    <div class="nm-row pair"><img src="img/p/e3.webp" width="672" height="378" alt="Earnion 3D 상점 일러스트" loading="lazy"><img src="img/p/e4.webp" width="672" height="377" alt="Earnion 서비스 전체를 보여주는 3D 일러스트" loading="lazy"></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>모션 그래픽</h2><p>스타트업 특성상 많은 잠재 투자자에게 브랜드를 알려야 했습니다. Earnion의 정체성을 가장 잘 보여주는 브랜드 필름을 기획하고 제작했습니다.<br><br>스토리보드를 만들고 Cinema 4D로 3D 장면을 제작·렌더링한 뒤, After Effects로 후반 작업과 편집을 마쳤습니다.</p></div>
+    <div class="nm-row one"><img src="img/p/e5.webp" width="1440" height="180" alt="Earnion 앱에 쓰인 3D 아이콘 8종" loading="lazy"></div>
+    <div class="nm-row one"><div class="pvideo"><iframe src="https://player.vimeo.com/video/1092016271?dnt=1" title="Earnion 브랜드 필름" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>소셜 운영</h2><p>기존 SNS 채널이 없어 인스타그램 계정 개설을 제안했고, 기획부터 콘텐츠 디자인까지 전 과정을 맡았습니다.<br><br>유료 광고 없이 꾸준한 피드 업로드와 한 번의 이벤트만으로 6개월 동안 팔로워를 0에서 1,300명까지 늘렸습니다.</p></div>
+    <div class="nm-row single"><img src="img/p/e7.webp" width="984" height="1001" alt="Earnion 인스타그램 계정 화면과 3D 콘텐츠" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="earnion"></div></section>
   <nav class="pjnav" data-pj="earnion"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="ramnyang" class="view sub proj">
-  <section class="phero" style="--band:#dcdbde">
-    <div class="t"><h1>람냥카페</h1><p>개인 프로젝트로 진행한 생일카페입니다. 기획부터 디자인, 공간 연출, 운영까지 직접 맡았습니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>기획<br>디자인<br>공간 연출<br>운영</dd></div><div><dt>구분</dt><dd>개인 프로젝트</dd></div></dl></div>
+<div id="ramnyang" class="view sub proj pj2">
+  <img class="pvid light" src="img/p/r4.webp" width="1600" height="1067" alt="사진이 인쇄된 마스킹테이프 목업" style="aspect-ratio:1440/810;background:#fff">
+  <section class="cx-top">
+    <p class="cx-eb">개인 프로젝트 · 생일카페</p>
+    <h1>람냥카페,<br>기획부터 운영까지 직접 만든<br>생일카페</h1>
+    <dl class="cx-meta"><div><dt>구분</dt><dd>개인 프로젝트</dd></div><div><dt>작업 범위</dt><dd>기획 · 디자인 · 공간 연출 · 운영</dd></div><div><dt>결과물</dt><dd>포스터 · 특전 · 굿즈</dd></div><div><dt>기여도</dt><dd>100%</dd></div></dl>
+    <p class="cx-intro">개인 프로젝트로 진행한 생일카페입니다. 기획부터 디자인, 공간 연출, 운영까지 직접 맡았습니다.</p>
   </section>
-  <section class="prow"><h2>포스터</h2><div><p>카페에 걸었던 손글씨 편지 포스터입니다.</p></div></section>
-  <div class="pfig g2" style="--mw:1100px"><img class="" src="img/p/r1.webp" width="1200" height="1500" alt="손글씨 편지와 햄스터 그림이 들어간 A4 포스터" loading="lazy"><img class="" src="img/p/r2.webp" width="1200" height="1500" alt="손글씨 편지와 고양이 그림이 들어간 A4 포스터" loading="lazy"></div>
-  <hr class="phr">
-  <section class="prow"><h2>특전 · 굿즈</h2><div><p>방문객에게 드린 특전 구성과 안내물입니다.</p></div></section>
-  <div class="pfig " style="--mw:900px"><img class="" src="img/p/r3.webp" width="1400" height="1980" alt="특전 구성 안내: 시리얼볼, 파우치, 토트백, 키링, 마스킹테이프, 캘린더 등" loading="lazy"></div>
-  <div class="pfig " style="--mw:1000px"><img class="" src="img/p/r4.webp" width="1600" height="1067" alt="사진이 인쇄된 마스킹테이프 목업" loading="lazy"></div>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>포스터</h2><p>카페에 걸었던 손글씨 편지 포스터입니다.</p></div>
+    <div class="nm-row pair"><img src="img/p/r1.webp" width="1200" height="1500" alt="손글씨 편지와 햄스터 그림이 들어간 A4 포스터" loading="lazy"><img src="img/p/r2.webp" width="1200" height="1500" alt="손글씨 편지와 고양이 그림이 들어간 A4 포스터" loading="lazy"></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>특전 · 굿즈</h2><p>방문객에게 드린 특전 구성과 안내물입니다.</p></div>
+    <div class="nm-row single"><img src="img/p/r3.webp" width="1400" height="1980" alt="특전 구성 안내: 시리얼볼, 파우치, 토트백, 키링, 마스킹테이프, 캘린더 등" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="ramnyang"></div></section>
   <nav class="pjnav" data-pj="ramnyang"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="alibaba" class="view sub proj">
-  <section class="phero" style="--band:#dcdbde">
-    <div class="t"><h1>Alibaba</h1><p>Alibaba.com의 디지털 브랜드 커뮤니케이션을 위한 SNS 콘텐츠를 디자인했습니다.</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>SNS 콘텐츠 디자인</dd></div></dl></div>
+<div id="alibaba" class="view sub proj pj2 nohero">
+  <section class="cx-top">
+    <p class="cx-eb">캐칭 · SNS 콘텐츠 디자인</p>
+    <h1>Alibaba.com,<br>캠페인과 행사에 맞춘<br>SNS 콘텐츠 디자인</h1>
+    <dl class="cx-meta"><div><dt>소속</dt><dd>캐칭</dd></div><div><dt>작업 범위</dt><dd>SNS 콘텐츠 디자인</dd></div><div><dt>콘텐츠</dt><dd>K-POP · 서밋 초대장 · 프로모션 티저 · CoCreate Pitch 2026</dd></div></dl>
+    <p class="cx-intro">Alibaba.com의 디지털 브랜드 커뮤니케이션을 위한 SNS 콘텐츠를 디자인했습니다.</p>
   </section>
-  <section class="prow"><h2>SNS 콘텐츠</h2><div><p>캠페인과 행사에 맞춰 제작한 인스타그램 콘텐츠입니다.</p></div></section>
-  <div class="pfig g4" style="--mw:1354px"><figure><img class="" src="img/p/l1.webp" width="900" height="1600" alt="K-POP 굿즈 상점 3D 일러스트가 들어간 Alibaba.com 콘텐츠" loading="lazy"><figcaption>K-POP 콘텐츠</figcaption></figure><figure><img class="" src="img/p/l2.webp" width="900" height="1125" alt="AI MEGA WAVE 한국 셀러 서밋 초대장" loading="lazy"><figcaption>서밋 이벤트 초대장</figcaption></figure><figure><img class="" src="img/p/l3.webp" width="900" height="1125" alt="한국 전용 프로모션 COMING SOON 티저" loading="lazy"><figcaption>6월 프로모션 티저</figcaption></figure><figure><img class="" src="img/p/l4.webp" width="900" height="1125" alt="CoCreate Pitch 2026 스타트업 경진대회 안내" loading="lazy"><figcaption>CoCreate Pitch 2026</figcaption></figure></div>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>SNS 콘텐츠</h2><p>캠페인과 행사에 맞춰 제작한 인스타그램 콘텐츠입니다.<br>K-POP 콘텐츠 · 서밋 이벤트 초대장 · 6월 프로모션 티저 · CoCreate Pitch 2026</p></div>
+    <div class="nm-row quad"><img src="img/p/l1.webp" width="900" height="1600" alt="K-POP 굿즈 상점 3D 일러스트가 들어간 Alibaba.com 콘텐츠" loading="lazy"><img src="img/p/l2.webp" width="900" height="1125" alt="AI MEGA WAVE 한국 셀러 서밋 초대장" loading="lazy"><img src="img/p/l3.webp" width="900" height="1125" alt="한국 전용 프로모션 COMING SOON 티저" loading="lazy"><img src="img/p/l4.webp" width="900" height="1125" alt="CoCreate Pitch 2026 스타트업 경진대회 안내" loading="lazy"></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="alibaba"></div></section>
   <nav class="pjnav" data-pj="alibaba"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="catching" class="view sub proj">
+<div id="catching" class="view sub proj pj2">
   <video class="pvid" src="img/v/catching.mp4" poster="img/v/catching.webp" width="1920" height="1012" autoplay muted loop playsinline preload="metadata" aria-label="캐칭 파트너스 랜딩페이지 화면 영상"></video>
   <section class="cx-top">
     <p class="cx-eb">CATCHING PARTNERS · 2026</p>
@@ -532,50 +591,48 @@ RGB 242-237-226</code><b>Cream</b></div>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="laladoctor" class="view sub proj">
-  <section class="phero">
-    <div class="t"><h1>라라닥터</h1><p>SNS 기획 및 제작<br>팔로워 0 → 11.8K 성장</p>
-      <dl class="meta"><div><dt>프로젝트 유형</dt><dd>SNS 기획<br>콘텐츠 제작</dd></div></dl></div>
+<div id="laladoctor" class="view sub proj pj2 nohero">
+  <section class="cx-top">
+    <p class="cx-eb">SNS 기획 · 콘텐츠 제작</p>
+    <h1>라라닥터,<br>SNS 채널을 0에서<br>11.8K 팔로워로</h1>
+    <dl class="cx-meta"><div><dt>작업 범위</dt><dd>SNS 기획 · 콘텐츠 제작</dd></div><div><dt>성과</dt><dd>팔로워 0 → 11.8K</dd></div><div><dt>채널</dt><dd>인스타그램</dd></div></dl>
+    <p class="cx-intro">SNS 채널을 기획하고 콘텐츠를 제작해 팔로워를 0에서 11.8K까지 키웠습니다.</p>
   </section>
-  <section class="prow">
-    <h2>성과</h2>
-    <div><p>SNS 채널을 기획하고 콘텐츠를 제작해 팔로워를 0에서 11.8K까지 키웠습니다.</p>
-      <p class="big">0 <span>→</span> 11.8K</p><p class="cap2">팔로워</p></div>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>성과</h2><p>팔로워 0 → 11.8K</p></div>
   </section>
-  <div class="phbox">이미지 준비 중</div>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="laladoctor"></div></section>
   <nav class="pjnav" data-pj="laladoctor"></nav>
   <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
-<div id="bestwestern" class="view sub proj">
-  <div class="canvas" id="dc">
-    <section class="dhero">
-      <img src="img/bestwestern.webp" alt="모자와 턱시도를 입은 털 인형 강아지 호텔리어">
-      <div class="t"><h1>Best Western</h1><p>강아지 호텔리어 3D 캐릭터<br>마우스를 따라 고개를 돌리는 인터랙티브 웹 캐릭터</p></div>
-    </section>
-    <section class="body">
-      <div class="lt">
-        <p class="eb">AI PRODUCTION HIGHLIGHT</p>
-        <h2>기획부터 최종 구현까지,<br>AI를 활용한 캐릭터 제작</h2>
-        <p class="para">호텔 사이트에 들어갈 강아지 호텔리어 캐릭터를 콘셉트부터 웹 구현까지 맡았습니다. 3D 모델로 고개를 돌리는 레퍼런스 영상(프리비즈)을 먼저 만들어 각도와 움직임의 흐름을 잡고, 이 영상을 바탕으로 털 인형 질감의 AI 영상을 생성했습니다. 컷이 바뀌어도 모자와 유니폼, 얼굴 비율이 흔들리지 않는 결과만 골라 썼고, 최종 영상 265프레임을 정리해 마우스를 따라 고개를 돌리는 인터랙티브 캐릭터로 구현했습니다.</p>
-        <p class="eb">TOOLS &amp; WORKFLOW</p>
-        <ul class="tools">
-          <li><b>Blender</b><span>3D 모델링, 고개를 돌리는 프리비즈 영상(24fps) 제작</span></li>
-          <li><b>Dreamina</b><span>프리비즈를 털 인형 질감의 AI 영상으로 생성</span></li>
-          <li><b>Claude Code</b><span>프레임 추출·정리, 프레임별 고개 방향 측정, 인터랙티브 웹 구현</span></li>
-        </ul>
+<div id="bestwestern" class="view sub proj pj2 nohero">
+  <section class="cx-top">
+    <p class="cx-eb">AI PRODUCTION · CATCHING · 2026</p>
+    <h1>AI 활용 프로젝트 모음,<br>3D 프리비즈로 설계하고<br>AI로 완성한 호텔 영상</h1>
+    <dl class="cx-meta"><div><dt>소속</dt><dd>캐칭 (마케팅 에이전시)</dd></div><div><dt>클라이언트</dt><dd>Best Western</dd></div><div><dt>작업 범위</dt><dd>AI 숏폼 · 3D 프리비즈 · VFX 합성 · 영상 편집</dd></div></dl>
+    <p class="cx-intro">에이전시 캐칭에서 AI 영상 제작을 맡아 진행한 작업을 모았습니다. Best Western 호텔 콘텐츠를 중심으로, Blender 3D 프리비즈로 카메라와 샷을 먼저 설계하고, AI 영상 툴로 장면을 만든 뒤, 편집과 웹 화면까지 이어서 작업했습니다.</p>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>담당 업무</h2><ol class="pj-list"><li><span>01</span>Higgsfield·Kling 등 AI 영상 생성 툴을 활용한 숏폼(릴스·쇼츠·틱톡) 광고·콘텐츠 기획 및 제작</li><li><span>02</span>Blender 기반 3D 프리비즈(Previs) 제작 — 카메라 무빙·레이아웃·샷 구성 사전 설계</li><li><span>03</span>AI 생성 소스와 실사·3D 소스를 결합한 VFX·합성 작업</li><li><span>04</span>영상 편집 및 후반 작업(컷 편집, 자막·모션, 사운드, 색보정)</li><li><span>05</span>AI 에이전트·자동화 툴을 활용한 영상 제작 파이프라인 구축 및 효율화</li><li><span>06</span>최신 AI 영상 툴·모델 리서치 및 실무 적용 테스트</li></ol></div>
+  </section>
+  <section class="pj-sec">
+    <h2 class="pj-h">모음 안의 프로젝트</h2>
+    <div class="cmp" style="--p:50%">
+      <div class="cmp-stage">
+        <img src="img/final.webp" width="560" height="513" alt="털 인형 질감 강아지 최종 컷">
+        <div class="cmp-a"><img src="img/previz.webp" width="640" height="586" alt="3D 점토 질감 강아지 프리비즈 컷"></div>
+        <span class="cmp-tag l">PREVIZ</span><span class="cmp-tag r">FINAL</span>
+        <i class="cmp-line" aria-hidden="true"></i>
+        <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="프리비즈와 최종본 비교 위치">
       </div>
-      <div class="rt">
-        <div class="pair">
-          <figure><figcaption>PREVIZ · 3D 레퍼런스</figcaption><div class="ph"><img src="img/previz.webp" alt="3D 점토 질감 강아지 프리비즈 컷"></div></figure>
-          <figure><figcaption>FINAL · AI 영상</figcaption><div class="ph"><img src="img/final.webp" alt="털 인형 질감 강아지 최종 컷"></div></figure>
-        </div>
-        <p class="cap">같은 컷(고개를 왼쪽으로 돌리는 구간)의 3D 프리비즈와 AI 최종본</p>
-      </div>
-    </section>
-    <nav class="pjnav" data-pj="bestwestern"></nav>
-    <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
-  </div>
+      <div class="cmp-btns"><button type="button" data-v="100">프리비즈만</button><button type="button" data-v="50" aria-pressed="true">반반</button><button type="button" data-v="0">최종만</button></div>
+    </div>
+    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. 가운데 선을 좌우로 끌면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
+  </section>
+  <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="bestwestern"></div></section>
+  <nav class="pjnav" data-pj="bestwestern"></nav>
+  <div class="sfoot">© 2026 Minseon. All rights reserved.</div>
 </div>
 
 <div class="cursor" id="cur">VIEW PROJECT</div>
@@ -625,6 +682,10 @@ document.querySelectorAll('.pjnav').forEach(n=>{
   const pl=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('play',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(count)}),{threshold:.35});
   root.querySelectorAll('.sbox').forEach(el=>pl.observe(el));
 }
+// 프리비즈 ↔ 최종 비교 슬라이더
+document.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('.cmp-range'),bs=c.querySelectorAll('.cmp-btns button');
+  const set=v=>{r.value=v;c.style.setProperty('--p',v+'%');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)))};
+  r.addEventListener('input',()=>set(+r.value));bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.v)))});
 // 끝까지 스크롤하면 잠깐 뒤 다음 프로젝트로 이동
 let goT=0;
 addEventListener('scroll',()=>{
@@ -651,12 +712,8 @@ document.addEventListener('click',e=>{
 });
 
 const hd=document.getElementById('hd');
-const fit=()=>{
-  const s=Math.min(1,document.documentElement.clientWidth/1440),dc=document.getElementById('dc'),v=document.getElementById('bestwestern');
-  dc.style.transform=s<1?`scale(${s})`:'';dc.style.marginLeft=s<1?'0':'auto';
-  dc.style.marginBottom=s<1?(dc.offsetHeight*(s-1))+'px':'';
-};
-const hdDark=()=>{const v=document.querySelector('.view.on .pvid');let d=false,c=false;if(v){const r=v.getBoundingClientRect();d=r.top<58&&r.bottom>0;c=d||r.top>=58}hd.classList.toggle('dk',d);hd.classList.toggle('clear',c)};
+const fit=()=>{};
+const hdDark=()=>{const v=document.querySelector('.view.on .pvid');let d=false,c=false;if(v){const r=v.getBoundingClientRect();c=(r.top<58&&r.bottom>0)||r.top>=58;d=c&&!v.classList.contains('light')}hd.classList.toggle('dk',d);hd.classList.toggle('clear',c)};
 addEventListener('scroll',()=>{hd.classList.toggle('solid',scrollY>40);hdDark()});
 const NAV={about:'about',contact:'contact',works:'works'};
 const route=()=>{
