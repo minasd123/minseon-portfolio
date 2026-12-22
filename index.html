@@ -265,6 +265,16 @@ body.leaving .view.sub{opacity:0}
 .nm-pal .thin{grid-template-columns:1fr auto;align-items:center;padding-top:10px;padding-bottom:10px;min-height:79px}.nm-pal .thin b{grid-row:1;grid-column:2;font-size:clamp(17px,1.5vw,22px)}.nm-pal .thin code{grid-row:1}
 .nm-pal .ink{color:#1e2021;box-shadow:inset 0 0 0 1px #e3e3e3}
 @media (max-width:760px){.nm-psr div{grid-template-columns:1fr;gap:12px}.nm-row.triple{grid-template-columns:1fr}}
+/* ATAR STAR 로고: 심볼을 한 획으로 그린 뒤 글자를 차례로 그림 */
+.al-wrap{position:relative}.al{position:absolute;inset:0;width:100%;height:100%}
+.al-s,.al-p{stroke-dasharray:1 2;stroke-dashoffset:0}
+.al.wait .al-s,.al.wait .al-p{stroke-dashoffset:1.02}
+.al.play .al-s{animation:al-s 8s linear infinite both}
+.al.play .al-p{animation:al-p 8s linear infinite both;animation-delay:calc(var(--i)*.09s)}
+.al.play .al-w{animation:al-w 8s linear infinite both}
+@keyframes al-s{0%{stroke-dashoffset:1.02;animation-timing-function:cubic-bezier(.6,0,.25,1)}34%,86%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.6,0,.3,1)}98%,100%{stroke-dashoffset:-1.02}}
+@keyframes al-p{0%,28%{stroke-dashoffset:1.02;animation-timing-function:cubic-bezier(.5,0,.2,1)}38%,100%{stroke-dashoffset:0}}
+@keyframes al-w{0%,87%{opacity:1}93%,99.9%{opacity:0}100%{opacity:1}}
 /* 새 상세 레이아웃 공통 (피그마 05 시안) */
 .pj-sec{width:min(1440px,100%);margin:0 auto;padding:clamp(80px,8vw,120px) clamp(20px,2.8vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .pj-txt{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
@@ -497,12 +507,19 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="pj-sec">
     <div class="pj-txt"><h2>로고 제작</h2><p>기존 로고가 너무 복잡하고 활용하기 어려워 클라이언트가 새 로고를 요청했습니다.<br><br>더 단순하고 어디에나 쓰기 쉬운 형태를 만드는 데 집중했습니다.</p></div>
-    <div class="nm-row one"><img src="img/p/a1.webp" width="837" height="318" alt="ATAR STAR 기존 로고(As is)와 새 로고(To be) 비교" loading="lazy"></div>
+    <div class="nm-row one"><div class="al-wrap"><img src="img/p/a1.webp" width="837" height="318" alt="ATAR STAR 기존 로고(As is)와 새 로고(To be) 비교" loading="lazy">
+      <svg class="al" id="atarlogo" viewBox="0 0 1120 425.5" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATAR STAR 새 로고가 한 획으로 이어져 그려지는 애니메이션">
+        <defs><clipPath id="alk"><path clip-rule="evenodd" d="M0 0H1860V1401H0zM1253 250H1312V398H1253zM366 782L470 840V772L366 720zM1725 480H1800V660H1725z"/></clipPath><mask id="al0" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:0" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al1" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:1" pathLength="1" d="M280 85H450H365V330" stroke="#fff" stroke-width="56"/></mask><mask id="al2" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:2" transform="translate(378 0)" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al3" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:3" pathLength="1" d="M728 330V84H765C812 84 836 105 836 141S808 198 765 198H730H765L852 335" stroke="#fff" stroke-width="56"/></mask><mask id="al5" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:5" transform="translate(890 0)" pathLength="1" d="M280 85H450H365V330" stroke="#fff" stroke-width="56"/></mask><mask id="al6" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:6" transform="translate(1276 0)" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al7" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:7" transform="translate(898 0)" pathLength="1" d="M728 330V84H765C812 84 836 105 836 141S808 198 765 198H730H765L852 335" stroke="#fff" stroke-width="56"/></mask></defs>
+        <g transform="translate(624.1 200.5) scale(.2117)">
+          <g transform="translate(-528 -1) scale(.2904)"><path class="al-s" clip-path="url(#alk)" pathLength="1" d="M1290 358L895 148L186 551L895 927L1674 568H1760H1700C1560 500 1432 380 1432 240V70V240C1432 420 1255 562 1140 562H1088H1140C1300 562 1408 700 1408 870V1032L917 1305L418 1020V775" stroke="#ea6625" stroke-width="88"/></g>
+          <g class="al-w"><g mask="url(#al0)"><path fill="#111" fill-rule="evenodd" d="M52 323L174 53L298 323H255L227 262H121L94 323zM137 228H212L174 138z"/></g><g mask="url(#al1)"><path fill="#111" fill-rule="evenodd" d="M285 66H445V104H386V323H344V104H285z"/></g><g mask="url(#al2)"><path transform="translate(378 0)" fill="#111" fill-rule="evenodd" d="M52 323L174 53L298 323H255L227 262H121L94 323zM137 228H212L174 138z"/></g><g mask="url(#al3)"><path fill="#111" fill-rule="evenodd" d="M708 66H765C822 66 856 93 856 140C856 180 833 206 797 213L868 323H820L754 215H748V323H708zM748 102V181H762C797 181 815 168 815 141C815 115 797 102 762 102z"/></g><path class="al-p" style="--i:4" pathLength="1" d="M1134 110C1122 92 1104 82 1082 82C1050 82 1027 103 1027 132C1027 166 1056 177 1084 188C1114 200 1141 213 1141 246C1141 281 1114 304 1079 304C1046 304 1022 285 1012 252" stroke="#111" stroke-width="40"/><g mask="url(#al5)"><path transform="translate(890 0)" fill="#111" fill-rule="evenodd" d="M285 66H445V104H386V323H344V104H285z"/></g><g mask="url(#al6)"><path transform="translate(1276 0)" fill="#111" fill-rule="evenodd" d="M52 323L174 53L298 323H255L227 262H121L94 323zM137 228H212L174 138z"/></g><g mask="url(#al7)"><path transform="translate(898 0)" fill="#111" fill-rule="evenodd" d="M708 66H765C822 66 856 93 856 140C856 180 833 206 797 213L868 323H820L754 215H748V323H708zM748 102V181H762C797 181 815 168 815 141C815 115 797 102 762 102z"/></g></g>
+        </g>
+      </svg></div></div>
     <div class="nm-row pair"><img src="img/p/a2.webp" width="672" height="419" alt="ATAR STAR 새 로고의 주황·검정 배경 적용과 Futura PT 서체" loading="lazy"><img src="img/p/a3.webp" width="672" height="419" alt="새 로고를 적용한 검정·주황 노트 목업" loading="lazy"></div>
   </section>
   <section class="pj-sec">
     <div class="pj-txt"><h2>브랜딩 · 아이콘</h2><p>ATAR STAR 웹사이트와 여러 브랜드 접점에서 함께 쓰는 아이콘 세트를 일관된 스타일로 디자인했습니다.</p></div>
-    <div class="nm-row one"><img src="img/p/a4.webp" width="1013" height="365" alt="ATAR STAR 라인 아이콘 세트 55종" loading="lazy"></div>
+    <div class="nm-row one"><img src="img/p/atar-icons.svg" width="1120" height="584" alt="ATAR STAR 라인 아이콘 세트 55종" loading="lazy" style="background:#fff"></div>
   </section>
   <section class="pj-sec">
     <div class="pj-txt"><h2>웹 디자인</h2><p>ATAR를 준비하는 학생과 학부모에게 정보를 명확하게 전달하도록 웹사이트를 처음부터 새로 디자인했습니다.<br><br>클라이언트, 개발자와 긴밀히 협업해 콘텐츠 구조를 잡고, 빠른 상담으로 이어지도록 CTA 버튼을 여러 곳에 배치했습니다.</p></div>
@@ -766,6 +783,14 @@ new IntersectionObserver(([e])=>{
   const t0=performance.now();
   (function loop(n){draw.render((Math.max(0,n-t0)/1000)%draw.DUR);raf=requestAnimationFrame(loop)})(t0);
 },{threshold:.15}).observe(root);
+}
+// ATAR STAR 로고 애니메이션: 화면에 들어오면 처음부터, 완전히 벗어나면 대기
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const al=document.getElementById('atarlogo');al.classList.add('wait');
+  new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting){al.classList.remove('play');al.classList.add('wait')}
+    else if(e.intersectionRatio>=.4){al.classList.add('play');al.classList.remove('wait')}
+  },{threshold:[0,.4]}).observe(al);
 }
 // 끝까지 스크롤하면 잠깐 뒤 다음 프로젝트로 이동
 let goT=0;
