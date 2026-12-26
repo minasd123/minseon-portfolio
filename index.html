@@ -281,8 +281,8 @@ body.leaving .view.sub{opacity:0}
 .pj-proj h3{margin:0;font:700 28px/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px;word-break:keep-all}
 .pj-proj>p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all;max-width:520px}
 .cmp{background:#13100e;padding:clamp(24px,4vw,56px) 20px;display:grid;justify-items:center;gap:20px}
-.cmp-stage{position:relative;width:min(100%,560px);aspect-ratio:560/513;overflow:hidden;user-select:none;touch-action:pan-y}
-.cmp-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-stage{position:relative;width:min(100%,400px);aspect-ratio:9/16;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cmp-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .cmp-line::after{content:"⟷";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:16px/1 Inter}
@@ -290,6 +290,18 @@ body.leaving .view.sub{opacity:0}
 .cmp-range:focus-visible~.cmp-line::after{outline:2px solid #e54538;outline-offset:2px}
 .cmp-tag{position:absolute;top:12px;padding:3px 9px;background:#1f1f1f;color:#fff;font:700 11px/14px Inter;letter-spacing:.8px;pointer-events:none}.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
 .cmp-btns{display:flex;gap:6px}.cmp-btns button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#cfc8c2;font:13px/18px "Noto Sans KR",Inter}.cmp-btns button[aria-pressed="true"]{background:#fff;color:#111}.cmp-btns button:focus-visible{outline:2px solid #fff}
+/* AI 영상 목록: 마우스를 올리면 재생. 프리비즈가 있는 영상(.cmp-stage)은 마우스 위치만큼 비교선이 따라옴 */
+.av-h{margin:clamp(48px,5vw,72px) 0 0;display:grid;gap:6px}.av-h h3{margin:0;font:700 20px/30px "Noto Sans KR",Inter;letter-spacing:-.5px}
+.av-h p{margin:0;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:var(--mute);word-break:keep-all}
+.av-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.av-wide{display:flex;gap:40px 20px;margin-top:20px}.av-wide .av{flex:var(--r) 1 0;min-width:0}
+.av{margin:0}.av .cmp-stage,.av-v{width:100%;aspect-ratio:var(--r,.5625);background:#13100e}
+.av-v{position:relative;overflow:hidden}.av-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av-v:focus-visible{outline:2px solid #e54538;outline-offset:3px}
+.av figcaption{margin-top:14px;font:14px/22px "Noto Sans KR",Inter;letter-spacing:-.3px;color:var(--mute);word-break:keep-all}
+.av figcaption b{display:block;font-weight:700;font-size:16px;line-height:24px;color:#111}
+@media (hover:hover) and (pointer:fine){.cmp-range{pointer-events:none}.cmp-stage{cursor:ew-resize}}
+@media (max-width:760px){.av-list{grid-template-columns:1fr 1fr;gap:28px 12px}.av-wide{flex-direction:column}.av-wide .av{flex:none;width:100%}.av .cmp-tag{top:8px;padding:2px 6px;font-size:10px}.av .cmp-tag.l{left:8px}.av .cmp-tag.r{right:8px}}
 @media (max-width:760px){.pj-txt,.pj-proj{grid-template-columns:1fr;gap:12px}.nm-row.quad{grid-template-columns:1fr 1fr}.nm-row.cols,.nm-row.pair{grid-template-columns:1fr}.nm-row.single img{width:100%}}
 #catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 #catching .rv.in{opacity:1;transform:none}
@@ -659,15 +671,21 @@ RGB 242-237-226</code><b>Cream</b></div>
     <h2 class="pj-h">모음 안의 프로젝트</h2>
     <div class="cmp" style="--p:50%">
       <div class="cmp-stage">
-        <img src="img/final.webp" width="560" height="513" alt="털 인형 질감 강아지 최종 컷">
-        <div class="cmp-a"><img src="img/previz.webp" width="640" height="586" alt="3D 점토 질감 강아지 프리비즈 컷"></div>
+        <video src="img/v/ai/hotel.mp4" poster="img/v/ai/hotel.webp" muted loop playsinline preload="none" aria-label="호텔 이야기 EP.01 최종 영상"></video>
+        <div class="cmp-a"><video src="img/v/ai/hotel-pre.mp4" poster="img/v/ai/hotel-pre.webp" muted loop playsinline preload="none" aria-label="호텔 이야기 EP.01 3D 프리비즈"></video></div>
         <span class="cmp-tag l">PREVIZ</span><span class="cmp-tag r">FINAL</span>
         <i class="cmp-line" aria-hidden="true"></i>
         <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="프리비즈와 최종본 비교 위치">
       </div>
       <div class="cmp-btns"><button type="button" data-v="100">프리비즈만</button><button type="button" data-v="50" aria-pressed="true">반반</button><button type="button" data-v="0">최종만</button></div>
     </div>
-    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. 가운데 선을 좌우로 끌면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
+    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. 마우스를 올리면 두 영상이 함께 재생되고, 가운데 선을 좌우로 움직이면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
+    <div class="av-h"><h3>프리비즈 ↔ 최종 영상</h3><p data-touch="가운데 선을 좌우로 끌면 프리비즈와 최종 영상을 비교해 볼 수 있습니다.">마우스를 올리면 재생되고, 좌우로 움직이면 프리비즈와 최종 영상을 비교해 볼 수 있습니다.</p></div>
+    <div class="av-list" data-av="cmp"></div>
+    <div class="av-wide" data-av="cmpwide"></div>
+    <div class="av-h"><h3>AI 영상</h3><p data-touch="">마우스를 올리면 재생됩니다.</p></div>
+    <div class="av-list" data-av="vid"></div>
+    <div class="av-wide" data-av="vidwide"></div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="bestwestern"></div></section>
   <nav class="pjnav" data-pj="bestwestern"></nav>
@@ -721,10 +739,54 @@ document.querySelectorAll('.pjnav').forEach(n=>{
   const pl=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('play',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(count)}),{threshold:.35});
   root.querySelectorAll('.sbox').forEach(el=>pl.observe(el));
 }
-// 프리비즈 ↔ 최종 비교 슬라이더
-document.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('.cmp-range'),bs=c.querySelectorAll('.cmp-btns button');
-  const set=v=>{r.value=v;c.style.setProperty('--p',v+'%');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)))};
-  r.addEventListener('input',()=>set(+r.value));bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.v)))});
+// AI 영상 목록. f=파일 이름(img/v/ai/), r=가로세로 비율(없으면 9:16). cmp로 시작하는 줄은 <f>-pre.mp4 프리비즈와 비교
+const AV={
+ cmp:[{f:'elevator',t:'엘리베이터 정원 초과',d:'LHAQUA PEELING'},{f:'santa',t:'크리스마스 산타',d:'LHAQUA PEELING'},{f:'train',t:'크리스마스 열차',d:'LHAQUA PEELING'},{f:'newyear',t:'2027 새해',d:'LHAQUA PEELING'}],
+ cmpwide:[{f:'window',t:'Window Stories',d:'개인 작업',r:4/3},{f:'tobugi',t:'토북이',d:'개인 작업',r:16/9}],
+ vid:[{f:'catalog',t:'카탈로그 팝업',d:'LHAQUA PEELING'},{f:'village',t:'라쿠아필링 이장님',d:'LHAQUA PEELING'},{f:'cats',t:'또닥이 vs 뽀또',d:'LHAQUA PEELING'},{f:'dna',t:'DNA',d:'LHAQUA PEELING'},{f:'pepero',t:'11.11 DAY',d:'LHAQUA PEELING'},{f:'snowball',t:'스노우볼',d:'LHALA Doctor'},{f:'rabbit',t:'토끼 스캔',d:'개인 작업'},{f:'snowman',t:'눈 루프 애니메이션',d:'개인 작업'}],
+ vidwide:[{f:'goat',t:'GOAT 다큐',d:'개인 작업',r:7/3},{f:'stay',t:'Stay in Character',d:'개인 작업 · 단편 드라마',r:16/9}]
+};
+const avVideo=(f,l)=>`<video src="img/v/ai/${f}.mp4" poster="img/v/ai/${f}.webp" muted loop playsinline preload="none" aria-label="${l}"></video>`;
+document.querySelectorAll('[data-av]').forEach(el=>{const c=el.dataset.av.startsWith('cmp');
+  el.innerHTML=AV[el.dataset.av].map(v=>`<figure class="av" style="--r:${v.r||.5625}">${c
+    ?`<div class="cmp-stage" style="--p:50%">${avVideo(v.f,v.t+' 최종 영상')}<div class="cmp-a">${avVideo(v.f+'-pre',v.t+' 3D 프리비즈')}</div><span class="cmp-tag l">PREVIZ</span><span class="cmp-tag r">FINAL</span><i class="cmp-line" aria-hidden="true"></i><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="${v.t} 프리비즈와 최종본 비교 위치"></div>`
+    :`<div class="av-v" tabindex="0">${avVideo(v.f,v.t)}</div>`}<figcaption><b>${v.t}</b>${v.d}</figcaption></figure>`).join('')});
+// 재생: 마우스는 올렸을 때, 키보드는 포커스, 터치 화면은 화면 가운데에 왔을 때
+{
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wire=st=>{
+  const [fin,pre]=st.querySelectorAll('video');let raf=0,on=false;
+  // 최종 영상이 기준이고 프리비즈가 따라감. 조금 어긋나면 속도로, 많이 어긋나면 위치로 맞춤
+  const sync=()=>{
+    if(!on)return;
+    if(fin.readyState>2&&pre.readyState>2&&!pre.seeking&&!fin.seeking){
+      const t=Math.min(fin.currentTime,pre.duration-.05),d=pre.currentTime-t;
+      if(Math.abs(d)>.25){pre.currentTime=t;pre.playbackRate=1}else pre.playbackRate=d>.02?.92:d<-.02?1.08:1;
+      if(pre.paused)pre.play().catch(()=>{});
+    }
+    raf=requestAnimationFrame(sync)};
+  const play=()=>{if(on)return;on=true;fin.play().catch(()=>{});if(pre){pre.play().catch(()=>{});raf=requestAnimationFrame(sync)}};
+  const stop=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);fin.pause();if(pre)pre.pause()};
+  st.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))play()});
+  st.addEventListener('focusout',()=>{if(!st.matches(':hover'))stop()});
+  if(mouse){st.addEventListener('pointerenter',play);st.addEventListener('pointerleave',stop)}
+  else if(calm)st.addEventListener('click',()=>on?stop():play());
+  else new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():stop()),{rootMargin:'-45% 0px -45% 0px'}).observe(st);
+  addEventListener('hashchange',stop);
+};
+document.querySelectorAll('.cmp-stage').forEach(st=>{
+  const box=st.closest('.cmp'),host=box||st,r=st.querySelector('.cmp-range'),bs=box?box.querySelectorAll('.cmp-btns button'):[];
+  const set=v=>{r.value=v;host.style.setProperty('--p',v+'%');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)))};
+  r.addEventListener('input',()=>set(+r.value));bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.v)));
+  if(mouse){
+    st.addEventListener('pointermove',e=>{const q=st.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100)))});
+    if(!box)st.addEventListener('pointerleave',()=>set(50));
+  }
+  wire(st);
+});
+document.querySelectorAll('.av-v').forEach(wire);
+if(!mouse)document.querySelectorAll('.av-h p[data-touch]').forEach(p=>{p.textContent=p.dataset.touch;p.hidden=!p.dataset.touch});
+}
 // NUMEDY 로고 그리드 애니메이션 (원본: Drive NUMEDY/07_포트폴리오/로고_그리드_영상/NUMEDY_logo_grid.html)
 // 화면에 들어오면 처음부터 재생하고, 벗어나면 멈춤
 {
