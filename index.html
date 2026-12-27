@@ -281,6 +281,7 @@ body.leaving .view.sub{opacity:0}
 /* 인스타그램 스토리: 숲 사진 위 휴대폰 4개(좁은 화면은 2개씩) */
 .nm-story{display:grid;grid-template-columns:repeat(4,1fr);gap:4.29%;align-items:center;padding:0 7.86%;aspect-ratio:1120/792;background:linear-gradient(rgba(5,15,10,.45),rgba(5,15,10,.45)),url(img/p/numedy-story-bg.webp) center/cover}
 .nm-story img{border-radius:14%/6.45%}
+.fog{position:relative;overflow:hidden}.fog canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y}.fog.on canvas{opacity:1}
 @media (max-width:760px){.nm-psr div{grid-template-columns:1fr;gap:16px}.nm-blocks,.nm-blocks .nm-row{gap:12px}.nm-row.triple{grid-template-columns:1fr}.nm-story{grid-template-columns:1fr 1fr;gap:20px;padding:32px;aspect-ratio:auto}}
 /* ATAR STAR 로고: 심볼을 한 획으로 그린 뒤 글자를 차례로 그림 */
 .al-s,.al-p{stroke-dasharray:1 2;stroke-dashoffset:0}
@@ -596,8 +597,7 @@ RGB 242-237-226</code><b>Cream</b></div>
     <div class="nm-row pair"><img src="img/p/numedy-14.webp" width="1120" height="840" alt="NUMEDY 쇼핑백과 샴푸, 토닉" loading="lazy"><img src="img/p/numedy-15.webp" width="1024" height="768" alt="NUMEDY 쇼핑백과 선물 상자" loading="lazy"></div>
     <h2 class="pj-h">SNS 캠페인 (개인 작업)</h2>
     <div class="nm-row triple"><img src="img/p/numedy-sns1.webp" width="747" height="933" alt="SNS 카드 Scalp First" loading="lazy"><img src="img/p/numedy-16.webp" width="746" height="934" alt="샴푸와 토닉 상자를 나란히 놓은 제품 컷" loading="lazy"><img src="img/p/numedy-sns2.webp" width="747" height="933" alt="SNS 카드 Calm Balance" loading="lazy"></div>
-    <picture><source media="(max-width:760px)" srcset="img/p/numedy-fog-m.webp" width="960" height="1200"><img src="img/p/numedy-fog.webp" width="2240" height="933" alt="김이 서린 유리를 닦아 쓴 NUMEDY 로고 사이로 소나무 숲이 보이는 SNS 이미지" loading="lazy"></picture>
-    <div class="nm-row triple"><img src="img/p/numedy-17.webp" width="652" height="816" alt="솔숲 사이에 놓인 샴푸 병" loading="lazy"><img src="img/p/numedy-sns3.webp" width="747" height="933" alt="SNS 카드 Daily Ritual" loading="lazy"><img src="img/p/numedy-18.webp" width="652" height="816" alt="빛이 드는 소나무 숲" loading="lazy"></div>
+    <div class="nm-row triple"><img src="img/p/numedy-17.webp" width="652" height="816" alt="솔숲 사이에 놓인 샴푸 병" loading="lazy"><img src="img/p/numedy-sns3.webp" width="747" height="933" alt="SNS 카드 Daily Ritual" loading="lazy"><div class="fog" role="img" aria-label="김이 서린 유리에 적힌 NUMEDY 로고. 문지르면 김이 닦이며 뒤에 있는 소나무 숲이 보입니다" data-logo="img/p/numedy-wordmark.webp"><img src="img/p/numedy-18.webp" width="652" height="816" alt="" loading="lazy"><canvas></canvas></div></div>
     <div class="nm-story" role="img" aria-label="NUMEDY 인스타그램 스토리 4장을 휴대폰 화면에 넣은 모습"><img src="img/p/numedy-story1.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story2.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story3.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story4.webp" width="400" height="868" alt="" loading="lazy"></div>
   </section>
   <nav class="pjnav" data-pj="numedy"></nav>
@@ -1181,6 +1181,101 @@ if(seen())begin();else{const w=()=>{if(seen()){removeEventListener('hashchange',
     setTimeout(tick,110)}
   setTimeout(tick,1800);
 })();
+</script>
+<script>
+/* NUMEDY: 문지르면 김이 닦이는 카드. 뒷배경은 .fog 안 img의 파일만 바꾸면 됨 */
+document.querySelectorAll('.fog').forEach(box=>{
+const img=box.querySelector('img'),cv=box.querySelector('canvas'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gl=cv.getContext('webgl',{alpha:false,antialias:false});if(!gl)return; // WebGL이 없으면 사진만 보임
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D S,B,M,D,L;uniform vec2 R;uniform vec4 Q;uniform float P;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+void main(){vec2 px=v*R;
+ vec2 wob=(vec2(n(px*.11),n(px*.11+40.))-.5);
+ float w=smoothstep(.12,.62,texture2D(M,v+wob*3.6/R).a);
+ vec2 q=(v+wob*1.6/R-Q.xy)/Q.zw;float l=0.;
+ if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)l=texture2D(L,q).a*smoothstep(q.x-.05,q.x+.05,P*1.1-.05);
+ float c=max(w,l),e=c*(1.-c)*4.;
+ vec3 b=texture2D(B,v).rgb;b=mix(b,dot(b,vec3(.333))*vec3(.8,1.16,.97),.55);
+ float k=.56+.10*(n(v*3.)-.5)+.06*(n(v*9.+7.)-.5)+.1*(v.y-.5);
+ vec3 fog=mix(b,vec3(.82,.905,.855),k);fog*=1.+.05*(n(px*.7)-.5)+.03*(h(px)-.5)+.10*e;
+ vec3 col=mix(fog,texture2D(S,v).rgb*(1.-.12*e),c*.97);
+ vec4 d=texture2D(D,v);float a=smoothstep(.35,.65,d.a);vec2 m=d.rg*2.-1.;
+ vec3 r=texture2D(B,clamp(v-m*.16,0.,1.)).rgb;r=mix(r,col,.5)*(1.02+.24*m.y)+.02;
+ r+=.45*(1.-smoothstep(.05,.3,distance(m,vec2(-.34,-.46))));
+ gl_FragColor=vec4(mix(col,r,a*.88),1.);}`;
+let prog,tex={},U={},logo,sharp,wipe,wx,water,dx,W=0,H=0,d=1,brush,rad;
+let beads=[],gone=[],runs=[],reveal=calm?1:0,start=0,last=0,fadeAt=0,seen=false,on=false,raf=0,pos=null,walked=0;
+// 물방울 한 알: 빨강·초록에 표면이 기운 방향을 담음
+const drop=(()=>{const s=64,c=mk(s,s),x=c.getContext('2d'),o=x.createImageData(s,s);
+ for(let j=0;j<s;j++)for(let i=0;i<s;i++){const u=(i+.5)/s*2-1,t=(j+.5)/s*2-1,r=Math.hypot(u,t),k=(j*s+i)*4;
+  o.data[k]=(u*.5+.5)*255;o.data[k+1]=(t*.5+.5)*255;o.data[k+2]=255;o.data[k+3]=Math.max(0,Math.min(1,(1-r)*7))*255}
+ x.putImageData(o,0,0);return c})();
+const texture=(name,src)=>{const t=tex[name]||(tex[name]=gl.createTexture());gl.activeTexture(gl.TEXTURE0+'SBMDL'.indexOf(name));gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+ for(const[k,x]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,x)};
+const program=()=>{prog=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(prog,o)}
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ for(const k of'SBMDLRQP')U[k]=gl.getUniformLocation(prog,k);[...'SBMDL'].forEach((k,i)=>gl.uniform1i(U[k],i));return true};
+const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;d=Math.min(devicePixelRatio||1,2);
+ const w=Math.round(r.width*d),h=Math.round(r.height*d);if(w===W&&h===H)return;W=cv.width=w;H=cv.height=h;gl.viewport(0,0,W,H);
+ sharp=mk(W,H);const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k,sx=sharp.getContext('2d');
+ sx.imageSmoothingQuality='high';sx.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);
+ // 줄였다가 다시 키워서 흐리게
+ let s=sharp;const to=f=>{const c=mk(f,f*H/W),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,c.width,c.height);s=c};
+ [W/2,W/4,W/8,W/16,14,28,56,112].forEach(to);
+ wipe=mk(W,H);wx=wipe.getContext('2d');water=mk(W,H);dx=water.getContext('2d');
+ rad=Math.max(24,Math.min(42,r.width*.09))*d;const g=wx.createRadialGradient(0,0,rad*.35,0,0,rad);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');brush=g;
+ beads=Array.from({length:Math.round(r.width*r.height/1500)},()=>({x:rnd(0,W),y:rnd(0,H),r:(Math.random()<.12?rnd(2.2,3.6):rnd(.7,1.7))*d,g:1}));gone=[];runs=[];
+ texture('S',sharp);texture('B',s);texture('L',logo);
+ const lw=.82,lh=lw*W*logo.naturalHeight/logo.naturalWidth/H;gl.uniform2f(U.R,W/d,H/d);gl.uniform4f(U.Q,(1-lw)/2,.42-lh/2,lw,lh)};
+const stamp=(x,y,r)=>{wx.save();wx.translate(x,y);wx.scale(r/rad,r/rad);wx.fillStyle=brush;wx.beginPath();wx.arc(0,0,rad,0,7);wx.fill();wx.restore()};
+const run=(x,y,len)=>{if(!calm&&runs.length<16)runs.push({x,y,r:rnd(2.1,3.3)*d,end:Math.min(H*.985,y+len*d),v:rnd(.4,.9)*d,ph:rnd(0,6),hold:rnd(0,350)})};
+const step=now=>{
+ for(const o of runs){if(o.hold>0){o.hold-=16;continue}
+  o.y+=o.v*(.55+.9*Math.abs(Math.sin(o.y/(26*d)+o.ph)));o.x+=Math.sin(o.y/(24*d)+o.ph)*.1*d;stamp(o.x,o.y-o.r*.4,o.r*1.25);
+  if(Math.random()<.02)beads.push({x:o.x+rnd(-1,1)*d,y:o.y-o.r*2.4,r:rnd(.6,1.2)*d,g:1,tmp:1});
+  if(o.y>=o.end){o.done=1;beads.push({x:o.x,y:o.y,r:o.r,g:1,tmp:1})}}
+ runs=runs.filter(o=>!o.done);
+ // 2.5초 동안 건드리지 않으면 김이 다시 서림
+ if(!calm&&now-last>2500&&now-fadeAt>110){fadeAt=now;wx.globalCompositeOperation='destination-out';wx.fillStyle='rgba(0,0,0,.03)';wx.fillRect(0,0,W,H);wx.globalCompositeOperation='source-over';
+  for(let i=0;i<3&&gone.length&&now-last>6000;i++){const b=gone.splice(Math.random()*gone.length|0,1)[0];b.g=0;beads.push(b)}
+  if(now-last>6000)beads=beads.filter(b=>!b.tmp||Math.random()>.03)}
+};
+const draw=()=>{dx.clearRect(0,0,W,H);
+ for(const b of beads){if(b.g<1)b.g=Math.min(1,b.g+.03);const r=b.r*b.g*1.12;dx.drawImage(drop,b.x-r,b.y-r*1.06,r*2,r*2.12)}
+ for(const o of runs){const r=o.r*1.15;dx.drawImage(drop,o.x-r,o.y-r*1.5,r*2,r*2.7)}
+ texture('M',wipe);texture('D',water);gl.uniform1f(U.P,reveal);gl.drawArrays(gl.TRIANGLES,0,3)};
+const loop=now=>{raf=0;if(!on)return;
+ if(reveal<1&&start){const t=Math.min(1,(now-start)/1700);reveal=t<.5?2*t*t:1-2*(1-t)*(1-t);if(t===1){reveal=1;last=now;for(const x of[.135,.515,.925])run(W*(.09+.82*x),H*.42+W*.82*.0675,rnd(30,110))}}
+ step(now);draw();
+ if((reveal<1&&start)||runs.length||(!calm&&(gone.length||now-last<17000)))raf=requestAnimationFrame(loop)};
+const wake=()=>{if(on&&!raf)raf=requestAnimationFrame(loop)};
+const rub=(cx,cy)=>{if(!W)return;const r=cv.getBoundingClientRect(),x=(cx-r.left)/r.width*W,y=(cy-r.top)/r.height*H,a=pos||{x,y},s=Math.hypot(x-a.x,y-a.y),n=Math.max(1,Math.ceil(s/(rad*.22)));
+ for(let i=1;i<=n;i++){const u=a.x+(x-a.x)*i/n,t=a.y+(y-a.y)*i/n;stamp(u,t,rad*rnd(.94,1.04));
+  beads=beads.filter(b=>{if(Math.hypot(b.x-u,b.y-t)>rad*.72)return true;if(!b.tmp)gone.push(b);return false});
+  if(s>1&&Math.random()<.22){const k=(Math.random()<.5?-1:1)*rad*rnd(.72,.9)/s;beads.push({x:u-(y-a.y)*k,y:t+(x-a.x)*k,r:rnd(.6,1.5)*d,g:0,tmp:1})}}
+ walked+=s;if(walked>rad*3.2){walked=0;run(x+rnd(-.4,.4)*rad,y+rad*.62,rnd(40,190))}
+ pos={x,y};last=performance.now();wake()};
+const off=()=>{pos=null};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')rub(e.clientX,e.clientY)});
+cv.addEventListener('pointerleave',off);
+// 휴대폰에서는 화면을 내리는 손가락에도 닦이게 하고, 스크롤은 막지 않음
+cv.addEventListener('touchstart',e=>{off();rub(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+cv.addEventListener('touchmove',e=>rub(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+cv.addEventListener('touchend',off);cv.addEventListener('touchcancel',off);
+cv.addEventListener('webglcontextlost',()=>{on=false;box.classList.remove('on')});
+const ready=async()=>{img.loading='eager';logo=new Image();logo.src=box.dataset.logo;await Promise.all([img.decode(),logo.decode()]);
+ if(!program())return;size();draw();box.classList.add('on');
+ new ResizeObserver(()=>{size();if(W)draw()}).observe(box);
+ new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!start&&e.intersectionRatio>=.45)start=performance.now();wake()},{threshold:[0,.45]}).observe(box)};
+new IntersectionObserver(([e],io)=>{if(e.isIntersecting&&!seen){seen=true;io.disconnect();ready().catch(()=>{})}},{rootMargin:'400px 0px'}).observe(box);
+});
 </script>
 <script>
 /* 언어: 메인의 KO / EN 선택에 따라 About을 한국어·영어로 보여줌 */
