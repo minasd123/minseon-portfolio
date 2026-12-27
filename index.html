@@ -59,7 +59,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #111;outline-offset:3px}
 .menu a::after,.u::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s}
 .menu a:hover::after,.u:hover::after{transform:scaleX(1);transform-origin:left}
 .menu sup{font-size:12px}
-.copy{left:calc(var(--pad) + 73px);bottom:29px;z-index:0;font-size:14px;color:#6b6b6b;letter-spacing:-.47px}
+.view:not(#about) .lang{display:none} /* 영어 버전은 About에만 있어 다른 페이지에서는 숨김 */
+.copy{left:var(--pad);bottom:29px;z-index:0;font-size:14px;color:#6b6b6b;letter-spacing:-.47px}
 .list{position:absolute;inset:0;z-index:1;pointer-events:none}
 .lang{left:var(--pad);bottom:30px;z-index:0;font-size:16px;line-height:19px}.lang b{font-weight:400;color:#6b6b6b}.lang button{all:unset;cursor:pointer;color:#6b6b6b}.lang button:focus-visible{outline:2px solid #111;outline-offset:3px}.lang button[aria-pressed="true"]{color:#111;text-decoration:underline}
 html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:none}
@@ -75,7 +76,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
   .list{order:3;position:static;display:grid;gap:56px;margin-top:48px}
   .home .card{position:static;width:100%}
   .home .card .ph{height:auto;aspect-ratio:1}
-  .lang{order:8;margin-top:64px}.copy{order:9;margin-top:10px}
+  .lang{order:8;margin-top:64px}.copy{order:9;margin-top:64px}
   .cursor{display:none}
 }
 .card{cursor:none;display:block;color:inherit}
@@ -502,7 +503,7 @@ br.mb{display:none}
 
 <div id="contact" class="view sub">
   <main class="ct">
-    <h1>Currently I'm open to new opportunities,<br>Feel free to reach out</h1>
+    <h1>I’m currently open to new opportunities.<br>Feel free to reach out.</h1>
     <div class="row">
       <div class="links"><a class="u" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">↗&ensp;LinkedIn</a><!-- 이력서 파일이 정해지면 되살리기: <a class="u" href="resume.pdf" download>↓&ensp;Resume</a> --></div>
       <div class="info"><a href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><a href="tel:+821040990726">+82 10 4099 0726</a></div>
@@ -593,7 +594,7 @@ RGB 242-237-226</code><b>Cream</b></div>
     <div class="nm-row pair"><img src="img/p/numedy-11.webp" width="1120" height="1400" alt="스캘프 샴푸 상자와 병" loading="lazy"><img src="img/p/numedy-12.webp" width="1120" height="1400" alt="스캘프 토닉 상자와 병" loading="lazy"></div>
     <img src="img/p/numedy-13.webp" width="2240" height="1260" alt="나란히 놓아 NUMEDY 로고가 완성된 샴푸 상자" loading="lazy">
     <div class="nm-row pair"><img src="img/p/numedy-14.webp" width="1120" height="840" alt="NUMEDY 쇼핑백과 샴푸, 토닉" loading="lazy"><img src="img/p/numedy-15.webp" width="1024" height="768" alt="NUMEDY 쇼핑백과 선물 상자" loading="lazy"></div>
-    <h2 class="pj-h">SNS 캠페인</h2>
+    <h2 class="pj-h">SNS 캠페인 (개인 작업)</h2>
     <div class="nm-row triple"><img src="img/p/numedy-sns1.webp" width="747" height="933" alt="SNS 카드 Scalp First" loading="lazy"><img src="img/p/numedy-16.webp" width="746" height="934" alt="샴푸와 토닉 상자를 나란히 놓은 제품 컷" loading="lazy"><img src="img/p/numedy-sns2.webp" width="747" height="933" alt="SNS 카드 Calm Balance" loading="lazy"></div>
     <div class="nm-row triple"><img src="img/p/numedy-17.webp" width="652" height="816" alt="솔숲 사이에 놓인 샴푸 병" loading="lazy"><img src="img/p/numedy-sns3.webp" width="747" height="933" alt="SNS 카드 Daily Ritual" loading="lazy"><img src="img/p/numedy-18.webp" width="652" height="816" alt="빛이 드는 소나무 숲" loading="lazy"></div>
     <div class="nm-story" role="img" aria-label="NUMEDY 인스타그램 스토리 4장을 휴대폰 화면에 넣은 모습"><img src="img/p/numedy-story1.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story2.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story3.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story4.webp" width="400" height="868" alt="" loading="lazy"></div>
@@ -712,7 +713,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="pj-sec">
     <div class="pj-txt"><h2>모션 그래픽</h2><p>스타트업 특성상 많은 잠재 투자자에게 브랜드를 알려야 했습니다. EARNION의 정체성을 가장 잘 보여주는 브랜드 필름을 기획하고 제작했습니다.<br><br>스토리보드를 만들고 Cinema 4D로 3D 장면을 제작·렌더링한 뒤, After Effects로 후반 작업과 편집을 마쳤습니다.</p></div>
-    <div class="pvideo"><iframe src="https://player.vimeo.com/video/1092016271?dnt=1" title="EARNION 브랜드 필름" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="pvideo"><iframe src="https://player.vimeo.com/video/1092016271?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="EARNION 브랜드 필름" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
     <div class="nm-row cols"><img src="img/p/earnion-film1.webp" width="1100" height="619" alt="브랜드 필름의 3D 상점 장면" loading="lazy"><img src="img/p/earnion-film2.webp" width="915" height="514" alt="브랜드 필름의 3D 마을 전체 장면" loading="lazy"></div>
   </section>
   <section class="pj-sec">
@@ -826,7 +827,7 @@ RGB 242-237-226</code><b>Cream</b></div>
     <div class="pj-txt li" style="margin:0"><h2>담당 업무</h2><ol class="pj-list"><li><span>01</span>Higgsfield·Kling 등 AI 영상 생성 툴을 활용한 숏폼(릴스·쇼츠·틱톡) 광고·콘텐츠 기획 및 제작</li><li><span>02</span>Blender 기반 3D 프리비즈(Previs) 제작<br>카메라 무빙·레이아웃·샷 구성 사전 설계</li><li><span>03</span>AI 생성 소스와 실사·3D 소스를 결합한 VFX·합성 작업</li><li><span>04</span>영상 편집 및 후반 작업(컷 편집, 자막·모션, 사운드, 색보정)</li><li><span>05</span>AI 에이전트·자동화 툴을 활용한 영상 제작 파이프라인 구축 및 효율화</li><li><span>06</span>최신 AI 영상 툴·모델 리서치 및 실무 적용 테스트</li></ol></div>
   </section>
   <section class="pj-sec">
-    <h2 class="pj-h">모음 안의 프로젝트</h2>
+    <h2 class="pj-h">대표 작업</h2>
     <div class="cmp" style="--p:50%">
       <div class="cmp-stage">
         <video src="img/v/ai/hotel.mp4" poster="img/v/ai/hotel.webp" muted loop playsinline preload="none" aria-label="호텔 이야기 EP.01 최종 영상"></video>
@@ -837,7 +838,7 @@ RGB 242-237-226</code><b>Cream</b></div>
       </div>
       <div class="cmp-btns"><button type="button" data-v="100">프리비즈만</button><button type="button" data-v="50" aria-pressed="true">반반</button><button type="button" data-v="0">최종만</button></div>
     </div>
-    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. <span class="tm">마우스를 올리면 두 영상이 함께 재생되고</span><span class="tt">화면 가운데에 오면 두 영상이 함께 재생되고</span>, 가운데 선을 좌우로 움직이면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
+    <div class="pj-proj"><div><h3>프리비즈와 최종 영상 비교</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. <span class="tm">마우스를 올리면 두 영상이 함께 재생되고</span><span class="tt">화면 가운데에 오면 두 영상이 함께 재생되고</span>, 가운데 선을 좌우로 움직이면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
   </section>
   <section class="pj-sec cap">
     <div class="pj-txt"><h2>호텔 이야기 EP.01</h2><p>손님이 떠난 뒤 다음 손님을 맞을 때까지, 강아지 호텔리어가 객실을 준비하는 과정을 담았습니다.<br><br>회색 블록으로 카메라 이동과 캐릭터 동선을 먼저 잡고, 장면별 레퍼런스로 공간과 질감을 구체화했습니다.</p></div>
@@ -865,14 +866,14 @@ RGB 242-237-226</code><b>Cream</b></div>
 const SLOTS=[[679,249,414,414],[133,954,486,450],[619,1666,510,510],[218,2440,510,510],[700,3245,414,414],[133,3912,486,450],[619,4612,510,510],[218,5386,510,510],[679,6190,414,414]];
 const cards=[
  {k:'numedy',t:'NUMEDY',d:'로고, 패키지, 브랜드 가이드라인, SNS 캠페인',link:'#numedy'},
- {k:'bestwestern',t:'AI 활용 프로젝트 모음',d:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더, 캐릭터 인터랙션 썸네일',wd:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더',link:'#bestwestern'}, // wd = 고개 돌리는 썸네일이 없는 Works·다른 프로젝트 카드용 설명,
+ {k:'bestwestern',t:'AI 활용 프로젝트 모음',d:'브랜드·개인 AI 영상 17편, 3D 프리비즈 비교',link:'#bestwestern'},
  {k:'ramnyang',t:'람냥카페',d:'개인 프로젝트, 생일카페 기획·디자인·공간 연출·운영',link:'#ramnyang',hide:1}, // hide:1 = 홈·Works·다음 프로젝트에서 숨김
+ {k:'cocacola',t:'Coca-Cola',d:'이커머스 디자인, 3D 비주얼, 버추얼 팝업',link:'#cocacola'},
+ {k:'atarstar',t:'ATAR STAR',d:'로고, 아이콘, 웹사이트 디자인',link:'#atarstar'},
+ {k:'earnion',t:'EARNION',d:'핀테크 앱 브랜딩, 3D 에셋, 모션 그래픽',link:'#earnion'},
  {k:'laladoctor',t:'라라닥터',d:'SNS 기획 및 제작, 팔로워 0 → 11.8K 성장',link:'#laladoctor'},
- {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'},
  {k:'catching',t:'캐칭 파트너스',d:'광고주용 대시보드 소개 랜딩페이지, 대시보드 애니메이션',link:'#catching'},
- {k:'atarstar',t:'ATAR STAR',d:'홈페이지 제작, 아이콘 디자인',link:'#atarstar'},
- {k:'cocacola',t:'Coca-Cola',d:'프로모션 디자인',link:'#cocacola'},
- {k:'earnion',t:'EARNION',d:'핀테크 서비스 브랜딩, 프로덕트 디자인',link:'#earnion'}
+ {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'}
 ].filter(c=>!c.hide);
 cards.forEach((c,i)=>{[c.x,c.y,c.w,c.h]=SLOTS[i]});
 document.getElementById('wcount').textContent=`(${cards.length})`;
