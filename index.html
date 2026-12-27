@@ -84,7 +84,6 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .card.prints .ph{background:none;overflow:visible}
 .card p{margin:18px 0 0;font:400 14px/21px Inter,"Noto Sans KR",sans-serif;letter-spacing:-.3px;color:#6b6b6b}
 .card p b{display:block;margin-bottom:4px;font:700 18px/24px Inter,"Noto Sans KR",sans-serif;letter-spacing:-.5px;color:#111}
-.ph-ph{width:100%;height:100%;display:grid;place-items:center;background:#e4e4e4;color:#9a9a9a;font:700 clamp(28px,3vw,46px)/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.03em}
 /* 강아지 카드: 마우스를 따라 고개를 돌림 */
 .card.bestwestern .ph{background:linear-gradient(#d1ced2,#dcdbde 70%)}
 .dogc{position:absolute;left:50%;top:0;height:100%;aspect-ratio:512/439;transform:translateX(-50%);opacity:0;transition:opacity .5s;
@@ -235,7 +234,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .view.sub{transition:opacity .25s}
 body.leaving .view.sub{opacity:0}
 /* 캐칭 파트너스 상세(짧은 버전): 기능 소개 애니메이션을 코드로 재생 */
-.pj2{padding-top:0}.pj2.nohero{padding-top:58px}
+.pj2{padding-top:0}
 /* 피그마 05 시안 기준: 본문 폭 1120, 구간 간격 120(휴대폰 56) */
 .pj2{--sec:clamp(56px,8.34vw,120px)}
 .pj2 .cx-top,.cx-anim,.nm-blocks,.pj-sec{width:min(1120px,100% - 40px);margin:0 auto;padding:var(--sec) 0 0}
@@ -334,8 +333,6 @@ body.leaving .view.sub{opacity:0}
 /* 라라닥터 성과 숫자 */
 .st{display:grid;place-content:center;justify-items:center;gap:8px;height:clamp(220px,30.6vw,440px);background:#111;color:#fff;text-align:center}
 .st b{font:700 clamp(52px,10.4vw,150px)/1.2 "Noto Sans KR",Inter;letter-spacing:-.03em;white-space:nowrap}.st span{font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.2px;color:#b8b8b8}
-.ph .st{height:100%;gap:0;container-type:size;place-content:center}
-.ph .st b{font-size:15.4cqw}.ph .st span{font-size:4.6cqw;line-height:1.6}
 /* EARNION: 컬러·그리드·서체 가이드(글자는 가이드에 쓰인 Spoqa Han Sans Neo의 일부), 3D 아이콘 타일, 인스타그램 */
 @font-face{font-family:EGSans;font-weight:400;font-display:swap;src:url(font/eg-regular.woff2) format("woff2")}
 @font-face{font-family:EGSans;font-weight:500;font-display:swap;src:url(font/eg-medium.woff2) format("woff2")}
@@ -798,7 +795,8 @@ RGB 242-237-226</code><b>Cream</b></div>
   <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
 
-<div id="laladoctor" class="view sub proj pj2 nohero">
+<div id="laladoctor" class="view sub proj pj2">
+  <img class="pvid" src="img/p/laladoctor-hero.webp" width="2880" height="1000" alt="어두운 배경에 놓인 LHALA Doctor 앰플 두 병" loading="lazy" style="background:#000">
   <section class="cx-top">
     <p class="cx-eb">SNS 기획 · 콘텐츠 제작</p>
     <h1>라라닥터,<br>SNS 채널을 0에서<br>11.8K 팔로워로</h1>
@@ -808,6 +806,11 @@ RGB 242-237-226</code><b>Cream</b></div>
   <section class="pj-sec">
     <div class="pj-txt"><h2>성과</h2><p>채널 기획과 콘텐츠 제작으로 만든 결과입니다.</p></div>
     <div class="st"><b>0 → 11.8K</b><span>인스타그램 팔로워</span></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>콘텐츠</h2><p>제품을 짧은 영상과 이미지로 소개했습니다.<br><br>타일이 뒤집히며 제품과 제형, 로고가 차례로 나타나는 영상, 연말 분위기의 스노우볼 영상, 핵심 성분을 화살표 두 개로 표현한 제품 이미지입니다.</p></div>
+    <div class="nm-row cols"><video class="vv" src="img/v/lala-flip.mp4" poster="img/v/lala-flip.webp" width="1080" height="1920" muted loop playsinline preload="none" aria-label="타일이 뒤집히며 LHALA Doctor 제품과 로고가 나타나는 영상"></video><video class="vv" src="img/v/ai/snowball.mp4" poster="img/v/ai/snowball.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="스노우볼 안에 LHALA Doctor 제품이 놓인 영상"></video></div>
+    <img src="img/p/lala-ribbon.webp" width="1920" height="1080" alt="LHALA Doctor 앰플을 화살표 모양 리본이 감싼 이미지" loading="lazy">
   </section>
   <nav class="pjnav" data-pj="laladoctor"></nav>
   <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
@@ -866,7 +869,7 @@ const cards=[
  {k:'numedy',t:'NUMEDY',d:'로고, 패키지, 브랜드 가이드라인, SNS 캠페인',link:'#numedy'},
  {k:'bestwestern',t:'AI 활용 프로젝트 모음',d:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더, 캐릭터 인터랙션 썸네일',wd:'월드호텔즈, AI 영상 제작 과정, 프리비즈 비교 슬라이더',link:'#bestwestern'}, // wd = 고개 돌리는 썸네일이 없는 Works·다른 프로젝트 카드용 설명,
  {k:'ramnyang',t:'람냥카페',d:'개인 프로젝트, 생일카페 기획·디자인·공간 연출·운영',link:'#ramnyang',hide:1}, // hide:1 = 홈·Works·다음 프로젝트에서 숨김
- {k:'laladoctor',t:'라라닥터',d:'SNS 기획 및 제작, 팔로워 0 → 11.8K 성장',ph:1,link:'#laladoctor'},
+ {k:'laladoctor',t:'라라닥터',d:'SNS 기획 및 제작, 팔로워 0 → 11.8K 성장',link:'#laladoctor'},
  {k:'alibaba',t:'Alibaba',d:'SNS 콘텐츠 디자인',link:'#alibaba'},
  {k:'catching',t:'캐칭 파트너스',d:'광고주용 대시보드 소개 랜딩페이지, 대시보드 애니메이션',link:'#catching'},
  {k:'atarstar',t:'ATAR STAR',d:'홈페이지 제작, 아이콘 디자인',link:'#atarstar'},
@@ -877,8 +880,8 @@ cards.forEach((c,i)=>{[c.x,c.y,c.w,c.h]=SLOTS[i]});
 document.getElementById('wcount').textContent=`(${cards.length})`;
 document.querySelector('.home').style.setProperty('--hh',Math.max(...cards.map(c=>c.y+c.h))+270);
 const NOPAGE='상세 페이지가 아직 없어서 연결하지 않았어요';
-const thumb=c=>c.ph?'<div class="st"><b>0 → 11.8K</b><span>인스타그램 팔로워</span></div>':`<img src="img/${c.k}.webp" alt="${c.t} 프로젝트 썸네일" loading="lazy">`;
-const cardHTML=(c,abs)=>`<a class="${abs?'abs ':''}card ${c.k}" href="${c.link||'#'}" ${c.link?'':`data-nolink="${NOPAGE}"`} ${abs?`style="--x:${c.x};--y:${c.y};--w:${c.w};--h:${c.h}"`:''}><div class="ph">${c.ph&&abs?`<div class="ph-ph">${c.t}</div>`:thumb(c)}</div><p><b>${c.t}</b>${!abs&&c.wd||c.d}</p></a>`;
+const thumb=c=>`<img src="img/${c.k}.webp" alt="${c.t} 프로젝트 썸네일" loading="lazy">`;
+const cardHTML=(c,abs)=>`<a class="${abs?'abs ':''}card ${c.k}" href="${c.link||'#'}" ${c.link?'':`data-nolink="${NOPAGE}"`} ${abs?`style="--x:${c.x};--y:${c.y};--w:${c.w};--h:${c.h}"`:''}><div class="ph">${thumb(c)}</div><p><b>${c.t}</b>${!abs&&c.wd||c.d}</p></a>`;
 document.getElementById('cards').insertAdjacentHTML('beforeend',cards.map(c=>cardHTML(c,true)).join(''));
 document.getElementById('worksgrid').insertAdjacentHTML('beforeend',cards.map(c=>cardHTML(c,false)).join(''));
 // 상세 페이지 맨 아래: 다음 프로젝트와 연락처를 한 화면에
