@@ -104,6 +104,8 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .hd.clear,.hd.clear.solid{background:none;backdrop-filter:none}
 .hd.clear .nav a{transition:color .25s}
 .hd.clear.dk,.hd.clear.dk .lang button,.hd.clear.dk .lang b{color:#fff}.hd.clear.dk .lang button[aria-pressed="true"]{color:#fff}
+/* 메뉴 뒤 이미지가 밝았다 어두웠다 하는 페이지: 위쪽만 살짝 어둡게 */
+.pvtop{position:relative}.pvtop::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(96px,10vw,150px);background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.5) 45%,transparent);pointer-events:none}
 .hd .in{max-width:1440px;margin:0 auto;position:relative;height:58px}
 .logo{position:absolute;left:40px;top:17px;font:700 20px/26px Inter;letter-spacing:-1.2px}
 .nav{position:absolute;right:40px;top:17px;display:flex;gap:clamp(16px,3.1vw,45px);font-size:15px;line-height:26px;letter-spacing:-.5px}
@@ -155,6 +157,7 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .works{width:min(980px,100% - 40px);margin:0 auto;padding-top:74px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:54px 24px}
 .works .card .ph{aspect-ratio:311/300}.works .card p{word-break:keep-all}
 .works .dogc{display:none}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* contact */
 .ct{padding:clamp(48px,6.05vw,87px) clamp(20px,2.8vw,40px) 0}
 .ct h1{margin:0;font:800 clamp(30px,3.48vw,50px)/1.2 Inter;letter-spacing:-.045em}
@@ -316,6 +319,7 @@ body.leaving .view.sub{opacity:0}
 .cmp-range:focus-visible~.cmp-line::after{outline:2px solid #e54538;outline-offset:2px}
 .cmp-tag{position:absolute;top:12px;padding:3px 9px;background:#1f1f1f;color:#fff;font:700 11px/14px Inter;letter-spacing:.8px;pointer-events:none}.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
 .cmp-btns{display:flex;gap:6px}.cmp-btns button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#cfc8c2;font:13px/18px "Noto Sans KR",Inter}.cmp-btns button[aria-pressed="true"]{background:#fff;color:#111}.cmp-btns button:focus-visible{outline:2px solid #fff}
+.tt{display:none}@media not all and (hover:hover) and (pointer:fine){.tm{display:none}.tt{display:inline}}
 /* AI 영상 목록: 마우스를 올리면 재생. 프리비즈가 있는 영상(.cmp-stage)은 마우스 위치만큼 비교선이 따라옴 */
 .av-h{margin:clamp(48px,5vw,72px) 0 0;display:grid;gap:6px}.av-h h3{margin:0;font:700 20px/30px "Noto Sans KR",Inter;letter-spacing:-.5px}
 .av-h:first-child{margin-top:0}.av-h p{margin:0;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:var(--mute);word-break:keep-all}
@@ -344,10 +348,10 @@ body.leaving .view.sub{opacity:0}
 .eg-pn div{position:relative;overflow:hidden;height:clamp(260px,30.6vw,440px)}.eg-pn b{position:absolute;left:24px;bottom:24px}.eg-pn i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:clamp(140px,15.3vw,220px);line-height:1;letter-spacing:-.04em;color:#59fecd}.eg-pn svg{position:absolute;left:50%;bottom:0;width:46%;transform:translateX(-50%)}
 .as-col{grid-template-columns:730fr 370fr;color:#fff}.as-col div{display:flex;flex-direction:column;justify-content:flex-end;height:260px;padding:24px}.as-col b{font:700 18px/26px "Noto Sans KR",Inter}.as-col span{font:400 15px/22px Inter}
 .er-ic{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.er-ic div{aspect-ratio:1;background:#fff;display:grid;place-items:center}.er-ic img{width:67%;aspect-ratio:1;object-fit:contain}
-.er-sns{display:grid;grid-template-columns:730fr 370fr;gap:20px}.er-sns .col{display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}.er-sns .vv{height:100%}.er-sns>img{aspect-ratio:1;object-fit:cover}
+.er-sns{display:grid;grid-template-columns:730fr 370fr;gap:20px}.er-sns .col{display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}.er-sns .vv{aspect-ratio:370/355}.er-sns>img{aspect-ratio:1;object-fit:cover}
 @media (max-width:760px){.pj-sec{gap:12px}.pj-txt{margin-bottom:12px}.pj-sec.cap{gap:24px}.pj-sec.cap .pj-txt{margin-bottom:0}.pj-sec .nm-row,.nm-row .col{gap:12px}.pj-sec.cap .nm-row{gap:24px 12px}.pj-txt .num{font-size:36px}.pj-txt.li{grid-template-columns:1fr}.pj-list li{grid-template-columns:56px 1fr}
 .eg-co{grid-template-columns:1fr 1fr 1fr}.eg-co div{height:150px;padding:14px}.eg-co div:first-child{grid-column:1/-1;height:240px}.eg-co b{font-size:13px;line-height:18px}.eg-co span{font-size:12px;line-height:18px}.eg-pn b{left:16px;bottom:14px;font-size:13px}
-.as-col div{height:160px;padding:16px}.er-ic{grid-template-columns:1fr 1fr;gap:12px}.er-sns,.er-sns .col{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}
+.as-col div{height:160px;padding:16px}.er-ic{grid-template-columns:1fr 1fr;gap:12px}.er-sns,.er-sns .col{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}.er-sns .vv{aspect-ratio:1}
 .al-a{grid-template-columns:1fr 1fr}.al-a figure:nth-child(n){grid-column:auto}.al-a figure:nth-child(4){order:1}.al-a figure:nth-child(2),.al-a figure:nth-child(3){order:2}
 .pj-txt,.pj-proj{grid-template-columns:1fr;gap:16px}.nm-row.quad{grid-template-columns:1fr 1fr}.nm-row.cols,.nm-row.pair,.cb-a,.cb-b{grid-template-columns:1fr}.nm-row.single img{width:100%}}
 #catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
@@ -483,6 +487,7 @@ body.leaving .view.sub{opacity:0}
 </div>
 
 <div id="works" class="view sub">
+  <h1 class="vh">Works</h1>
   <main class="works" id="worksgrid"></main>
   <div class="sfoot"><span>© 2026 Minseon. All rights reserved.</span><span class="lang flang" role="group" aria-label="언어 선택"><button type="button" data-setlang="ko">KO</button> <b>/</b> <button type="button" data-setlang="en">EN</button></span></div>
 </div>
@@ -491,7 +496,7 @@ body.leaving .view.sub{opacity:0}
   <main class="ct">
     <h1>Currently I'm open to new opportunities,<br>Feel free to reach out</h1>
     <div class="row">
-      <div class="links"><a class="u" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">↗&ensp;LinkedIn</a><a class="u" href="#" data-nolink="이력서 파일이 아직 없어서 연결하지 않았어요">↓&ensp;Resume</a></div>
+      <div class="links"><a class="u" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">↗&ensp;LinkedIn</a><!-- 이력서 파일이 정해지면 되살리기: <a class="u" href="resume.pdf" download>↓&ensp;Resume</a> --></div>
       <div class="info"><a href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><a href="tel:+821040990726">+82 10 4099 0726</a></div>
     </div>
   </main>
@@ -508,7 +513,7 @@ body.leaving .view.sub{opacity:0}
     <div class="nm-psr">
       <div><h2>PROBLEM</h2><p>두피 케어 샴푸는 성분과 기능 문구를 앞세운 비슷한 패키지가 많아, 매대에서 브랜드가 구분되기 어렵습니다. 신규 브랜드인 NUMEDY는 원료의 차별점을 긴 설명 없이 전달하고, 샴푸와 토닉이 한 브랜드로 묶여 보이는 일관된 아이덴티티가 필요했습니다.</p></div>
       <div><h2>SOLUTION</h2><p>NUMEDY의 핵심 원료는 소나무에서 얻은 추출물입니다. 그래서 브랜드의 출발점을 성분표가 아닌 소나무 숲으로 잡았습니다. 솔잎의 딥 그린을 브랜드 컬러로 삼고, 숲에 사는 다람쥐와 솔방울을 비주얼 모티프로 가져와 원료 이야기를 설명 없이도 한눈에 읽히게 했습니다. 이 숲의 분위기가 로고와 라벨, 패키지, SNS 캠페인까지 같은 톤으로 이어집니다.</p></div>
-      <div><h2>RESULT</h2><p>로고, 라벨, 패키지, 리플렛, 브랜드 가이드라인까지 하나의 시스템으로 정리해 실제 제품으로 출시했습니다. 세 상자를 나란히 놓으면 워드마크가 완성되는 구조라서, 진열하는 것만으로 브랜드가 보입니다.</p></div>
+      <div><h2>RESULT</h2><p>로고, 라벨, 패키지, 리플릿, 브랜드 가이드라인까지 하나의 시스템으로 정리해 실제 제품으로 출시했습니다. 세 상자를 나란히 놓으면 워드마크가 완성되는 구조라서, 진열하는 것만으로 브랜드가 보입니다.</p></div>
     </div>
   </section>
   <section class="nm-blocks">
@@ -641,7 +646,7 @@ RGB 242-237-226</code><b>Cream</b></div>
 </div>
 
 <div id="cocacola" class="view sub proj pj2">
-  <img class="pvid" src="img/p/c0.webp" width="1440" height="547" alt="" loading="lazy" style="background:#000">
+  <img class="pvid" src="img/p/c0.webp" width="1440" height="547" alt="물방울이 맺힌 코카-콜라 캔" loading="lazy" style="background:#000">
   <section class="cx-top">
     <p class="cx-eb">에이전시 · 약 3년 반</p>
     <h1>Coca-Cola,<br>3년 반 동안 맡은<br>캠페인과 상시 광고물</h1>
@@ -664,7 +669,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   <section class="pj-sec">
     <div class="pj-txt"><h2>버추얼 경험</h2><p>코로나 시기에 국내 최초의 버추얼 팝업 디자인을 이끌어 몰입감 있는 온라인 쇼핑 경험을 만들었습니다.<br><br>웹 기반 메타버스 공간을 구축할 외부 업체를 직접 찾아 관리했고, 리드 디자이너로서 품질과 크리에이티브 방향을 총괄했습니다.</p></div>
     <video class="vv" src="img/v/coca-popup.mp4" poster="img/v/coca-popup.webp" width="1600" height="984" muted loop playsinline preload="none" aria-label="코카-콜라 버추얼 팝업 스토어를 둘러보는 화면 녹화"></video>
-    <div class="nm-row cols"><img src="img/p/coca-store1.webp" width="1120" height="670" alt="코카-콜라 버추얼 팝업 매장 입구" loading="lazy"><img src="img/p/coca-store2.webp" width="1120" height="670" alt="코카-콜라 버추얼 팝업 매장 내부" loading="lazy"></div>
+    <div class="nm-row cols"><img src="img/p/coca-store1.webp" width="1120" height="664" alt="코카-콜라 버추얼 팝업 매장 입구" loading="lazy"><img src="img/p/coca-store2.webp" width="1120" height="664" alt="코카-콜라 버추얼 팝업 매장 내부" loading="lazy"></div>
     <img src="img/p/coca-screens.webp" width="2240" height="1360" alt="노트북과 휴대폰에 띄운 코카-콜라 버추얼 팝업 스토어" loading="lazy">
   </section>
   <nav class="pjnav" data-pj="cocacola"></nav>
@@ -728,7 +733,7 @@ RGB 242-237-226</code><b>Cream</b></div>
 </div>
 
 <div id="alibaba" class="view sub proj pj2">
-  <img class="pvid" src="img/p/alibaba-hero.webp" width="2880" height="1000" alt="Alibaba.com SNS 콘텐츠를 벽처럼 이어 붙인 이미지" loading="lazy" style="background:#ff6a00">
+  <div class="pvtop"><img class="pvid" src="img/p/alibaba-hero.webp" width="2880" height="1000" alt="Alibaba.com SNS 콘텐츠를 벽처럼 이어 붙인 이미지" loading="lazy" style="background:#ff6a00"></div>
   <section class="cx-top">
     <p class="cx-eb">캐칭 · SNS 콘텐츠 디자인</p>
     <h1>Alibaba.com,<br>캠페인과 행사에 맞춘<br>SNS 콘텐츠 디자인</h1>
@@ -736,7 +741,7 @@ RGB 242-237-226</code><b>Cream</b></div>
     <p class="cx-intro">Alibaba.com의 디지털 브랜드 커뮤니케이션을 위한 SNS 콘텐츠를 디자인했습니다.</p>
   </section>
   <section class="pj-sec cap">
-    <div class="pj-txt"><h2>수출하기</h2><p>해외에 제품을 팔려는 기업을 위한 콘텐츠입니다. K-POP 굿즈와 유럽 바이어 사례로 수출 방법을 소개했습니다.</p></div>
+    <div class="pj-txt"><h2>수출하기</h2><p>해외에 제품을 팔려는 기업을 위한 콘텐츠입니다. <span style="white-space:nowrap">K-POP</span> 굿즈와 유럽 바이어 사례로 수출 방법을 소개했습니다.</p></div>
     <div class="nm-row al-a"><figure><img src="img/p/l1.webp" width="900" height="1600" alt="K-POP 굿즈 상점 3D 일러스트가 들어간 Alibaba.com 콘텐츠" loading="lazy"><figcaption>K-POP 콘텐츠</figcaption></figure><figure><img src="img/p/l6.webp" width="1080" height="1350" alt="유럽 바이어가 찾는 제품을 안내하는 주황색 콘텐츠" loading="lazy"><figcaption>유럽 바이어 콘텐츠 (주황)</figcaption></figure><figure><img src="img/p/l7.webp" width="1080" height="1350" alt="유럽 바이어가 찾는 제품을 안내하는 파란색 콘텐츠" loading="lazy"><figcaption>유럽 바이어 콘텐츠 (파랑)</figcaption></figure><figure><img src="img/p/l8.webp" width="900" height="1600" alt="K-POP 바이어가 알리바바닷컴을 찾는 이유를 다룬 인터뷰 콘텐츠" loading="lazy"><figcaption>K-POP 바이어 인터뷰</figcaption></figure></div>
   </section>
   <section class="pj-sec cap">
@@ -778,7 +783,7 @@ RGB 242-237-226</code><b>Cream</b></div>
 </div>
 
 <div id="laladoctor" class="view sub proj pj2">
-  <img class="pvid" src="img/p/laladoctor-hero.webp" width="2880" height="1000" alt="어두운 배경에 놓인 LHALA Doctor 앰플 두 병" loading="lazy" style="background:#000">
+  <div class="pvtop"><img class="pvid" src="img/p/laladoctor-hero.webp" width="2880" height="1000" alt="어두운 배경에 놓인 LHALA Doctor 앰플 두 병" loading="lazy" style="background:#000"></div>
   <section class="cx-top">
     <p class="cx-eb">SNS 기획 · 콘텐츠 제작</p>
     <h1>라라닥터,<br>SNS 채널을 0에서<br>11.8K 팔로워로</h1>
@@ -821,7 +826,7 @@ RGB 242-237-226</code><b>Cream</b></div>
       </div>
       <div class="cmp-btns"><button type="button" data-v="100">프리비즈만</button><button type="button" data-v="50" aria-pressed="true">반반</button><button type="button" data-v="0">최종만</button></div>
     </div>
-    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. 마우스를 올리면 두 영상이 함께 재생되고, 가운데 선을 좌우로 움직이면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
+    <div class="pj-proj"><div><p class="cx-eb">PROJECT 01</p><h3>프리비즈 ↔ 최종 영상 비교 사이트</h3></div><p>호텔 이야기 EP.01의 3D 프리비즈와 최종 AI 영상을 한 화면에 겹쳤습니다. <span class="tm">마우스를 올리면 두 영상이 함께 재생되고</span><span class="tt">화면 가운데에 오면 두 영상이 함께 재생되고</span>, 가운데 선을 좌우로 움직이면 같은 장면이 프리비즈에서 최종본으로 바뀌어, 카메라 무빙과 샷 구성이 설계한 그대로 이어졌는지 바로 확인할 수 있습니다. 프리비즈만·반반·최종만 버튼과 키보드 조작도 넣었습니다.</p></div>
   </section>
   <section class="pj-sec cap">
     <div class="pj-txt"><h2>호텔 이야기 EP.01</h2><p>손님이 떠난 뒤 다음 손님을 맞을 때까지, 강아지 호텔리어가 객실을 준비하는 과정을 담았습니다.<br><br>회색 블록으로 카메라 이동과 캐릭터 동선을 먼저 잡고, 장면별 레퍼런스로 공간과 질감을 구체화했습니다.</p></div>
@@ -1129,7 +1134,9 @@ addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),cx=r.left+
   const R=Math.max(r.width,r.height)*REACH;aim((e.clientX-cx)/R,(e.clientY-cy)/R);lastMove=performance.now()},{passive:true});
 document.addEventListener('mouseleave',()=>aim(0,0));
 // 빠릿빠릿: 남은 프레임이 많으면 한 화면에 여러 장(최대 MAX_SPEED)씩 건너뛰며 따라감. 60fps 원본이라 건너뛰어도 끊겨 보이지 않음
-function tick(now){if(now-lastMove>IDLE_MS)aim(Math.sin((now-lastMove)/1000*.9)*.35,0);
+const home=document.getElementById('home'),seen=()=>home.classList.contains('on');
+function tick(now){if(!seen()){lastStep=now;return addEventListener('hashchange',()=>requestAnimationFrame(tick),{once:true})}
+  if(now-lastMove>IDLE_MS)aim(Math.sin((now-lastMove)/1000*.9)*.35,0);
   const dt=Math.min(now-lastStep,50)/16.67;lastStep=now;const left=route.length-1-pos;
   if(left>0){pos=Math.min(route.length-1,pos+Math.min(MAX_SPEED,Math.max(MIN_SPEED,left*FOLLOW))*dt);show()}
   requestAnimationFrame(tick)}
@@ -1139,7 +1146,9 @@ const load=f=>new Promise(r=>{const m=new Image();m.decoding='async';m.onload=()
 // 받는 순서: 첫 프레임 → 듬성듬성(8장 간격) → 나머지. 동시에 6장씩
 const order=[0];for(const s of [8,4,2,1])for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i);
 const go=()=>{let k=0;const next=()=>{if(k<order.length)load(order[k++]).then(next)};for(let j=0;j<6;j++)next()};
-load(0).then(()=>{order.shift();document.readyState==='complete'?go():addEventListener('load',go)});
+// 다른 페이지로 바로 들어온 방문자는 받지 않고, Home을 열 때 받기 시작
+const begin=()=>load(0).then(()=>{order.shift();document.readyState==='complete'?go():addEventListener('load',go)});
+if(seen())begin();else{const w=()=>{if(seen()){removeEventListener('hashchange',w);begin()}};addEventListener('hashchange',w)}
 }
 </script>
 <script>
