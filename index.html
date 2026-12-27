@@ -313,6 +313,15 @@ body.leaving .view.sub{opacity:0}
 .cmp-tag{position:absolute;top:12px;padding:3px 9px;background:#1f1f1f;color:#fff;font:700 11px/14px Inter;letter-spacing:.8px;pointer-events:none}.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
 .cmp-btns{display:flex;gap:6px}.cmp-btns button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#cfc8c2;font:13px/18px "Noto Sans KR",Inter}.cmp-btns button[aria-pressed="true"]{background:#fff;color:#111}.cmp-btns button:focus-visible{outline:2px solid #fff}
 /* AI 영상 목록: 마우스를 올리면 재생. 프리비즈가 있는 영상(.cmp-stage)은 마우스 위치만큼 비교선이 따라옴 */
+/* AI 업무 자동화·프로세스 */
+.wf-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.wf-steps li{border-top:1px solid #111;padding-top:12px;font:14px/22px "Noto Sans KR",Inter;letter-spacing:-.3px;color:#6b6b6b;word-break:keep-all}
+.wf-steps span{display:block;font:700 13px/20px Inter;color:#7d7d7d}.wf-steps b{display:block;margin:2px 0 4px;font-weight:700;font-size:16px;line-height:24px;color:#111}
+.wf{display:grid;grid-template-columns:1fr 1fr;padding:32px 0;border-top:1px solid #ddd}.wf:first-of-type{margin-top:36px}
+.wf h3{margin:0;font:700 18px/26px "Noto Sans KR",Inter;letter-spacing:-.5px;word-break:keep-all}.wf h3+p{margin:6px 0 0;font:14px/22px "Noto Sans KR",Inter;letter-spacing:-.2px;color:#6b6b6b}
+.wf dl{margin:0;display:grid;gap:14px}.wf dl div{display:grid;grid-template-columns:72px 1fr}
+.wf dt{font:700 15px/26px "Noto Sans KR",Inter;color:#111}.wf dd{margin:0;font:15px/26px "Noto Sans KR",Inter;letter-spacing:-.3px;color:#333;word-break:keep-all}
+@media (max-width:760px){.wf-steps{grid-template-columns:1fr 1fr;gap:24px 12px}.wf{grid-template-columns:1fr;gap:16px;padding:28px 0}.wf dl div{grid-template-columns:60px 1fr}}
 .av-h{margin:clamp(48px,5vw,72px) 0 0;display:grid;gap:6px}.av-h h3{margin:0;font:700 20px/30px "Noto Sans KR",Inter;letter-spacing:-.5px}
 .av-h:first-child{margin-top:0}.av-h p{margin:0;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:var(--mute);word-break:keep-all}
 .av-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
@@ -834,6 +843,16 @@ RGB 242-237-226</code><b>Cream</b></div>
     <div class="av-h"><h3>AI 영상</h3><p data-touch="">마우스를 올리면 재생됩니다.</p></div>
     <div class="av-list" data-av="vid"></div>
     <div class="av-wide" data-av="vidwide"></div>
+  </section>
+  <section class="pj-sec">
+    <div class="pj-txt"><h2>업무 자동화와 제작 프로세스</h2><p>영상을 만드는 데서 그치지 않고, 반복되는 작업은 AI로 자동화하고 잘된 방법은 다음 작업에도 쓸 수 있게 절차로 정리했습니다.</p></div>
+    <ol class="wf-steps" aria-label="캐릭터 릴스 제작 8단계"><li><span>01</span><b>폴더와 자료</b>레퍼런스, 로고, 대본을 한곳에 모읍니다.</li><li><span>02</span><b>대본</b>한 줄을 자막 한 줄, 나레이션 한 줄에 맞춥니다.</li><li><span>03</span><b>2D 미리보기</b>단순한 블록 영상으로 길이와 연출을 정합니다.</li><li><span>04</span><b>3D 프리비즈</b>카메라, 컷 타이밍, 동선을 설계합니다.</li><li><span>05</span><b>장면 이미지</b>컷마다 첫 장면을 만들고 구도를 맞춥니다.</li><li><span>06</span><b>480p 테스트</b>낮은 해상도로 컷과 동작을 먼저 확인합니다.</li><li><span>07</span><b>1080p 생성</b>문제를 고친 뒤 최종 해상도로 만듭니다.</li><li><span>08</span><b>편집과 마감</b>자막, 나레이션, 음악, 호흡을 맞춥니다.</li></ol>
+    <div>
+      <article class="wf"><div><h3>캐릭터 릴스 제작 과정 표준화</h3><p>Claude 스킬 · Higgsfield · After Effects</p></div><dl><div><dt>문제</dt><dd>영상을 최종 해상도로 만든 뒤에 연출을 고치면 비용과 시간이 다시 들었습니다.</dd></div><div><dt>한 일</dt><dd>호텔 이야기 EP.01을 만들며 고친 점을 위의 8단계로 정리하고, AI가 단계마다 결과를 보여 주고 확인을 받으며 진행하는 스킬로 만들었습니다.</dd></div><div><dt>결과</dt><dd>초당 크레딧이 1080p의 4분의 1인 480p에서 먼저 검증하고, 목소리와 자막 규격까지 같은 기준으로 다음 편을 시작할 수 있습니다.</dd></div></dl></article>
+      <article class="wf"><div><h3>3D 블록 캐릭터 릴스 제작 자동화</h3><p>Blender · Python · ffmpeg · Premiere Pro</p></div><dl><div><dt>문제</dt><dd>생성 AI 영상은 한 부분만 고치기 어렵고, 같은 캐릭터와 배경을 다음 편에 그대로 쓰기 어려웠습니다.</dd></div><div><dt>한 일</dt><dd>장면 렌더링, 나레이션 분할, 단어별 자막, 음악과 효과음 믹스, 영상 합치기를 코드로 연결했습니다.</dd></div><div><dt>결과</dt><dd>22컷, 39초 영상을 이 과정으로 완성했습니다. 대본과 장면 설정을 바꾸면 같은 캐릭터와 마을로 새 편을 만들 수 있습니다.</dd></div></dl></article>
+      <article class="wf"><div><h3>여러 AI 도구의 역할 분담과 인수인계</h3><p>Notion · ChatGPT · Claude · Google Drive</p></div><dl><div><dt>문제</dt><dd>기획, 파일 정리, 게시를 서로 다른 AI 도구에 맡기면 진행 상황과 결정한 내용이 흩어지기 쉬웠습니다.</dd></div><div><dt>한 일</dt><dd>노션에 작업 허브를 만들어 도구별 역할, 폴더 구조, 파일 이름 규칙, 작업 뒤에 남길 기록 양식을 정했습니다.</dd></div><div><dt>결과</dt><dd>어떤 도구로 이어받아도 현재 상태, 다음 할 일, 막힌 점을 먼저 읽고 작업을 시작합니다.</dd></div></dl></article>
+      <article class="wf"><div><h3>K-뷰티 트렌드 브리핑 자동화</h3><p>Claude 예약 작업 · 웹 검색</p></div><dl><div><dt>문제</dt><dd>짧게 유행하는 밈과 비주얼 포맷을 매일 직접 찾아 정리해야 했습니다.</dd></div><div><dt>한 일</dt><dd>최근 1~2주 자료를 찾아 하루 세 가지 이내로 정리하는 예약 작업을 만들고, 뷰티 적용 예시, 촬영 스타일, 광고 표현과 저작권 유의점, 근거 링크를 함께 적게 했습니다.</dd></div><div><dt>결과</dt><dd>2026년 11월부터 12월까지 아침마다 브리핑을 받는 방식으로 운영했습니다.</dd></div></dl></article>
+    </div>
   </section>
   <section class="cx-more"><h2>다른 프로젝트</h2><div class="cx-cards" data-pj="bestwestern" data-more="numedy alibaba catching"></div></section>
   <nav class="pjnav" data-pj="bestwestern"></nav>
