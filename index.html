@@ -37,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Wix+Madefor+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f7f7;--ink:#111;--mute:#777}
+:root{color-scheme:light;--bg:#f7f7f7;--ink:#111;--mute:#6b6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -140,21 +140,23 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .sub{padding-top:58px;min-height:100vh;flex-direction:column}.sub.on{display:flex}
 .sfoot{margin-top:auto;padding:56px clamp(20px,2.8vw,40px) 36px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.sfoot .flang{font-size:14px;line-height:20px}.sfoot .fct{margin-left:auto}.sfoot .fct a:hover{color:#111}
 @media (max-width:640px){.sfoot .fct{margin-left:0;width:100%}.proj .sfoot{flex-direction:column;align-items:flex-start;gap:6px}}
-.sfoot .flang{margin-top:0}
-@media (max-width:560px){.nav{right:16px;font-size:13px;gap:20px;letter-spacing:-.3px}}
+.sfoot .flang{margin-top:0}.sfoot .lang b,.sfoot .lang button[aria-pressed="false"]{color:var(--mute)}
+@media (max-width:560px){.nav{right:20px;font-size:13px;gap:20px;letter-spacing:-.3px}}
 /* about */
-.about{width:min(840px,100% - 40px);margin:0 auto;padding-top:clamp(24px,6vw,87px)}
-.about section{display:grid;grid-template-columns:146px 1fr;gap:0;padding:40px 30px;border-bottom:1px solid #ddd}
+.about{width:min(1120px,100% - 40px);margin:0 auto;padding-top:clamp(24px,6vw,87px)}
+.about section{display:grid;grid-template-columns:1fr 3fr;gap:20px;padding:40px 0;border-bottom:1px solid #ddd}
 .about section:last-child{border:0}
 .about h2{margin:0;font:700 16px/26px Inter;letter-spacing:-.6px}
 .about h1{margin:-6px 0 28px;font:800 31px/41px Inter;letter-spacing:-1.4px}
-.about p,.about li{margin:0;font:16px/25.6px Inter;letter-spacing:-.4px}
+.about p,.about li{max-width:640px;margin:0;font:16px/25.6px Inter;letter-spacing:-.4px}
 .about ul{margin:0;padding:0;list-style:none}
-.job{display:grid;grid-template-columns:106px 1fr;margin-bottom:30px}.job:last-child{margin:0}
-.job li::before{content:"• "}.job em{font-style:normal;color:#777}
+.job{display:grid;grid-template-columns:190px 1fr;margin-bottom:30px}.job:last-child{margin:0}
+.job li::before{content:"• "}.job em{font-style:normal;color:var(--mute)}
 @media (max-width:640px){.about section{grid-template-columns:1fr;gap:12px;padding:36px 0}.about h1{margin:0 0 20px}.job{grid-template-columns:1fr;gap:4px}}
 /* works */
-.works{width:min(980px,100% - 40px);margin:0 auto;padding-top:74px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:54px 24px}
+/* 작업 8개가 빈칸 없이 놓이도록 4칸, 2칸, 1칸 */
+.works{width:min(1120px,100% - 40px);margin:0 auto;padding-top:74px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 20px}
+@media (max-width:960px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.works{grid-template-columns:1fr}}
 .works .card .ph{aspect-ratio:311/300}.works .card p{word-break:keep-all}
 .works .dogc{display:none}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -164,8 +166,8 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .ct .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:clamp(48px,5.2vw,75px)}
 .ct .links{display:grid;gap:2px;font-size:15px;line-height:25px;letter-spacing:-.6px}
 .ct .links a{justify-self:start;position:relative}
-.ct .info{font:clamp(20px,1.95vw,28px)/1.6 Inter;letter-spacing:-.03em;color:#8a8a8a;text-align:right;margin-left:auto}
-.ct .info a{display:block}.ct .info a:hover{color:#111}
+.ct .info{font:clamp(20px,1.95vw,28px)/1.6 Inter;letter-spacing:-.03em;text-align:right;margin-left:auto}
+.ct .info a{display:block}.ct .info a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .ct .lead{margin:14px 0 0;font:20px/1.5 "Noto Sans KR",Inter;letter-spacing:-.4px;color:#333}
 .stat{margin:clamp(40px,5vw,72px) 0 0;display:flex;gap:56px}
 .stat dt{font:14px/20px "Noto Sans KR";color:var(--mute)}
@@ -230,10 +232,10 @@ html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:no
 .pjnav small{font:700 13px/20px Inter;letter-spacing:1.2px}
 .pjnav strong{font:700 clamp(40px,5vw,72px)/1.12 "Wix Madefor Display",Inter,"Noto Sans KR",sans-serif;letter-spacing:-.03em;word-break:keep-all}
 .pjnav em{font:normal 14px/20px "Noto Sans KR",Inter;color:var(--mute)}
-.pjnav .ph{aspect-ratio:55/42;max-height:62vh;width:100%;overflow:hidden;background:#eee}.pjnav .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.pjnav .nx:hover img{transform:scale(1.03)}
+.pjnav .ph{aspect-ratio:1;width:min(100%,58vh);justify-self:end;overflow:hidden;background:#eee}.pjnav .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.pjnav .nx:hover img{transform:scale(1.03)}
 .pjnav .sfoot{margin:0;padding-top:20px}
 .pjnav .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#111;transform:scaleX(0);transform-origin:left;transition:transform .15s linear}
-@media (max-width:760px){.pjnav .allp{padding-top:70px}.pjnav .nx{grid-template-columns:1fr;gap:24px;padding:28px 0}.pjnav .ph{order:-1;aspect-ratio:335/250;max-height:none}.pjnav .nt{gap:10px;padding:0}}
+@media (max-width:760px){.pjnav .allp{padding-top:70px}.pjnav .nx{grid-template-columns:1fr;gap:24px;padding:28px 0}.pjnav .ph{order:-1;width:100%}.pjnav .nt{gap:10px;padding:0}}
 .view.sub{transition:opacity .25s}
 body.leaving .view.sub{opacity:0}
 /* 캐칭 파트너스 상세(짧은 버전): 기능 소개 애니메이션을 코드로 재생 */
@@ -242,17 +244,17 @@ body.leaving .view.sub{opacity:0}
 .pj2{--sec:clamp(56px,8.34vw,120px)}
 .pj2 .cx-top,.cx-anim,.nm-blocks,.pj-sec{width:min(1120px,100% - 40px);margin:0 auto;padding:var(--sec) 0 0}
 .pj2 .cx-top{padding-top:clamp(48px,8.34vw,120px)}
-.cx-eb{margin:0 0 clamp(16px,1.67vw,24px);font:700 13px/20px Inter,"Noto Sans KR",sans-serif;letter-spacing:1.2px;color:#7d7d7d}
+.cx-eb{margin:0 0 clamp(16px,1.67vw,24px);font:700 13px/20px Inter,"Noto Sans KR",sans-serif;letter-spacing:1.2px;color:var(--mute)}
 .pj2 h1{margin:0;font:700 clamp(32px,4.72vw,68px)/1.15 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.03em;word-break:keep-all}
-.cx-btn{display:inline-flex;gap:8px;align-items:center;margin-top:clamp(16px,1.67vw,24px);padding:13px 24px;border-radius:6px;background:#111;color:#fff;font:600 15px/20px "Noto Sans KR",Inter,sans-serif;transition:background .2s,transform .2s}
+.cx-btn{display:inline-flex;gap:8px;align-items:center;margin-top:clamp(24px,2.78vw,40px);padding:13px 24px;border-radius:6px;background:#111;color:#fff;font:600 15px/20px "Noto Sans KR",Inter,sans-serif;transition:background .2s,transform .2s}
 .cx-btn:hover{background:#333;transform:translateY(-2px)}
 .cx-meta{margin:clamp(32px,4.45vw,64px) 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .cx-meta div{display:grid;grid-template-columns:160px 1fr;padding:14px 0;border-top:1px solid #e3e3e3}
 .cx-meta div:last-child:nth-child(odd){grid-column:1/-1}
 .cx-meta dt{font:13px/24px "Noto Sans KR",Inter;color:var(--mute)}
 .cx-meta dd{margin:0;font:500 15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;word-break:keep-all}
-.cx-intro{margin:var(--sec) 0 0;max-width:900px;font:16px/28px "Noto Sans KR",Inter,sans-serif;letter-spacing:-.4px;word-break:keep-all}
-.cx-anim>h2{margin:0 0 24px;font:700 16px/25.6px "Noto Sans KR",Inter;letter-spacing:-.5px}
+.cx-intro{margin:var(--sec) 0 0;max-width:900px;font:clamp(17px,1.39vw,20px)/1.75 "Noto Sans KR",Inter,sans-serif;letter-spacing:-.4px;word-break:keep-all}
+.cx-anim>h2{margin:0;font:700 clamp(20px,1.67vw,24px)/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px}
 .cx-anim>h2{margin-bottom:clamp(24px,3.34vw,48px)}
 .cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 20px}
 .cx-stage{background:#ebebee;padding:clamp(14px,2.2vw,32px)}
@@ -261,18 +263,19 @@ body.leaving .view.sub{opacity:0}
 /* NUMEDY 상세 (피그마 05 시안 262:179) */
 .nm-psr{margin:var(--sec) 0 0;display:grid;gap:clamp(40px,4.45vw,64px)}
 .nm-psr div{display:grid;grid-template-columns:1fr 1fr}
-.nm-psr h2{margin:0;font:700 16px/19px Inter;letter-spacing:.2px}
+.nm-psr h2{margin:0;font:700 clamp(20px,1.67vw,24px)/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px}
 .nm-psr p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.2px;color:#333;word-break:keep-all;max-width:560px}
 .nm-blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.nm-blocks .pj-h{margin:clamp(36px,6.95vw,100px) 0 8px}.nm-blocks .pj-h:first-child{margin-top:0}
 .nm-blocks img{display:block;width:100%;height:auto}
 .nm-grid{display:block;width:100%;height:auto;aspect-ratio:1120/630;background:#f7f6ec}
-.nm-row{display:grid;gap:0}.nm-row.pair{grid-template-columns:1fr 1fr}.nm-row.triple{grid-template-columns:repeat(3,1fr)}
+.nm-row{display:grid;gap:0}.nm-row.pair{grid-template-columns:1fr 1fr;gap:20px}.nm-row.triple{grid-template-columns:repeat(3,1fr)}
 .nm-pal{display:grid;font-family:Inter,"Noto Sans KR",sans-serif}
 .nm-pal div{position:relative;padding:clamp(20px,2.3vw,32px);color:#fff;display:grid;grid-template-columns:1fr auto;align-content:start;gap:14px 20px}
 .nm-pal .big{min-height:clamp(150px,17.4vw,250px)}.nm-pal .big.k{min-height:clamp(120px,13.2vw,190px)}
 .nm-pal b{font:500 clamp(18px,1.7vw,24px)/1.25 Inter}.nm-pal small{font:13px/16px Inter;opacity:.8;text-align:right;padding-top:6px}
 .nm-pal code{grid-column:1;font:13px/20px Inter;white-space:pre-line;opacity:.85}
-.nm-pal .thin{grid-template-columns:1fr auto;align-items:center;padding-top:10px;padding-bottom:10px;min-height:79px}.nm-pal .thin b{grid-row:1;grid-column:2;font-size:clamp(17px,1.5vw,22px)}.nm-pal .thin code{grid-row:1}
+.nm-pal .thin{grid-template-columns:1fr auto;align-items:center;padding-top:10px;padding-bottom:10px;min-height:79px}.nm-pal .thin b{grid-row:1;grid-column:1}.nm-pal .thin code{grid-row:1;grid-column:2;text-align:right}
 .nm-pal .ink{color:#1e2021;box-shadow:inset 0 0 0 1px #e3e3e3}
 /* 인스타그램 스토리: 숲 사진 위 휴대폰 4개(좁은 화면은 2개씩) */
 .nm-story{display:grid;grid-template-columns:repeat(4,1fr);gap:4.29%;align-items:center;padding:0 7.86%;aspect-ratio:1120/792;background:linear-gradient(rgba(5,15,10,.45),rgba(5,15,10,.45)),url(img/p/numedy-story-bg.webp) center/cover}
@@ -289,8 +292,8 @@ body.leaving .view.sub{opacity:0}
 @keyframes al-w{0%,87%{opacity:1}93%,99.9%{opacity:0}100%{opacity:1}}
 /* 새 상세 레이아웃 공통 (피그마 05 시안) */
 .pj-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.pj-txt{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}.pj-txt.li{grid-template-columns:500fr 620fr}
-.pj-txt h2,.pj-h{margin:0;color:#111;font:700 16px/19px "Noto Sans KR",Inter;letter-spacing:-.3px}.pj-h{margin-bottom:28px}
+.pj-txt{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}
+.pj-txt h2,.pj-h{margin:0;color:#111;font:700 clamp(20px,1.67vw,24px)/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px;word-break:keep-all}.pj-h{margin-bottom:28px}
 .pj-txt p{margin:0;font:16px/28px "Noto Sans KR",Inter;letter-spacing:-.2px;color:#333;word-break:keep-all;max-width:560px}
 .pj-txt .num{margin:-4px 0 16px;font:700 44px/58px "Noto Sans KR",Inter;letter-spacing:-.03em;color:#111}
 .pj-sec img,.vv{display:block;width:100%;height:auto}.vv{object-fit:cover;background:#ececee}
@@ -304,7 +307,7 @@ body.leaving .view.sub{opacity:0}
 .cb-a{grid-template-columns:740fr 360fr}.cb-b{grid-template-columns:575fr 525fr}
 .pvideo{position:relative;aspect-ratio:16/9;background:#0c1614}.pvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pj-list{list-style:none;margin:0;padding:0;max-width:620px}
-.pj-list li{display:grid;grid-template-columns:136px 1fr;padding:14px 0;border-top:1px solid #ddd;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:#333;word-break:keep-all}
+.pj-list li{display:grid;grid-template-columns:56px 1fr;padding:14px 0;border-top:1px solid #ddd;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:#333;word-break:keep-all}
 .pj-list li span{font:700 16px/24px Inter;color:#111}
 .pj-proj{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}.pj-proj .cx-eb{margin-bottom:8px}
 .pj-proj h3{margin:0;font:700 28px/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px;word-break:keep-all}
@@ -321,7 +324,7 @@ body.leaving .view.sub{opacity:0}
 .cmp-btns{display:flex;gap:6px}.cmp-btns button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#cfc8c2;font:13px/18px "Noto Sans KR",Inter}.cmp-btns button[aria-pressed="true"]{background:#fff;color:#111}.cmp-btns button:focus-visible{outline:2px solid #fff}
 .tt{display:none}@media not all and (hover:hover) and (pointer:fine){.tm{display:none}.tt{display:inline}}
 /* AI 영상 목록: 마우스를 올리면 재생. 프리비즈가 있는 영상(.cmp-stage)은 마우스 위치만큼 비교선이 따라옴 */
-.av-h{margin:clamp(48px,5vw,72px) 0 0;display:grid;gap:6px}.av-h h3{margin:0;font:700 20px/30px "Noto Sans KR",Inter;letter-spacing:-.5px}
+.av-h{margin:clamp(48px,5vw,72px) 0 0;display:grid;gap:6px}.av-h h3{margin:0;font:700 clamp(20px,1.67vw,24px)/1.3 "Noto Sans KR",Inter;letter-spacing:-.6px}
 .av-h:first-child{margin-top:0}.av-h p{margin:0;font:15px/24px "Noto Sans KR",Inter;letter-spacing:-.3px;color:var(--mute);word-break:keep-all}
 .av-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
 .av-wide{display:flex;gap:40px 20px;margin-top:20px}.av-wide .av{flex:var(--r) 1 0;min-width:0}
@@ -349,14 +352,15 @@ body.leaving .view.sub{opacity:0}
 .as-col{grid-template-columns:730fr 370fr;color:#fff}.as-col div{display:flex;flex-direction:column;justify-content:flex-end;height:260px;padding:24px}.as-col b{font:700 18px/26px "Noto Sans KR",Inter}.as-col span{font:400 15px/22px Inter}
 .er-ic{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.er-ic div{aspect-ratio:1;background:#fff;display:grid;place-items:center}.er-ic img{width:67%;aspect-ratio:1;object-fit:contain}
 .er-sns{display:grid;grid-template-columns:730fr 370fr;gap:20px}.er-sns .col{display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}.er-sns .vv{aspect-ratio:370/355}.er-sns>img{aspect-ratio:1;object-fit:cover}
-@media (max-width:760px){.pj-sec{gap:12px}.pj-txt{margin-bottom:12px}.pj-sec.cap{gap:24px}.pj-sec.cap .pj-txt{margin-bottom:0}.pj-sec .nm-row,.nm-row .col{gap:12px}.pj-sec.cap .nm-row{gap:24px 12px}.pj-txt .num{font-size:36px}.pj-txt.li{grid-template-columns:1fr}.pj-list li{grid-template-columns:56px 1fr}
+@media (max-width:760px){.pj-sec{gap:12px}.pj-txt{margin-bottom:12px}.pj-sec.cap{gap:24px}.pj-sec.cap .pj-txt{margin-bottom:0}.pj-sec .nm-row,.nm-row .col{gap:12px}.pj-sec.cap .nm-row{gap:24px 12px}.pj-txt .num{font-size:36px}.pj-list li{grid-template-columns:56px 1fr}
 .eg-co{grid-template-columns:1fr 1fr 1fr}.eg-co div{height:150px;padding:14px}.eg-co div:first-child{grid-column:1/-1;height:240px}.eg-co b{font-size:13px;line-height:18px}.eg-co span{font-size:12px;line-height:18px}.eg-pn b{left:16px;bottom:14px;font-size:13px}
 .as-col div{height:160px;padding:16px}.er-ic{grid-template-columns:1fr 1fr;gap:12px}.er-sns,.er-sns .col{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}.er-sns .vv{aspect-ratio:1}
 .al-a{grid-template-columns:1fr 1fr}.al-a figure:nth-child(n){grid-column:auto}.al-a figure:nth-child(4){order:1}.al-a figure:nth-child(2),.al-a figure:nth-child(3){order:2}
 .pj-txt,.pj-proj{grid-template-columns:1fr;gap:16px}.nm-row.quad{grid-template-columns:1fr 1fr}.nm-row.cols,.nm-row.pair,.cb-a,.cb-b{grid-template-columns:1fr}.nm-row.single img{width:100%}}
 #catching .rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 #catching .rv.in{opacity:1;transform:none}
-@media (max-width:760px){.pj2 h1{line-height:1.3}.cx-meta{grid-template-columns:1fr}.cx-meta div{grid-template-columns:112px 1fr}.cx-grid{grid-template-columns:1fr;gap:32px}}
+br.mb{display:none}
+@media (max-width:760px){br.mb{display:inline}br.pc{display:none}.pj2 h1{line-height:1.3}.cx-meta{grid-template-columns:1fr}.cx-meta div{grid-template-columns:112px 1fr}.cx-grid{grid-template-columns:1fr;gap:32px}}
 /* 장면: 720x450 고정 화면을 칸에 맞게 줄임 (원본 랜딩페이지 코드) */
 .cx-stage{--ink:#1D1D1F;--sub:#6E6E73;--hair:#E5E5EA;--band:#F5F5F7;--blue:#0071E3;--link:#0066CC;--blue-bg:#E8F1FC;--green:#00A661;--green-bg:#E8F8F0;--red:#FF3B30;--red-bg:#FFEDEE;--ok:#34C759;color:var(--ink);font-family:"Noto Sans KR",Inter,sans-serif}
 .cx-stage .sbox{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:720/450;--k:1}
@@ -457,13 +461,13 @@ body.leaving .view.sub{opacity:0}
     <section><h2>AI Tools.</h2><p>Higgsfield, Kling, Dreamina (AI video)<br>Claude Code, ChatGPT / Codex (AI agents &amp; automation)</p></section>
     <section><h2>Languages.</h2><p>Korean (Native)<br>English (Professional Working Proficiency)</p></section>
     <section><h2>Experience.</h2><div>
-      <div class="job"><p>Mar 2026 -<br>Present</p><div><p><b>Graphic Designer</b> at <b>Catching</b></p><ul><li>Created social media design assets for Alibaba’s digital brand communications.</li><li>Designed event space visuals and on-site interaction UX/UI for a TikTok campaign activation.</li></ul></div></div>
-      <div class="job"><p>Sep 2024 -<br>Mar 2025</p><div><p><b>Web &amp; Graphic Designer</b> at <b>Mojo Dojo</b></p><ul><li>Designed websites, landing pages, and digital marketing assets for diverse clients.</li><li>Developed branding and visual materials aligned with each client’s brand guideline.</li><li>Managed design projects independently from concept to final delivery.</li></ul></div></div>
-      <div class="job"><p>Jun 2023 -<br>Jun 2024</p><div><p><b>Senior Graphic Designer</b> at <b>DIM Communication</b> <em>(Rejoined)</em></p><ul><li>Maintained brand consistency across Coca-Cola ads and promotions.</li><li>Designed and oversaw web design deliverables for promotional campaigns.</li><li>Managed outsourced designers to ensure quality and consistency.</li></ul></div></div>
-      <div class="job"><p>Apr 2022 -<br>Apr 2023</p><div><p><b>Branding Designer</b> at <b>Indexmine</b></p><ul><li>Designed UX/UI and website visuals for the company’s digital presence.</li><li>Created social media content, motion graphics, and presentation materials.</li><li>Developed brand guidelines and visual assets for EARNION.</li></ul></div></div>
-      <div class="job"><p>Mar 2019 -<br>Jul 2021</p><div><p><b>Mid-weight Graphic Designer</b> at <b>DIM Communication</b></p><ul><li>Coordinated team projects and managed design deliverables for campaigns.</li><li>Designed social media content for Coca-Cola.</li></ul></div></div>
-      <div class="job"><p>Apr 2017 -<br>Jul 2018</p><div><p><b>Junior Graphic Designer</b> at <b>MotherBrain</b></p><ul><li>Created promotional page designs for Hanwha Life campaigns.</li><li>Designed for Samsung's social media.</li></ul></div></div>
-      <div class="job"><p>Sep 2015 -<br>Nov 2016</p><div><p><b>Junior Web Designer</b> at <b>Lowis</b></p><ul><li>Designed websites for clients in the food industry.</li><li>Created leaflets, brochures, and other printed marketing materials.</li><li>Applied basic HTML and CSS in website production.</li></ul></div></div>
+      <div class="job"><p>Mar 2026 – Present</p><div><p><b>Graphic Designer</b> at <b>Catching</b></p><ul><li>Created social media design assets for Alibaba’s digital brand communications.</li><li>Designed event space visuals and on-site interaction UX/UI for a TikTok campaign activation.</li></ul></div></div>
+      <div class="job"><p>Sep 2024 – Mar 2025</p><div><p><b>Web &amp; Graphic Designer</b> at <b>Mojo Dojo</b></p><ul><li>Designed websites, landing pages, and digital marketing assets for diverse clients.</li><li>Developed branding and visual materials aligned with each client’s brand guideline.</li><li>Managed design projects independently from concept to final delivery.</li></ul></div></div>
+      <div class="job"><p>Jun 2023 – Jun 2024</p><div><p><b>Senior Graphic Designer</b> at <b>DIM Communication</b> <em>(Rejoined)</em></p><ul><li>Maintained brand consistency across Coca-Cola ads and promotions.</li><li>Designed and oversaw web design deliverables for promotional campaigns.</li><li>Managed outsourced designers to ensure quality and consistency.</li></ul></div></div>
+      <div class="job"><p>Apr 2022 – Apr 2023</p><div><p><b>Branding Designer</b> at <b>Indexmine</b></p><ul><li>Designed UX/UI and website visuals for the company’s digital presence.</li><li>Created social media content, motion graphics, and presentation materials.</li><li>Developed brand guidelines and visual assets for EARNION.</li></ul></div></div>
+      <div class="job"><p>Mar 2019 – Jul 2021</p><div><p><b>Mid-weight Graphic Designer</b> at <b>DIM Communication</b></p><ul><li>Coordinated team projects and managed design deliverables for campaigns.</li><li>Designed social media content for Coca-Cola.</li></ul></div></div>
+      <div class="job"><p>Apr 2017 – Jul 2018</p><div><p><b>Junior Graphic Designer</b> at <b>MotherBrain</b></p><ul><li>Created promotional page designs for Hanwha Life campaigns.</li><li>Designed for Samsung's social media.</li></ul></div></div>
+      <div class="job"><p>Sep 2015 – Nov 2016</p><div><p><b>Junior Web Designer</b> at <b>Lowis</b></p><ul><li>Designed websites for clients in the food industry.</li><li>Created leaflets, brochures, and other printed marketing materials.</li><li>Applied basic HTML and CSS in website production.</li></ul></div></div>
     </div></section>
     <section><h2>Let's Connect!</h2><p><a class="u" style="position:relative" href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><br>+82 10 4099 0726<br><a class="u" style="position:relative" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">www.linkedin.com/in/min-clare</a></p></section>
   </main>
@@ -473,13 +477,13 @@ body.leaving .view.sub{opacity:0}
     <section><h2>AI 툴.</h2><p>Higgsfield, Kling, Dreamina (AI 영상 생성)<br>Claude Code, ChatGPT / Codex (AI 에이전트·자동화)</p></section>
     <section><h2>언어.</h2><p>한국어 (모국어)<br>영어 (업무 가능 수준)</p></section>
     <section><h2>경력.</h2><div>
-      <div class="job"><p>2026.03 -<br>현재</p><div><p><b>Catching</b> · <b>그래픽 디자이너</b></p><ul><li>Alibaba 디지털 브랜드 커뮤니케이션을 위한 SNS 디자인 제작</li><li>TikTok 캠페인 행사 공간 비주얼과 현장 인터랙션 UX/UI 디자인</li></ul></div></div>
-      <div class="job"><p>2024.09 -<br>2025.03</p><div><p><b>Mojo Dojo</b> · <b>웹·그래픽 디자이너</b></p><ul><li>다양한 클라이언트의 웹사이트, 랜딩 페이지, 디지털 마케팅 디자인</li><li>각 클라이언트의 브랜드 가이드라인에 맞춘 브랜딩·비주얼 제작</li><li>기획부터 최종 납품까지 디자인 프로젝트를 단독으로 진행</li></ul></div></div>
-      <div class="job"><p>2023.06 -<br>2024.06</p><div><p><b>DIM Communication</b> · <b>시니어 그래픽 디자이너</b> <em>(재입사)</em></p><ul><li>Coca-Cola 광고와 프로모션 전반의 브랜드 일관성 관리</li><li>프로모션 캠페인 웹 디자인 제작 및 총괄</li><li>외주 디자이너 관리로 품질과 일관성 유지</li></ul></div></div>
-      <div class="job"><p>2022.04 -<br>2023.04</p><div><p><b>Indexmine</b> · <b>브랜딩 디자이너</b></p><ul><li>회사 디지털 채널의 UX/UI와 웹사이트 비주얼 디자인</li><li>SNS 콘텐츠, 모션 그래픽, 프레젠테이션 자료 제작</li><li>EARNION 브랜드 가이드라인과 비주얼 에셋 개발</li></ul></div></div>
-      <div class="job"><p>2019.03 -<br>2021.07</p><div><p><b>DIM Communication</b> · <b>미드레벨 그래픽 디자이너</b></p><ul><li>팀 프로젝트 조율 및 캠페인 디자인 결과물 관리</li><li>Coca-Cola SNS 콘텐츠 디자인</li></ul></div></div>
-      <div class="job"><p>2017.04 -<br>2018.07</p><div><p><b>MotherBrain</b> · <b>주니어 그래픽 디자이너</b></p><ul><li>한화생명 캠페인 프로모션 페이지 디자인</li><li>삼성 SNS 콘텐츠 디자인</li></ul></div></div>
-      <div class="job"><p>2015.09 -<br>2016.11</p><div><p><b>Lowis</b> · <b>주니어 웹 디자이너</b></p><ul><li>식품 업계 클라이언트 웹사이트 디자인</li><li>리플릿, 브로슈어 등 인쇄 마케팅 자료 제작</li><li>웹사이트 제작에 기본 HTML·CSS 적용</li></ul></div></div>
+      <div class="job"><p>2026.03 – 현재</p><div><p><b>Catching</b> · <b>그래픽 디자이너</b></p><ul><li>Alibaba 디지털 브랜드 커뮤니케이션을 위한 SNS 디자인 제작</li><li>TikTok 캠페인 행사 공간 비주얼과 현장 인터랙션 UX/UI 디자인</li></ul></div></div>
+      <div class="job"><p>2024.09 – 2025.03</p><div><p><b>Mojo Dojo</b> · <b>웹·그래픽 디자이너</b></p><ul><li>다양한 클라이언트의 웹사이트, 랜딩 페이지, 디지털 마케팅 디자인</li><li>각 클라이언트의 브랜드 가이드라인에 맞춘 브랜딩·비주얼 제작</li><li>기획부터 최종 납품까지 디자인 프로젝트를 단독으로 진행</li></ul></div></div>
+      <div class="job"><p>2023.06 – 2024.06</p><div><p><b>DIM Communication</b> · <b>시니어 그래픽 디자이너</b> <em>(재입사)</em></p><ul><li>Coca-Cola 광고와 프로모션 전반의 브랜드 일관성 관리</li><li>프로모션 캠페인 웹 디자인 제작 및 총괄</li><li>외주 디자이너 관리로 품질과 일관성 유지</li></ul></div></div>
+      <div class="job"><p>2022.04 – 2023.04</p><div><p><b>Indexmine</b> · <b>브랜딩 디자이너</b></p><ul><li>회사 디지털 채널의 UX/UI와 웹사이트 비주얼 디자인</li><li>SNS 콘텐츠, 모션 그래픽, 프레젠테이션 자료 제작</li><li>EARNION 브랜드 가이드라인과 비주얼 에셋 개발</li></ul></div></div>
+      <div class="job"><p>2019.03 – 2021.07</p><div><p><b>DIM Communication</b> · <b>미드레벨 그래픽 디자이너</b></p><ul><li>팀 프로젝트 조율 및 캠페인 디자인 결과물 관리</li><li>Coca-Cola SNS 콘텐츠 디자인</li></ul></div></div>
+      <div class="job"><p>2017.04 – 2018.07</p><div><p><b>MotherBrain</b> · <b>주니어 그래픽 디자이너</b></p><ul><li>한화생명 캠페인 프로모션 페이지 디자인</li><li>삼성 SNS 콘텐츠 디자인</li></ul></div></div>
+      <div class="job"><p>2015.09 – 2016.11</p><div><p><b>Lowis</b> · <b>주니어 웹 디자이너</b></p><ul><li>식품 업계 클라이언트 웹사이트 디자인</li><li>리플릿, 브로슈어 등 인쇄 마케팅 자료 제작</li><li>웹사이트 제작에 기본 HTML·CSS 적용</li></ul></div></div>
     </div></section>
     <section><h2>연락처.</h2><p><a class="u" style="position:relative" href="mailto:minseon.clare@gmail.com">minseon.clare@gmail.com</a><br>+82 10 4099 0726<br><a class="u" style="position:relative" href="https://www.linkedin.com/in/min-clare" target="_blank" rel="noopener">www.linkedin.com/in/min-clare</a></p></section>
   </main>
@@ -511,12 +515,13 @@ body.leaving .view.sub{opacity:0}
     <dl class="cx-meta"><div><dt>클라이언트</dt><dd>GL컴퍼니</dd></div><div><dt>작업 범위</dt><dd>로고 · 라벨 · 패키지 · 브랜드 가이드라인 · SNS 캠페인</dd></div><div><dt>제품</dt><dd>두피 샴푸 750ml · 토닉 120ml</dd></div><div><dt>기여도</dt><dd>100%</dd></div><div><dt>역할</dt><dd>콘셉트 · 로고 · 라벨 · 패키지 디자인 단독 진행</dd></div><div><dt>패키지 크기</dt><dd>샴푸 80×80×230mm · 토닉 50×50×140mm</dd></div></dl>
     <p class="cx-intro">NUMEDY는 두피 케어 샴푸 브랜드로, 로고 디자인부터 제품 라벨, 패키지 디자인까지 담당했습니다.<br><br>패키지는 워드마크가 상자의 모서리를 감싸며 이어지도록 설계해, 세 개의 상자를 나란히 놓으면 하나의 로고가 완성되도록 했습니다.<br><br>실제 제품 출시 이후, 브랜드의 비주얼 아이덴티티를 마케팅 영역까지 확장해 보고자 개인 프로젝트로 가상의 SNS 캠페인을 기획하고 디자인했습니다.</p>
     <div class="nm-psr">
-      <div><h2>PROBLEM</h2><p>두피 케어 샴푸는 성분과 기능 문구를 앞세운 비슷한 패키지가 많아, 매대에서 브랜드가 구분되기 어렵습니다. 신규 브랜드인 NUMEDY는 원료의 차별점을 긴 설명 없이 전달하고, 샴푸와 토닉이 한 브랜드로 묶여 보이는 일관된 아이덴티티가 필요했습니다.</p></div>
-      <div><h2>SOLUTION</h2><p>NUMEDY의 핵심 원료는 소나무에서 얻은 추출물입니다. 그래서 브랜드의 출발점을 성분표가 아닌 소나무 숲으로 잡았습니다. 솔잎의 딥 그린을 브랜드 컬러로 삼고, 숲에 사는 다람쥐와 솔방울을 비주얼 모티프로 가져와 원료 이야기를 설명 없이도 한눈에 읽히게 했습니다. 이 숲의 분위기가 로고와 라벨, 패키지, SNS 캠페인까지 같은 톤으로 이어집니다.</p></div>
-      <div><h2>RESULT</h2><p>로고, 라벨, 패키지, 리플릿, 브랜드 가이드라인까지 하나의 시스템으로 정리해 실제 제품으로 출시했습니다. 세 상자를 나란히 놓으면 워드마크가 완성되는 구조라서, 진열하는 것만으로 브랜드가 보입니다.</p></div>
+      <div><h2>문제</h2><p>두피 케어 샴푸는 성분과 기능 문구를 앞세운 비슷한 패키지가 많아, 매대에서 브랜드가 구분되기 어렵습니다. 신규 브랜드인 NUMEDY는 원료의 차별점을 긴 설명 없이 전달하고, 샴푸와 토닉이 한 브랜드로 묶여 보이는 일관된 아이덴티티가 필요했습니다.</p></div>
+      <div><h2>해결</h2><p>NUMEDY의 핵심 원료는 소나무에서 얻은 추출물입니다. 그래서 브랜드의 출발점을 성분표가 아닌 소나무 숲으로 잡았습니다. 솔잎의 딥 그린을 브랜드 컬러로 삼고, 숲에 사는 다람쥐와 솔방울을 비주얼 모티프로 가져와 원료 이야기를 설명 없이도 한눈에 읽히게 했습니다. 이 숲의 분위기가 로고와 라벨, 패키지, SNS 캠페인까지 같은 톤으로 이어집니다.</p></div>
+      <div><h2>결과</h2><p>로고, 라벨, 패키지, 리플릿, 브랜드 가이드라인까지 하나의 시스템으로 정리해 실제 제품으로 출시했습니다. 세 상자를 나란히 놓으면 워드마크가 완성되는 구조라서, 진열하는 것만으로 브랜드가 보입니다.</p></div>
     </div>
   </section>
   <section class="nm-blocks">
+    <h2 class="pj-h">로고와 색</h2>
     <svg class="nm-grid" id="nmgrid" viewBox="0 0 1120 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NUMEDY 워드마크가 구성 그리드 위에서 그려지는 애니메이션">
       <rect width="1120" height="630" fill="#F7F6EC"/>
       <g opacity="0.1">
@@ -575,13 +580,16 @@ RGB 138-91-60</code><b>Pine Brown</b></div>
       <div class="thin ink" style="background:#f2ede2"><code>#F2EDE2
 RGB 242-237-226</code><b>Cream</b></div>
     </div>
+    <h2 class="pj-h">브랜드 이미지</h2>
     <div class="nm-row pair"><img src="img/p/numedy-06.webp" width="1120" height="1274" alt="다람쥐가 머리카락 사이에 있는 모델 캠페인 사진" loading="lazy"><img src="img/p/numedy-05.webp" width="1120" height="1274" alt="세면대에 담긴 NUMEDY 샴푸와 토닉" loading="lazy"></div>
     <img src="img/p/numedy-hero.webp" width="2880" height="1444" alt="소나무 가지 위 NUMEDY 스캘프 샴푸와 다람쥐" loading="lazy" style="aspect-ratio:16/9;object-fit:cover">
     <div class="nm-row pair"><img src="img/p/numedy-08.webp" width="1120" height="1120" alt="거품 낸 머리를 감는 뒷모습" loading="lazy" style="aspect-ratio:560/618;object-fit:cover"><img src="img/p/numedy-10.webp" width="1120" height="1236" alt="솔숲 가지 위를 지나는 다람쥐" loading="lazy"></div>
+    <h2 class="pj-h">패키지</h2>
     <video class="vv" src="img/v/numedy-box.mp4" poster="img/v/numedy-box.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="펼친 전개도가 상자로 접히고 세 상자가 모여 NUMEDY 로고가 완성되는 영상"></video>
     <div class="nm-row pair"><img src="img/p/numedy-11.webp" width="1120" height="1400" alt="스캘프 샴푸 상자와 병" loading="lazy"><img src="img/p/numedy-12.webp" width="1120" height="1400" alt="스캘프 토닉 상자와 병" loading="lazy"></div>
     <img src="img/p/numedy-13.webp" width="2240" height="1260" alt="나란히 놓아 NUMEDY 로고가 완성된 샴푸 상자" loading="lazy">
     <div class="nm-row pair"><img src="img/p/numedy-14.webp" width="1120" height="840" alt="NUMEDY 쇼핑백과 샴푸, 토닉" loading="lazy"><img src="img/p/numedy-15.webp" width="1024" height="768" alt="NUMEDY 쇼핑백과 선물 상자" loading="lazy"></div>
+    <h2 class="pj-h">SNS 캠페인</h2>
     <div class="nm-row triple"><img src="img/p/numedy-sns1.webp" width="747" height="933" alt="SNS 카드 Scalp First" loading="lazy"><img src="img/p/numedy-16.webp" width="746" height="934" alt="샴푸와 토닉 상자를 나란히 놓은 제품 컷" loading="lazy"><img src="img/p/numedy-sns2.webp" width="747" height="933" alt="SNS 카드 Calm Balance" loading="lazy"></div>
     <div class="nm-row triple"><img src="img/p/numedy-17.webp" width="652" height="816" alt="솔숲 사이에 놓인 샴푸 병" loading="lazy"><img src="img/p/numedy-sns3.webp" width="747" height="933" alt="SNS 카드 Daily Ritual" loading="lazy"><img src="img/p/numedy-18.webp" width="652" height="816" alt="빛이 드는 소나무 숲" loading="lazy"></div>
     <div class="nm-story" role="img" aria-label="NUMEDY 인스타그램 스토리 4장을 휴대폰 화면에 넣은 모습"><img src="img/p/numedy-story1.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story2.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story3.webp" width="400" height="868" alt="" loading="lazy"><img src="img/p/numedy-story4.webp" width="400" height="868" alt="" loading="lazy"></div>
@@ -601,7 +609,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   </section>
   <section class="pj-sec">
     <div class="pj-txt"><h2>로고 제작</h2><p>기존 로고가 너무 복잡하고 활용하기 어려워 클라이언트가 새 로고를 요청했습니다.<br><br>더 단순하고 어디에나 쓰기 쉬운 형태를 만드는 데 집중했습니다.</p></div>
-    <div class="nm-row as-logos"><figure><div class="as-cell ln" style="background:#fff"><svg class="old" viewBox="8 6.6 176.5 175.2" role="img" aria-label="책과 사람, 학사모, 별이 함께 들어 있던 이전 ATAR STAR 로고"><g id="as-old"><path fill="#78665c" d="M97.42 6.94L100.51 13.78L107.96 14.73L102.4 19.78L103.81 27.16L97.28 23.44L90.7 27.05L92.23 19.7L86.75 14.55L94.22 13.73zM73.62 21.45L72.48 28.87L78.22 33.72L70.8 34.93L67.97 41.89L64.52 35.21L57.03 34.66L62.31 29.32L60.52 22.03L67.23 25.41zM122.94 21.88L129.12 26.15L135.99 23.11L133.84 30.31L138.85 35.91L131.34 36.08L127.57 42.58L125.08 35.49L117.74 33.91L123.71 29.35zM52.52 47.25L56.99 53.29L64.47 52.63L60.11 58.74L63.05 65.66L55.88 63.4L50.22 68.33L50.15 60.82L43.71 56.95L50.83 54.57zM143.4 46.98L144.73 54.38L151.72 57.11L145.1 60.66L144.67 68.16L139.25 62.95L131.98 64.85L135.25 58.09L131.2 51.77L138.64 52.79zM63.87 73.42L65.89 80.65L73.12 82.7L66.86 86.86L67.14 94.37L61.25 89.71L54.2 92.3L56.82 85.25L52.18 79.35L59.68 79.66zM132.18 74.09L135.6 80.78L143.08 81.37L137.77 86.68L139.53 93.99L132.84 90.58L126.43 94.51L127.61 87.09L121.89 82.21L129.31 81.03z"/><circle cx="97.55" cy="51.4" r="10.6" fill="#78665c"/><path fill="#e08f3c" d="M68.1 58C79.19 61.71 89.86 68.22 97.6 77.1C105.56 68.41 114.99 61.95 126.1 58.2L126.1 66.4C117.04 70.01 109.23 75.97 102.9 83.3C113.77 99.49 113.57 121.95 104.7 139L100.9 129.2C110.78 103.49 92.81 75.5 68.1 66.6zM88.6 89.6L93.8 96.7C89.44 112.84 91.88 130.22 101.1 144.1C110.79 139.23 121.58 139.58 132 141.1L132 105.1L114.5 105.1L113.8 98.6L138.6 98.6L138.6 149.2C124.99 145.34 108.68 146.47 97.5 155.8C85.53 146.38 70.01 145.8 55.9 149.4L55.9 98.6L81.3 98.6L80 105.1L62.9 105.1L62.9 141.1C72.67 138.86 83.74 140.43 93.1 143.7C81.61 128.17 80.55 106.74 88.6 89.6z"/><path fill="#e3a35c" d="M107.95 39h1.95v22.1h-1.95z"/><path d="M97.6 33L113.1 38.5L106 41.1L106.9 46.1C101.23 48.95 94.13 48.94 88.4 46.1L89.1 41.1L82 38.5z"/><path fill="#4a2c10" d="M107.95 37.2h1.95v2.47l-1.95 .72z"/><path fill="none" stroke="#6b6a62" stroke-width=".85" stroke-linecap="round" d="M67.1 115.8Q73 115.1 79.9 115.4M67.1 123.5Q72 122.3 79.9 122.5M67.1 130.6Q72.5 129.2 81.7 129.6M115.1 115.4Q122.5 115.2 127 116.3M114.5 122.5Q122.5 122.3 127 123.7M113.2 129.5Q122.2 129.4 127 130.9"/></g><path d="M8.5 181.7L20.1 154.9L31.4 181.7L28.25 181.7L25.29 174.6L14.72 174.6L11.65 181.7zM20.1 162.18L15.85 172L24.2 172zM32 156.2L47.8 156.2L47.8 158.95L41.05 158.95L41.05 181.7L38.2 181.7L38.2 158.95L32 158.95zM48.2 181.7L60 154.9L71.3 181.7L68.15 181.7L65.2 174.6L54.48 174.6L51.35 181.7zM60 162.05L55.62 172L64.13 172zM76.7 156.2H82.1C87.3 156.2 90 159.1 90 163.2C90 167 87.7 169.6 83.9 170.1L91.1 181.7H87.6L80.1 170.3H79.55V181.7H76.7zM79.55 158.9V167.7H81.3C85.1 167.7 87.1 166.2 87.1 163.2C87.1 160.2 85 158.9 81.5 158.9zM124.9 156.2L140.6 156.2L140.6 158.95L134.15 158.95L134.15 181.7L131.3 181.7L131.3 158.95L124.9 158.95zM141.2 181.7L152.9 154.9L164.3 181.7L161.15 181.7L158.16 174.6L147.45 174.6L144.35 181.7zM152.9 162.12L148.58 172L157.06 172zM169.5 156.2H174.9C180.1 156.2 182.8 159.1 182.8 163.2C182.8 167 180.5 169.6 176.7 170.1L183.9 181.7H180.4L172.9 170.3H172.35V181.7H169.5zM172.35 158.9V167.7H174.1C177.9 167.7 179.9 166.2 179.9 163.2C179.9 160.2 177.8 158.9 174.3 158.9z"/><path fill="none" stroke="#000" stroke-width="2.85" d="M120.7 160.4C119.3 158.3 117.3 157.1 114.9 157.1C111.7 157.1 109.4 159.3 109.4 162.2C109.4 165.6 112.3 166.9 115 168.1C118.3 169.6 121.2 171.2 121.2 174.9C121.2 178.5 118.4 180.9 114.8 180.9C111.4 180.9 108.8 178.7 108.1 175.3"/></svg></div><figcaption>이전 로고</figcaption></figure><figure><div class="as-cell ln" style="background:#fff">
+    <div class="nm-row as-logos"><figure><div class="as-cell ln" style="background:#fff"><svg class="old" viewBox="8 6.6 176.5 175.2" role="img" aria-label="책과 사람, 학사모, 별이 함께 들어 있던 기존 ATAR STAR 로고"><g id="as-old"><path fill="#78665c" d="M97.42 6.94L100.51 13.78L107.96 14.73L102.4 19.78L103.81 27.16L97.28 23.44L90.7 27.05L92.23 19.7L86.75 14.55L94.22 13.73zM73.62 21.45L72.48 28.87L78.22 33.72L70.8 34.93L67.97 41.89L64.52 35.21L57.03 34.66L62.31 29.32L60.52 22.03L67.23 25.41zM122.94 21.88L129.12 26.15L135.99 23.11L133.84 30.31L138.85 35.91L131.34 36.08L127.57 42.58L125.08 35.49L117.74 33.91L123.71 29.35zM52.52 47.25L56.99 53.29L64.47 52.63L60.11 58.74L63.05 65.66L55.88 63.4L50.22 68.33L50.15 60.82L43.71 56.95L50.83 54.57zM143.4 46.98L144.73 54.38L151.72 57.11L145.1 60.66L144.67 68.16L139.25 62.95L131.98 64.85L135.25 58.09L131.2 51.77L138.64 52.79zM63.87 73.42L65.89 80.65L73.12 82.7L66.86 86.86L67.14 94.37L61.25 89.71L54.2 92.3L56.82 85.25L52.18 79.35L59.68 79.66zM132.18 74.09L135.6 80.78L143.08 81.37L137.77 86.68L139.53 93.99L132.84 90.58L126.43 94.51L127.61 87.09L121.89 82.21L129.31 81.03z"/><circle cx="97.55" cy="51.4" r="10.6" fill="#78665c"/><path fill="#e08f3c" d="M68.1 58C79.19 61.71 89.86 68.22 97.6 77.1C105.56 68.41 114.99 61.95 126.1 58.2L126.1 66.4C117.04 70.01 109.23 75.97 102.9 83.3C113.77 99.49 113.57 121.95 104.7 139L100.9 129.2C110.78 103.49 92.81 75.5 68.1 66.6zM88.6 89.6L93.8 96.7C89.44 112.84 91.88 130.22 101.1 144.1C110.79 139.23 121.58 139.58 132 141.1L132 105.1L114.5 105.1L113.8 98.6L138.6 98.6L138.6 149.2C124.99 145.34 108.68 146.47 97.5 155.8C85.53 146.38 70.01 145.8 55.9 149.4L55.9 98.6L81.3 98.6L80 105.1L62.9 105.1L62.9 141.1C72.67 138.86 83.74 140.43 93.1 143.7C81.61 128.17 80.55 106.74 88.6 89.6z"/><path fill="#e3a35c" d="M107.95 39h1.95v22.1h-1.95z"/><path d="M97.6 33L113.1 38.5L106 41.1L106.9 46.1C101.23 48.95 94.13 48.94 88.4 46.1L89.1 41.1L82 38.5z"/><path fill="#4a2c10" d="M107.95 37.2h1.95v2.47l-1.95 .72z"/><path fill="none" stroke="#6b6a62" stroke-width=".85" stroke-linecap="round" d="M67.1 115.8Q73 115.1 79.9 115.4M67.1 123.5Q72 122.3 79.9 122.5M67.1 130.6Q72.5 129.2 81.7 129.6M115.1 115.4Q122.5 115.2 127 116.3M114.5 122.5Q122.5 122.3 127 123.7M113.2 129.5Q122.2 129.4 127 130.9"/></g><path d="M8.5 181.7L20.1 154.9L31.4 181.7L28.25 181.7L25.29 174.6L14.72 174.6L11.65 181.7zM20.1 162.18L15.85 172L24.2 172zM32 156.2L47.8 156.2L47.8 158.95L41.05 158.95L41.05 181.7L38.2 181.7L38.2 158.95L32 158.95zM48.2 181.7L60 154.9L71.3 181.7L68.15 181.7L65.2 174.6L54.48 174.6L51.35 181.7zM60 162.05L55.62 172L64.13 172zM76.7 156.2H82.1C87.3 156.2 90 159.1 90 163.2C90 167 87.7 169.6 83.9 170.1L91.1 181.7H87.6L80.1 170.3H79.55V181.7H76.7zM79.55 158.9V167.7H81.3C85.1 167.7 87.1 166.2 87.1 163.2C87.1 160.2 85 158.9 81.5 158.9zM124.9 156.2L140.6 156.2L140.6 158.95L134.15 158.95L134.15 181.7L131.3 181.7L131.3 158.95L124.9 158.95zM141.2 181.7L152.9 154.9L164.3 181.7L161.15 181.7L158.16 174.6L147.45 174.6L144.35 181.7zM152.9 162.12L148.58 172L157.06 172zM169.5 156.2H174.9C180.1 156.2 182.8 159.1 182.8 163.2C182.8 167 180.5 169.6 176.7 170.1L183.9 181.7H180.4L172.9 170.3H172.35V181.7H169.5zM172.35 158.9V167.7H174.1C177.9 167.7 179.9 166.2 179.9 163.2C179.9 160.2 177.8 158.9 174.3 158.9z"/><path fill="none" stroke="#000" stroke-width="2.85" d="M120.7 160.4C119.3 158.3 117.3 157.1 114.9 157.1C111.7 157.1 109.4 159.3 109.4 162.2C109.4 165.6 112.3 166.9 115 168.1C118.3 169.6 121.2 171.2 121.2 174.9C121.2 178.5 118.4 180.9 114.8 180.9C111.4 180.9 108.8 178.7 108.1 175.3"/></svg></div><figcaption>기존 로고</figcaption></figure><figure><div class="as-cell ln" style="background:#fff">
       <svg class="al" id="atarlogo" viewBox="-500 19 2266 374" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATAR STAR 새 로고가 한 획으로 이어져 그려지는 애니메이션">
         <defs><clipPath id="alk"><path clip-rule="evenodd" d="M0 0H1860V1401H0zM1253 250H1312V398H1253zM366 782L470 840V772L366 720zM1725 480H1800V660H1725z"/></clipPath><mask id="al0" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:0" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al1" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:1" pathLength="1" d="M280 85H450H365V330" stroke="#fff" stroke-width="56"/></mask><mask id="al2" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:2" transform="translate(378 0)" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al3" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:3" pathLength="1" d="M728 330V84H765C812 84 836 105 836 141S808 198 765 198H730H765L852 335" stroke="#fff" stroke-width="56"/></mask><mask id="al5" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:5" transform="translate(890 0)" pathLength="1" d="M280 85H450H365V330" stroke="#fff" stroke-width="56"/></mask><mask id="al6" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:6" transform="translate(1276 0)" pathLength="1" d="M64 345L174 78L286 345L244 245H105" stroke="#fff" stroke-width="56"/></mask><mask id="al7" maskUnits="userSpaceOnUse" x="0" y="0" width="1900" height="400"><path class="al-p" style="--i:7" transform="translate(898 0)" pathLength="1" d="M728 330V84H765C812 84 836 105 836 141S808 198 765 198H730H765L852 335" stroke="#fff" stroke-width="56"/></mask></defs>
           <g transform="translate(-528 -1) scale(.2904)"><path class="al-s" clip-path="url(#alk)" pathLength="1" d="M1290 358L895 148L186 551L895 927L1674 568H1760H1700C1560 500 1432 380 1432 240V70V240C1432 420 1255 562 1140 562H1088H1140C1300 562 1408 700 1408 870V1032L917 1305L418 1020V775" stroke="#ea6625" stroke-width="88"/></g>
@@ -759,7 +767,7 @@ RGB 242-237-226</code><b>Cream</b></div>
   <video class="pvid" src="img/v/catching.mp4" poster="img/v/catching.webp" width="1920" height="1012" muted loop playsinline preload="none" aria-label="캐칭 파트너스 랜딩페이지 화면 영상" style="object-position:50% 35%"></video>
   <section class="cx-top">
     <p class="cx-eb">CATCHING PARTNERS · 2026</p>
-    <h1>캐칭 파트너스,<br>광고주가 믿고 쓰는 대시보드를<br>소개하는 랜딩페이지</h1>
+    <h1>캐칭 파트너스,<br>광고주가 믿고 쓰는<br class="mb"> 대시보드를<br class="pc"> 소개하는<br class="mb"> 랜딩페이지</h1>
     <a class="cx-btn" href="https://catching-partners.vercel.app/" target="_blank" rel="noopener">홈페이지 바로가기 <span aria-hidden="true">↗</span></a>
     <dl class="cx-meta"><div><dt>클라이언트</dt><dd>캐칭 (마케팅 에이전시)</dd></div><div><dt>작업 범위</dt><dd>랜딩페이지 기획·디자인, 대시보드 소개 애니메이션</dd></div><div><dt>내 역할</dt><dd>대시보드가 편하고 믿을 만하다는 걸 화면으로 보여 주기</dd></div><div><dt>기여도</dt><dd>90%</dd></div></dl>
     <p class="cx-intro">캐칭 파트너스는 마케팅 에이전시 캐칭이 광고주를 위해 만든 대시보드입니다. 광고주는 맡긴 일이 어디까지 왔는지, 크레딧이 어떻게 쓰였는지, 그래서 무엇이 달라졌는지를 직접 확인합니다. 이 랜딩페이지에서 제 역할은 대시보드를 처음 보는 광고주가 ‘쓰기 편하고 믿을 수 있다’고 느끼게 만드는 것이었고, 그래서 기능을 글 대신 실제 화면이 움직이는 짧은 애니메이션으로 보여 줬습니다.</p>
